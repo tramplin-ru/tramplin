@@ -29,6 +29,7 @@
       $("housing").innerHTML = list.map(row).join("");
     };
     $("hf").addEventListener("change", draw);
+    $("safety").innerHTML = d.safety.map(([t, x]) => `<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("");
     $("cheap").innerHTML = d.cheapLife.map(([t, x]) => `<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("");
     $("scams").innerHTML = d.scams.map((s) => `<li>${esc(s)}</li>`).join("");
     draw();

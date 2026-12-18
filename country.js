@@ -24,8 +24,10 @@
         <div><dt>Жизнь</dt><dd>${c.livingEUR ? "~" + c.livingEUR.toLocaleString("ru-RU") + " € в месяц" : esc(c.living)}</dd></div>
         <div><dt>Аренда комнаты</dt><dd>${c.rentEUR ? "от " + c.rentEUR.toLocaleString("ru-RU") + " €" : "—"}</dd></div>
         ${c.flightHours ? `<div><dt>Дорога из Москвы</dt><dd>~${c.flightHours} ч${c.flightHours > 6 ? ", с пересадками" : ""}</dd></div>` : ""}
+        ${c.groundEUR ? `<div><dt>По земле, без самолёта</dt><dd>от ~${c.groundEUR} €</dd></div>` : ""}
         <div><dt>Путей в базе</dt><dd>${routes.length}</dd></div>
       </dl>
+      ${c.groundNote ? `<p class="note-line"><b>Без самолёта.</b> ${esc(c.groundNote.charAt(0).toUpperCase() + c.groundNote.slice(1))}.</p>` : ""}
       ${c.workNote ? `<p class="note-line"><b>Подработка студентам.</b> ${esc(c.workNote)} Рассчитывать на неё при переезде рискованно.</p>` : ""}
       ${c.pitfalls ? `<h2>Подводные камни</h2><ul class="pits">${c.pitfalls.map((x) => `<li>${gloss(esc(x))}</li>`).join("")}</ul>` : ""}
       <h2>Пути переезда</h2>

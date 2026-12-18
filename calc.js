@@ -4,6 +4,7 @@
   const COLORS = ["#121212", "#ffd400", "#2340f5", "#8fa0ff", "#0b8a47", "#e5533a", "#7a5af8", "#9b9b9b"];
 
   data().then((d) => {
+    $("saveup").innerHTML = d.saveUp.map(([t, x]) => `<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("");
     const list = d.countries.filter((c) => c.flightEUR);
     const q = new URLSearchParams(location.search);
     const want = q.get("c");
