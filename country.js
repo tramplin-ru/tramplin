@@ -26,13 +26,10 @@
         <div><dt>Путей в базе</dt><dd>${routes.length}</dd></div>
       </dl>
       <h2>Пути переезда</h2>
-      ${routes.length ? `<div class="cards">${routes.map((r) => card(d, { r })).join("")}</div>` : `<p class="empty">Путей пока нет.</p>`}
+      ${routes.length ? `<div class="board solo">${routes.map((r) => card(d, { r })).join("")}</div>` : `<p class="empty">Путей пока нет.</p>`}
       <h2>Где жить</h2>
-      ${c.housing.length ? `<div class="cards">${c.housing.map((h) => `
-        <article class="card home">
-          <div class="head"><h3>${esc(h.title)}</h3><span class="sticker">${esc(h.price)}</span></div>
-          <p>${esc(h.how)}</p>
-        </article>`).join("")}</div>` : `<p class="empty">Пока не собрали. Общие способы — на странице <a href="zhilyo.html">«Где жить»</a>.</p>`}
+      ${c.housing.length ? `<div class="list">${c.housing.map((h) => `
+        <div class="li"><b>${esc(h.title)}</b><span class="price">${esc(h.price)}</span><p>${esc(h.how)}</p></div>`).join("")}</div>` : `<p class="empty">Пока не собрали. Общие способы — на странице <a href="zhilyo.html">«Где жить»</a>.</p>`}
       <p class="small">Подобрать пути под свои деньги и языки можно на странице <a href="index.html">подбора</a>.</p>`;
   });
 }

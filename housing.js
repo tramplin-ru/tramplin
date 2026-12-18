@@ -3,18 +3,17 @@
   const { $, esc, data } = window.T;
   data().then((d) => {
     $("housing").innerHTML = d.housing.map((h) => `
-      <article class="card home">
-        <div class="head"><p class="where">${esc(h.who)}</p><span class="sticker">${esc(h.price)}</span></div>
-        <h3>${esc(h.title)}</h3>
-        <div class="pc">
-          <div><b>Плюсы</b><ul>${h.pros.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-          <div><b>Минусы</b><ul>${h.cons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-        </div>
-        <details>
-          <summary>Где искать и на что смотреть</summary>
-          <ul>${h.examples.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <details class="row">
+        <summary>
+          <span class="r-t"><b>${esc(h.title)}</b><small>${esc(h.who)}</small></span>
+          <span class="st plain">${esc(h.price)}</span>
+        </summary>
+        <div class="r-body">
+          <p><b>Плюсы:</b> ${h.pros.map(esc).join("; ")}.</p>
+          <p><b>Минусы:</b> ${h.cons.map(esc).join("; ")}.</p>
+          <p><b>Где искать:</b> ${h.examples.map(esc).join("; ")}.</p>
           <p><b>Риски:</b> ${esc(h.risk)}</p>
-        </details>
-      </article>`).join("");
+        </div>
+      </details>`).join("");
   });
 }

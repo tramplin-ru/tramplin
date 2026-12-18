@@ -28,10 +28,10 @@
       far: ["Позже", all.filter((e) => !e.ready && !e.fatal && e.months > 12).sort((a, b) => a.months - b.months)],
     };
     $("tabs").innerHTML = Object.entries(groups).map(([id, [name, list]]) =>
-      `<button type="button" role="tab" data-tab="${id}" aria-selected="${id === tab}">${name} <b>${list.length}</b></button>`).join("");
+      `<button type="button" role="tab" data-tab="${id}" aria-selected="${id === tab}">${name}<sup>${list.length}</sup></button>`).join("");
     const list = groups[tab][1];
     $("results").innerHTML = list.length
-      ? `<div class="cards">${list.map((e) => card(d, e)).join("")}</div>`
+      ? `<div class="board">${list.map((e) => card(d, e)).join("")}</div>`
       : `<p class="empty">${tab === "now" ? "Прямо сейчас ничего не сходится полностью. Загляните во вкладку «Через год»: там видно, чего не хватает." : "Здесь пусто."}</p>`;
   }
 

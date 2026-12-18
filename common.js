@@ -120,30 +120,34 @@ window.T = (() => {
     return `Через ~${String(Math.round(e.months / 6) / 2).replace(".", ",")} г.`;
   }
 
-  // e: результат evaluate или { r } без расчёта (на странице страны)
+  // Строка «табло». e: результат evaluate или { r } без расчёта (на странице страны)
   function card(d, e) {
     const { r, g = [] } = e;
     const lang = r.languages.map((l) => lvl(l.level) <= 0 ? `${LANG[l.lang]} (учат на месте)` : `${LANG[l.lang]} ${l.level}`).join(", ");
     const hard = g.filter((x) => !x.fatal);
+    const c = country(d, r.cc);
     const src = r.sources.length
       ? r.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(s.title)}</a>`).join(", ")
       : "пока не добавлены";
+    const status = "ready" in e
+      ? `<span class="st ${e.ready ? "go" : e.months > 12 ? "far" : "wait"}">${sticker(e)}</span>`
+      : `<span class="st plain">~${eur(r.startEUR)}</span>`;
     return `
-    <article class="card${e.ready ? " ready" : ""}">
-      <div class="head">${countryLink(d, r.cc)}${"ready" in e ? `<span class="sticker">${sticker(e)}</span>` : ""}</div>
-      <h3>${esc(r.title)}</h3>
-      <p class="line">На старт ~${eur(r.startEUR)} · ${esc(lang)}</p>
-      ${hard.length ? `<p class="gap">Не хватает: ${hard.map((x) => esc(x.text.charAt(0).toLowerCase() + x.text.slice(1))).join("; ")}</p>` : ""}
-      <details>
-        <summary>Подробнее</summary>
+    <details class="row">
+      <summary>
+        <span class="r-c">${flag(r.cc)}<span>${c ? esc(c.name) : ""}</span></span>
+        <span class="r-t"><b>${esc(r.title)}</b><small>${esc(TYPE[r.type] || r.type)} · на старт ~${eur(r.startEUR)} · ${esc(lang)}</small></span>
+        ${status}
+      </summary>
+      <div class="r-body">
+        ${hard.length ? `<p class="gap"><b>Не хватает:</b> ${hard.map((x) => esc(x.text.charAt(0).toLowerCase() + x.text.slice(1))).join("; ")}</p>` : ""}
         <ul>${r.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
         <p><b>Виза.</b> ${esc(r.visaNote)}</p>
         <p><b>Сроки.</b> ${esc(r.deadlines)}</p>
-        <p><b>Что сделать:</b></p>
-        <ol>${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
-        <p class="small">Источники: ${src}. Проверено ${esc(date(r.checked))}, ${esc(CONF[r.confidence] || "")}.</p>
-      </details>
-    </article>`;
+        <p><b>Что сделать:</b> ${r.steps.map(esc).join(" → ")}</p>
+        <p class="small">Источники: ${src}. Проверено ${esc(date(r.checked))}, ${esc(CONF[r.confidence] || "")}. ${c ? `<a href="strana.html?c=${esc(r.cc)}">Всё про страну ${esc(c.name)}</a>` : ""}</p>
+      </div>
+    </details>`;
   }
 
   chrome();

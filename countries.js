@@ -9,17 +9,16 @@
     const tile = (c) => {
       const n = routesOf(c.cc).length;
       const free = c.visaFreeDays >= 365 ? "год без визы" : c.visaFreeDays ? `${c.visaFreeDays} ${plural(c.visaFreeDays, "день", "дня", "дней")} без визы` : "нужна виза";
-      const doc = c.doc === "internal" ? "можно по паспорту РФ" : "";
-      const cost = c.status === "closed" ? esc(c.entry)
-        : c.livingEUR ? `~${eur(c.livingEUR)} в месяц · комната от ${eur(c.rentEUR)}` : esc(c.living);
       return `
-        <a class="ccard ${esc(c.status)}" href="strana.html?c=${esc(c.cc)}">
-          <h2>${flag(c.cc)}${esc(c.name)}</h2>
-          <p class="entry"><span class="${c.visaFreeDays ? "ok" : ""}">${free}</span>${doc ? ` · ${doc}` : ""}</p>
-          <p class="cost">${cost}</p>
-          <p class="more">${n ? `${n} ${plural(n, "путь", "пути", "путей")}` : "подробнее"} <span aria-hidden="true">→</span></p>
+        <a class="crow ${esc(c.status)}" href="strana.html?c=${esc(c.cc)}">
+          <span class="c-n">${flag(c.cc)}${esc(c.name)}</span>
+          <span class="c-e">${c.status === "closed" ? esc(c.entry) : `<b class="${c.visaFreeDays ? "ok" : ""}">${free}</b>${c.doc === "internal" ? "<small>по паспорту РФ</small>" : ""}`}</span>
+          <span class="c-m">${c.livingEUR ? "~" + eur(c.livingEUR) : c.status === "closed" ? "" : esc(c.living)}</span>
+          <span class="c-m">${c.rentEUR ? "от " + eur(c.rentEUR) : ""}</span>
+          <span class="c-r">${n || "—"}</span>
         </a>`;
     };
+    const head = `<div class="crow th" aria-hidden="true"><span>Страна</span><span>Въезд для граждан РФ</span><span>Жизнь в месяц</span><span>Комната</span><span>Путей</span></div>`;
 
     const draw = () => {
       const on = new Set([...document.querySelectorAll("#cf input:checked")].map((i) => i.value));
@@ -34,7 +33,7 @@
         : sort === "free" ? b.visaFreeDays - a.visaFreeDays
         : sort === "name" ? a.name.localeCompare(b.name, "ru")
         : routesOf(b.cc).length - routesOf(a.cc).length);
-      $("countries").innerHTML = list.length ? list.map(tile).join("")
+      $("countries").innerHTML = list.length ? head + list.map(tile).join("")
         : `<p class="empty">Таких стран нет. Снимите одну из кнопок выше.</p>`;
     };
     $("closed").innerHTML = d.countries.filter((c) => c.status === "closed").map(tile).join("");
