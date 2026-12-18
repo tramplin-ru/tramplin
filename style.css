@@ -217,3 +217,41 @@ main > .band > h2, .band > h2 { font-size: clamp(24px, 2.6vw, 32px); font-weight
   .summary a { padding: 4px 12px 4px 10px; font-size: 14px; }
   .summary b { font-size: 20px; }
 }
+
+/* Отдельные страницы */
+nav a[aria-current=page] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--ink); }
+.page { max-width: 1600px; margin-inline: auto; }
+.page > h1, .country-head h1 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; letter-spacing: -.025em; margin-bottom: 8px; }
+.page h2 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; margin: 32px 0 14px; }
+.intro { font-size: 17px; color: var(--muted); max-width: 50em; margin: 0 0 18px; }
+.intro a, .small a, .empty a { color: var(--blue); }
+.crumbs { margin: 0 0 12px; }
+.crumbs a { color: var(--blue); text-decoration: none; font-weight: 600; }
+.filters { margin-bottom: 16px; }
+.filters label { position: relative; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.tile {
+  display: grid; gap: 2px; text-decoration: none; background: var(--paper); border: 2px solid var(--line);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 14px 16px; transition: transform .1s, box-shadow .1s;
+}
+.tile:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--line); }
+.tile .flag { font-size: 40px; line-height: 1.1; }
+.tile b { font-size: 19px; }
+.tile .st, .kv .st { font-size: 13px; font-weight: 700; color: var(--green); }
+.tile.restricted .st, .tile.unknown .st, .kv .st.restricted, .kv .st.unknown { color: light-dark(#a86200, #ffc978); }
+.tile.closed .st, .kv .st.closed { color: var(--red); }
+.tile.closed { opacity: .7; }
+.tile.closed b { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.tile .meta { font-size: 14px; font-weight: 600; margin-top: 4px; }
+.tile .entry { font-size: 13px; color: var(--muted); }
+.country-head { display: flex; gap: 20px; align-items: center; margin-bottom: 14px; }
+.big-flag { font-size: clamp(64px, 8vw, 96px); line-height: 1; }
+.country-head .intro { margin: 0; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin: 0; }
+.kv div { background: var(--paper); border: 2px solid var(--line); border-radius: var(--r); padding: 10px 14px; }
+.kv dt { font-size: 13px; color: var(--muted); }
+.kv dd { margin: 2px 0 0; font-weight: 700; }
+.card.home p { margin: 0; font-size: 14px; }
+.how-box .path { margin-top: 8px; }
+.how-box h2, .closed h2 { margin-top: 28px; }
+.closed li a { text-decoration: none; }

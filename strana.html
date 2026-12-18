@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Страна — Трамплин</title>
+  <meta name="description" content="Пути переезда, визы и жильё в выбранной стране.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffd43b' stroke='%23161616' stroke-width='3'/%3E%3Cpath d='M7 23h9l9-12' stroke='%23161616' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    { const d = document.documentElement, t = localStorage.getItem("theme");
+      if (t) d.dataset.theme = t;
+      if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) d.classList.add("is-dark"); }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="countries">
+  <header id="bar" class="top band"></header>
+
+  <main class="band page">
+    <p class="crumbs"><a href="strany.html">← Все страны</a></p>
+    <div id="country"><p class="empty">Загружаем…</p></div>
+  </main>
+
+  <footer id="foot" class="band foot"></footer>
+
+  <script src="common.js"></script>
+  <script src="country.js"></script>
+</body>
+</html>

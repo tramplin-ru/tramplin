@@ -14,23 +14,8 @@
   </script>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header class="top band">
-    <a class="logo" href="#top" aria-label="Трамплин, на главную">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="9"/><path d="M7 23h9l9-12"/></svg>
-      Трамплин
-    </a>
-    <nav>
-      <a href="#match">Подбор</a>
-      <a href="#live">Где жить</a>
-      <a href="#how">Как это работает</a>
-      <a href="#closed">Куда закрыто</a>
-    </nav>
-    <button id="theme" class="theme" type="button" aria-label="Переключить тему">
-      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-    </button>
-  </header>
+<body data-page="index">
+  <header id="bar" class="top band"></header>
 
   <section class="hero band" id="top">
     <div class="hero-text">
@@ -138,47 +123,11 @@
       </div>
     </section>
 
-    <section id="live" class="band live">
-      <h2>Где жить, когда денег почти нет</h2>
-      <p class="intro">Жильё съедает больше всего денег. Вот способы, при которых оно стоит копейки или вообще ничего, от надёжных к временным.</p>
-      <div id="housing" class="cards"></div>
-    </section>
-
-    <section id="how" class="band how">
-      <h2>Как Трамплин считает</h2>
-      <ol class="path">
-        <li><b>Вы рассказываете</b> про возраст, деньги и языки. Ответы не покидают браузер.</li>
-        <li><b>Мы сверяем</b> с каждым путём: язык, сумма на старт, возраст и визовая ситуация для граждан РФ.</li>
-        <li><b>Вы видите разрыв</b>, а не отказ: «ещё 1 500 € — это 5 месяцев», «английский до B2 — около 8 месяцев».</li>
-        <li><b>Часто путь из двух прыжков:</b> сначала безвизовая страна рядом, где можно жить, работать и учить язык, а оттуда дальше.</li>
-      </ol>
-    </section>
-
-    <section id="closed" class="band closed">
-      <h2>Куда сейчас не пускают граждан РФ</h2>
-      <ul id="closed-list"></ul>
-    </section>
   </main>
 
-  <footer class="band foot">
-    <div>
-      <a class="logo" href="#top">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="9"/><path d="M7 23h9l9-12"/></svg>
-        Трамплин
-      </a>
-      <p>Некоммерческий проект. Собираем проверенные пути переезда для тех, кому помочь некому.</p>
-    </div>
-    <div>
-      <h3>Важно</h3>
-      <p>Это информация, а не консультация и не гарантия визы. Правила меняются: сверяйтесь с источниками в каждой карточке.</p>
-    </div>
-    <div>
-      <h3>Приватность</h3>
-      <p>Без cookies, аналитики и внешних запросов. Сайт помнит только выбранную тему.</p>
-      <p class="small">Данные проверены <span id="updated"></span></p>
-    </div>
-  </footer>
+  <footer id="foot" class="band foot"></footer>
 
+  <script src="common.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
