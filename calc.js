@@ -17,6 +17,7 @@
     if (q.has("sav")) $("c-save").value = q.get("sav");
     if (q.has("inc")) $("c-inc").value = q.get("inc");
     if (q.has("study")) pick("study", q.get("study"));
+    if (q.has("way")) pick("way", q.get("way"));
     $("c-back").checked = q.get("back") === "1";
     $("c-rate").value = q.get("rate") || d.meta.rubPerEUR;
     $("c-pick").innerHTML = list.map((c) => `<option value="${esc(c.cc)}"${c.cc === first ? " selected" : ""}>${esc(c.name)}</option>`).join("");
@@ -27,22 +28,26 @@
       $("c-pick").value = c.cc;
       $("c-warn").hidden = c.status === "open";
       $("c-warn").innerHTML = c.status === "open" ? "" : `<b>Для граждан РФ есть ограничения.</b> ${esc(c.entry)}. Сначала проверьте условия в посольстве.`;
-      const flat = document.querySelector("input[name=home]:checked").value === "flat";
+      const home = document.querySelector("input[name=home]:checked").value;
+      const flat = home === "flat", help = home === "help";
+      $("c-way-box").hidden = !c.groundEUR;
+      const ground = c.groundEUR && document.querySelector("input[name=way]:checked").value === "ground";
       const m = +document.querySelector("input[name=m]:checked").value;
       const save = Math.max(0, +$("c-save").value || 0);
       const inc = Math.max(0, +$("c-inc").value || 0);
-      const rent = Math.round(c.rentEUR * (flat ? 1.8 : 1));
-      const life = c.livingEUR - c.rentEUR + rent;
+      const rent = help ? 0 : Math.round(c.rentEUR * (flat ? 1.8 : 1));
+      const life = help ? Math.round((c.livingEUR - c.rentEUR) * 0.4) : c.livingEUR - c.rentEUR + rent;
       const study = document.querySelector("input[name=study]:checked").value === "paid";
       $("c-study-hint").textContent = c.studyNote ? `${c.name}: ${c.studyNote}.` : `${c.name}: стоимость учёбы пока не собрали, смотрите пути на странице страны.`;
       const lifeRow = c.proofEUR
         ? ["Блокированный счёт для визы", Math.max(c.proofEUR, life * m), `${c.proofNote}. Это ваши деньги на жизнь, но положить их на счёт нужно до визы`]
-        : [`Жизнь ${m} мес.`, life * m, `${m} × ${eur(life)}: аренда ${eur(rent)}, остальное еда, транспорт и связь`];
+        : [`Жизнь ${m} мес.`, life * m, help ? `${m} × ${eur(life)}: жильё за помощь, часто с едой; остальное связь, транспорт, мелочи` : `${m} × ${eur(life)}: аренда ${eur(rent)}, остальное еда, транспорт и связь`];
       const rows = [
-        ["Билет в одну сторону", c.flightEUR, "с багажом, из Москвы"],
-        ["Первая неделя", c.hostelEUR * 7 + 15 * 7, `хостел ${eur(c.hostelEUR)} за ночь и еда, пока ищете жильё. Это запас: если найдёте жильё сразу, деньги останутся`],
-        ["Документы", c.docsEUR, c.visaFreeDays ? "переводы, апостиль, страховка" : "виза, переводы, апостиль, страховка"],
-        ["Залог за жильё", rent, "обычно месяц аренды, его потом возвращают"],
+        ground ? ["Дорога по земле", c.groundEUR, c.groundNote] : ["Билет в одну сторону", c.flightEUR, "самолёт с багажом, из Москвы"],
+        help ? ["Первые ночи", c.hostelEUR * 3 + 15 * 3, `3 ночи в хостеле по ${eur(c.hostelEUR)} и еда, пока добираетесь до хоста`]
+          : ["Первая неделя", c.hostelEUR * 7 + 15 * 7, `хостел ${eur(c.hostelEUR)} за ночь и еда, пока ищете жильё. Это запас: если найдёте жильё сразу, деньги останутся`],
+        help ? ["Страховка и мелочи", 60, "медицинская страховка на месяц, SIM-карта"] : ["Документы", c.docsEUR, c.visaFreeDays ? "переводы, апостиль, страховка" : "виза, переводы, апостиль, страховка"],
+        help ? ["Взнос площадки", 50, "Workaway, Worldpackers или WWOOF, около 50 € в год"] : ["Залог за жильё", rent, "обычно месяц аренды, его потом возвращают"],
         lifeRow,
       ];
       if (study && c.studyEUR) rows.push(["Учёба, первый год", c.studyEUR, c.studyNote]);
@@ -52,7 +57,7 @@
       if ($("c-back").checked) rows.push(["Запас на билет обратно", c.flightEUR, "не тратьте его: это ваша страховка на худший случай"]);
       const total = rows.reduce((s, r) => s + r[1], 0);
       const have = save + inc * m;
-      $("c-where").innerHTML = `${flag(c.cc)}${esc(c.name)} · ${flat ? "студия" : "комната"} · ${m} мес.`;
+      $("c-where").innerHTML = `${flag(c.cc)}${esc(c.name)} · ${help ? "обмен трудом" : flat ? "студия" : "комната"} · ${m} мес.`;
       $("c-total").textContent = eur(total);
       const rate = Math.max(1, +$("c-rate").value || d.meta.rubPerEUR);
       $("c-rub").textContent = `≈ ${Math.round(total * rate / 1000).toLocaleString("ru-RU")} тыс. ₽ по курсу ${rate} ₽ за €`;
@@ -65,7 +70,7 @@
       $("c-rows").innerHTML = rows.map((r, i) => `
         <div class="c-row"><i style="background:${COLORS[i]}"></i><span><b>${esc(r[0])}</b><small>${esc(r[2])}</small></span><span class="c-sum">${eur(r[1])}</span></div>`).join("")
         + `<div class="c-row c-tot"><span></span><span><b>Итого</b></span><span class="c-sum">${eur(total)}</span></div>`;
-      history.replaceState(null, "", `?c=${c.cc}&home=${flat ? "flat" : "room"}&m=${m}&sav=${save}&inc=${inc}&study=${study ? "paid" : "none"}&rate=${rate}${$("c-back").checked ? "&back=1" : ""}`);
+      history.replaceState(null, "", `?c=${c.cc}&home=${home}${ground ? "&way=ground" : ""}&m=${m}&sav=${save}&inc=${inc}&study=${study ? "paid" : "none"}&rate=${rate}${$("c-back").checked ? "&back=1" : ""}`);
       $("c-tg").href = "https://t.me/share/url?" + new URLSearchParams({ url: location.href, text: `Посчитал переезд в ${c.name} на Трамплине: ${eur(total)}` });
     };
     $("c-share").addEventListener("click", () => {

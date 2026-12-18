@@ -7,7 +7,7 @@ window.T = (() => {
     ru: "русский", en: "английский", es: "испанский", de: "немецкий",
     tr: "турецкий", sr: "сербский", ko: "корейский", local: "язык страны",
   };
-  const TYPE = { live: "жить без визы", study: "учёба", scholarship: "стипендия", volunteer: "волонтёрство", work: "работа" };
+  const TYPE = { live: "жить без визы", nomad: "обмен трудом", study: "учёба", scholarship: "стипендия", volunteer: "волонтёрство", work: "работа" };
   const VISA = { open: ["визы дают", "ok"], restricted: ["виза с условиями", "warn"], unknown: ["визу проверить", "warn"], closed: ["закрыто", "warn"] };
   const STATUS = { open: "открыто", restricted: "с условиями", unknown: "проверить", closed: "закрыто" };
   const CONF = { high: "проверено по официальным источникам", medium: "частично проверено", low: "ориентир, нужна проверка" };
@@ -120,7 +120,7 @@ window.T = (() => {
         out.push({ months: m, pct: have / need, text: `${n[0].toUpperCase() + n.slice(1)} до ${req.level}: около ${months(m)}` });
       }
     }
-    const EDU = { school: 0, college: 0, uni: 1, bachelor: 2 };
+    const EDU = { nine: 0, school: 1, college: 1, uni: 2, bachelor: 3 };
     if (r.edu && (EDU[p.edu] ?? 0) < EDU[r.edu]) out.push({ months: 12, text: r.eduNote });
     const gap = r.startEUR - p.savings;
     if (gap > 0) {

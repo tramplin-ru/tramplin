@@ -7,7 +7,7 @@
     const langs = { en: $("en").value };
     for (const i of document.querySelectorAll(".langs input:checked")) langs[i.value] = i.value === "ru" ? "C2" : "B2";
     return {
-      types: $("goal").value === "all" ? ["live", "study", "scholarship", "volunteer", "work"] : [$("goal").value],
+      types: GOALS[$("goal").value] || GOALS.all,
       onlyEnRu: $("onlyEnRu").checked,
       age: Number($("age").value) || 0,
       savings: Number($("savings").value) || 0,
@@ -18,6 +18,11 @@
     };
   }
 
+  const GOALS = {
+    all: ["live", "nomad", "study", "scholarship", "volunteer", "work"],
+    nomad: ["nomad", "volunteer"], live: ["live"], study: ["study", "scholarship"], work: ["work"],
+    scholarship: ["scholarship"], volunteer: ["volunteer", "nomad"],
+  };
   const EN_HINT = {
     A0: "Учить придётся с нуля, это нормально.",
     A1: "Знаете отдельные слова и фразы.",
@@ -29,10 +34,11 @@
   const GOAL_HINT = {
     all: "Покажем все варианты.",
     live: "Переехать туда, где можно жить без визы, и работать удалённо.",
-    study: "Поступление в вуз, платно или бесплатно.",
+    nomad: "Жить за еду и кровать в хостелах и на фермах, волонтёрские программы.",
+    study: "Вузы, бесплатные места и полные стипендии.",
     scholarship: "Учёба, жильё и перелёт за счёт программы.",
     volunteer: "Проект на 2–12 месяцев с жильём и карманными.",
-    work: "Работа с жильём, например au pair.",
+    work: "Работа по договору в ЕАЭС и au pair.",
   };
   // Ответы хранятся только в адресе после #: браузер не отправляет эту часть на сервер
   const FIELDS = ["from", "age", "savings", "en", "goal", "save", "income", "edu"];

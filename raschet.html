@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ffd400">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612182038">
+  <link rel="stylesheet" href="style.css?v=202612182040">
 </head>
 <body data-page="calc">
   <header id="bar" class="top band"></header>
@@ -45,6 +45,14 @@
         <div class="chips" id="c-home">
           <label><input type="radio" name="home" value="room" checked><span>Комната</span></label>
           <label><input type="radio" name="home" value="flat"><span>Своя студия</span></label>
+          <label><input type="radio" name="home" value="help"><span>Обмен трудом</span></label>
+        </div>
+        <div id="c-way-box">
+          <p class="label">Дорога</p>
+          <div class="chips" id="c-way">
+            <label><input type="radio" name="way" value="plane" checked><span>Самолёт</span></label>
+            <label><input type="radio" name="way" value="ground"><span>Поезд или автобус</span></label>
+          </div>
         </div>
         <p class="label">Учёба</p>
         <div class="chips" id="c-study">
@@ -81,7 +89,7 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612182038"></script>
-  <script src="calc.js?v=202612182038"></script>
+  <script src="common.js?v=202612182040"></script>
+  <script src="calc.js?v=202612182040"></script>
 </body>
 </html>

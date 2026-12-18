@@ -19,6 +19,7 @@
             <div><b>Плюсы</b><ul>${h.pros.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
             <div><b>Минусы</b><ul>${h.cons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
           </div>
+          ${h.calc ? `<p><a class="u-go" href="${esc(h.calc)}">Посчитать дорогу и запас на старт →</a></p>` : ""}
           ${h.risk && h.risk !== "Нет" ? `<p class="h-warn"><b>Осторожно.</b> ${esc(h.risk)}</p>` : ""}
         </div>
       </details>`;
@@ -28,6 +29,7 @@
       $("housing").innerHTML = list.map(row).join("");
     };
     $("hf").addEventListener("change", draw);
+    $("cheap").innerHTML = d.cheapLife.map(([t, x]) => `<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("");
     $("scams").innerHTML = d.scams.map((s) => `<li>${esc(s)}</li>`).join("");
     draw();
   });
