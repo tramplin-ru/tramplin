@@ -22,3 +22,5 @@ GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
 ## Как добавить путь
 
 Скопировать любой объект в `routes` и заполнить поля. Обязательно: `sources` и `checked` (дата проверки).
+
+Шрифт Rubik лежит в fonts/ (SIL Open Font License), грузится с самого сайта, без запросов к Google.

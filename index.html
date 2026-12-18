@@ -3,125 +3,176 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Трамплин — пути переезда для молодых без денег и связей</title>
+  <title>Трамплин — пути переезда без денег и связей</title>
   <meta name="description" content="Куда реально уехать учиться в 17–25 без денег и поддержки: учёба, стипендии, волонтёрство. Подбор под ваш возраст, бюджет и языки.">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#4c6ef5">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c6ef5'/%3E%3Cpath d='M7 23h9l9-13' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffd43b' stroke='%23161616' stroke-width='3'/%3E%3Cpath d='M7 23h9l9-12' stroke='%23161616' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    { const d = document.documentElement, t = localStorage.getItem("theme");
+      if (t) d.dataset.theme = t;
+      if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) d.classList.add("is-dark"); }
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap bar">
-      <a class="logo" href="#top" aria-label="Трамплин — на главную">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7 23h9l9-13"/></svg>
-        <span>Трамплин</span>
-      </a>
-      <nav>
-        <a href="#match">Подбор</a>
-        <a href="#how">Как это работает</a>
-        <a href="#closed">Куда закрыто</a>
-        <a href="#about">О проекте</a>
-      </nav>
-    </div>
+  <header class="top band">
+    <a class="logo" href="#top" aria-label="Трамплин, на главную">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="9"/><path d="M7 23h9l9-12"/></svg>
+      Трамплин
+    </a>
+    <nav>
+      <a href="#match">Подбор</a>
+      <a href="#how">Как это работает</a>
+      <a href="#closed">Куда закрыто</a>
+    </nav>
+    <button id="theme" class="theme" type="button" aria-label="Переключить тему">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
   </header>
 
-  <section class="hero" id="top">
-    <div class="wrap">
-      <p class="eyebrow">Для тех, кому 17–25 и помочь некому</p>
-      <h1>Уехать учиться можно<br>даже без денег и связей</h1>
-      <p class="lead">Мы показываем не страны, а <b>пути</b>: учёба, стипендии, волонтёрство. И честно считаем, чего не хватает и сколько месяцев до цели.</p>
-      <ul class="stats">
-        <li><b id="stat-routes">—</b><span>путей в базе</span></li>
-        <li><b id="stat-updated">—</b><span>последняя проверка</span></li>
-        <li><b>0</b><span>данных о вас сохраняем</span></li>
-      </ul>
-      <a class="btn" href="#match">Подобрать путь ↓</a>
+  <section class="hero band" id="top">
+    <div class="hero-text">
+      <h1>Ни денег, ни связей? Прыгаем.</h1>
+      <p class="lead">Трамплин показывает, куда реально уехать учиться в 17–25 лет, когда помочь некому. Не страны, а пути: учёба, стипендии, волонтёрство. И честно считает, сколько месяцев до каждого.</p>
+      <a class="btn" href="#match">Подобрать мой путь</a>
+      <p class="small">Ничего не сохраняем и никуда не отправляем. Всё считается у вас в браузере.</p>
     </div>
+    <svg class="scene" viewBox="0 0 600 440" role="img" aria-label="Человечек с рюкзаком прыгает с трамплина через море к городу на холме">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky1"/><stop offset="1" class="sky2"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sea1"/><stop offset="1" class="sea2"/></linearGradient>
+        <clipPath id="frame"><rect x="4" y="4" width="592" height="432" rx="34"/></clipPath>
+      </defs>
+      <g clip-path="url(#frame)">
+        <rect width="600" height="440" fill="url(#sky)"/>
+        <g class="day">
+          <circle cx="500" cy="86" r="40" class="sun-c"/>
+          <path d="M70 92c0-16 22-22 32-12 6-14 32-14 38 2 16-2 22 16 10 22H76c-8 0-6-12-6-12z" class="cloud"/>
+          <path d="M300 58c0-12 16-16 24-8 5-10 24-10 28 2 12-2 16 12 7 16h-54c-6 0-5-10-5-10z" class="cloud"/>
+        </g>
+        <g class="night">
+          <path d="M520 70a34 34 0 1 1-40-30 26 26 0 0 0 40 30z" class="moon-c"/>
+          <g class="stars"><circle cx="90" cy="60" r="2.5"/><circle cx="180" cy="110" r="2"/><circle cx="260" cy="40" r="2.5"/><circle cx="380" cy="90" r="2"/><circle cx="430" cy="150" r="2"/><circle cx="560" cy="160" r="2.5"/><circle cx="40" cy="160" r="2"/></g>
+        </g>
+        <!-- далёкий берег с городом -->
+        <path d="M360 300c40-60 120-80 240-70v80H360z" class="hill-far"/>
+        <g class="city">
+          <rect x="440" y="196" width="26" height="60" rx="3"/>
+          <rect x="470" y="176" width="22" height="80" rx="3"/>
+          <rect x="496" y="206" width="30" height="50" rx="3"/>
+          <rect x="530" y="186" width="20" height="70" rx="3"/>
+          <path d="M481 176v-30" class="pole"/><path d="M481 146l22 7-22 7z" class="flag"/>
+        </g>
+        <g class="windows"><rect x="447" y="206" width="5" height="7"/><rect x="456" y="222" width="5" height="7"/><rect x="476" y="190" width="5" height="7"/><rect x="476" y="212" width="5" height="7"/><rect x="503" y="216" width="5" height="7"/><rect x="514" y="232" width="5" height="7"/><rect x="536" y="198" width="5" height="7"/></g>
+        <!-- море -->
+        <rect x="0" y="300" width="600" height="140" fill="url(#sea)"/>
+        <path d="M60 340q15-8 30 0t30 0M250 372q15-8 30 0t30 0M420 334q15-8 30 0t30 0" class="wave"/>
+        <!-- ближний берег -->
+        <path d="M0 290c60-10 140-6 190 10l14 140H0z" class="ground"/>
+        <path d="M0 290c60-10 140-6 190 10l3 18C130 304 60 302 0 308z" class="ground-light"/>
+        <!-- трамплин -->
+        <path d="M70 292l12-34h12l-8 34z" class="stand"/>
+        <path d="M30 264l170-22" class="board"/>
+        <path d="M30 268l170-22" class="board-shadow"/>
+        <!-- траектория -->
+        <path d="M200 238C260 120 380 110 452 168" class="trail"/>
+        <!-- человечек -->
+        <g class="hero-guy" transform="translate(268 120) rotate(-18)">
+          <rect x="-24" y="2" width="22" height="34" rx="7" class="pack"/>
+          <rect x="-10" y="0" width="26" height="40" rx="12" class="body"/>
+          <circle cx="4" cy="-14" r="15" class="head"/>
+          <path d="M-2 -18c6-10 20-8 22 4" class="hair"/>
+          <circle cx="10" cy="-14" r="2.2" class="eye"/>
+          <path d="M6 -6q5 3 9 -1" class="smile"/>
+          <path d="M14 10l20-14M-6 12l-14 -12" class="limb"/>
+          <path d="M-2 38l-10 22M10 38l16 16" class="limb"/>
+        </g>
+      </g>
+      <rect x="4" y="4" width="592" height="432" rx="34" class="frame"/>
+    </svg>
   </section>
 
-  <main class="wrap">
-    <section id="match">
-      <h2 class="section-title">Ваша ситуация</h2>
-      <form id="form" autocomplete="off">
-        <fieldset>
-          <legend>Деньги и возраст</legend>
-          <label>Возраст <input type="number" id="age" min="14" max="60" value="19"></label>
-          <label>Накопления, € <input type="number" id="savings" min="0" step="100" value="4000"></label>
-          <label>Откладываю в месяц, € <input type="number" id="save" min="0" step="50" value="300"></label>
-          <label>Доход на жизнь в месяц, € <input type="number" id="income" min="0" step="50" value="900"></label>
-        </fieldset>
-        <fieldset>
-          <legend>Языки</legend>
-          <label>Английский
-            <select id="en">
-              <option value="A0">нет</option><option value="A1">A1</option>
-              <option value="A2" selected>A2</option><option value="B1">B1</option>
-              <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
-            </select>
-          </label>
-          <label class="check"><input type="checkbox" id="ru" checked> Русский свободно</label>
-          <p class="hint">Другие языки на уровне B2+</p>
+  <main>
+    <section id="match" class="band match">
+      <h2>Расскажите о себе</h2>
+      <form id="form" class="story" autocomplete="off">
+        <p>
+          Мне <input id="age" type="number" inputmode="numeric" min="14" max="60" value="19" aria-label="Возраст"> лет.
+          Накоплено <input id="savings" type="number" inputmode="numeric" min="0" step="100" value="4000" aria-label="Накопления в евро"> €,
+          могу откладывать <input id="save" type="number" inputmode="numeric" min="0" step="50" value="300" aria-label="Откладываю в месяц, евро"> € в месяц,
+          а на жизнь у меня <input id="income" type="number" inputmode="numeric" min="0" step="50" value="900" aria-label="Доход на жизнь в месяц, евро"> € в месяц.
+        </p>
+        <div class="row">
+          <span class="label">Английский</span>
+          <div class="seg" role="radiogroup" aria-label="Уровень английского" id="en">
+            <label><input type="radio" name="en" value="A0"><span>нет</span></label>
+            <label><input type="radio" name="en" value="A1"><span>A1</span></label>
+            <label><input type="radio" name="en" value="A2" checked><span>A2</span></label>
+            <label><input type="radio" name="en" value="B1"><span>B1</span></label>
+            <label><input type="radio" name="en" value="B2"><span>B2</span></label>
+            <label><input type="radio" name="en" value="C1"><span>C1+</span></label>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Ещё свободно говорю</span>
           <div class="chips langs">
-            <label class="chip"><input type="checkbox" value="es"><span>испанский</span></label>
-            <label class="chip"><input type="checkbox" value="de"><span>немецкий</span></label>
-            <label class="chip"><input type="checkbox" value="tr"><span>турецкий</span></label>
-            <label class="chip"><input type="checkbox" value="sr"><span>сербский</span></label>
-            <label class="chip"><input type="checkbox" value="ko"><span>корейский</span></label>
+            <label><input type="checkbox" id="ru" value="ru" checked><span>по-русски</span></label>
+            <label><input type="checkbox" value="es"><span>по-испански</span></label>
+            <label><input type="checkbox" value="de"><span>по-немецки</span></label>
+            <label><input type="checkbox" value="tr"><span>по-турецки</span></label>
+            <label><input type="checkbox" value="sr"><span>по-сербски</span></label>
+            <label><input type="checkbox" value="ko"><span>по-корейски</span></label>
           </div>
-        </fieldset>
-        <fieldset class="wide">
-          <legend>Что рассматриваю</legend>
+        </div>
+        <div class="row">
+          <span class="label">Рассматриваю</span>
           <div class="chips types">
-            <label class="chip"><input type="checkbox" value="study" checked><span>🎓 учёба</span></label>
-            <label class="chip"><input type="checkbox" value="scholarship" checked><span>🏅 стипендии</span></label>
-            <label class="chip"><input type="checkbox" value="volunteer" checked><span>🤝 волонтёрство</span></label>
-            <label class="chip"><input type="checkbox" value="work" checked><span>🧳 работа</span></label>
+            <label><input type="checkbox" value="study" checked><span>учёбу</span></label>
+            <label><input type="checkbox" value="scholarship" checked><span>стипендии</span></label>
+            <label><input type="checkbox" value="volunteer" checked><span>волонтёрство</span></label>
+            <label><input type="checkbox" value="work" checked><span>работу</span></label>
           </div>
-          <label class="check"><input type="checkbox" id="onlyEnRu"> Только обучение на английском или русском</label>
-        </fieldset>
+        </div>
+        <label class="toggle"><input type="checkbox" id="onlyEnRu"><span></span>Учиться готов только на английском или русском</label>
       </form>
 
       <div id="summary" class="summary" aria-live="polite"></div>
-      <section id="results"></section>
+      <div id="results"></div>
     </section>
 
-    <section id="how">
-      <h2 class="section-title">Как это работает</h2>
-      <ol class="steps">
-        <li><b>Вы вводите</b> возраст, деньги и языки. Всё считается в браузере и никуда не отправляется.</li>
-        <li><b>Мы сравниваем</b> с требованиями каждого пути: язык, сумма на старте, возраст, визовая ситуация для граждан РФ.</li>
-        <li><b>Вы видите разрыв:</b> «+1 500 € — это 5 месяцев накоплений», «английский до B2 — около 8 месяцев». План, а не отказ.</li>
+    <section id="how" class="band how">
+      <h2>Как Трамплин считает</h2>
+      <ol class="path">
+        <li><b>Вы рассказываете</b> про возраст, деньги и языки. Ответы не покидают браузер.</li>
+        <li><b>Мы сверяем</b> с каждым путём: язык, сумма на старт, возраст и визовая ситуация для граждан РФ.</li>
+        <li><b>Вы видите разрыв</b>, а не отказ: «ещё 1 500 € — это 5 месяцев», «английский до B2 — около 8 месяцев».</li>
       </ol>
-      <div class="note">
-        <b>Совет:</b> часто путь — это два шага. Сначала безвизовая страна рядом, где можно жить, работать и учить язык, потом дальше.
-      </div>
+      <p class="tip">Часто путь из двух прыжков: сначала безвизовая страна рядом, где можно жить, работать и учить язык, а оттуда дальше.</p>
     </section>
 
-    <section id="closed">
-      <h2 class="section-title">Куда сейчас закрыто для граждан РФ</h2>
-      <ul id="closed-list" class="closed-list"></ul>
+    <section id="closed" class="band closed">
+      <h2>Куда сейчас не пускают граждан РФ</h2>
+      <ul id="closed-list"></ul>
     </section>
   </main>
 
-  <footer class="site-footer" id="about">
-    <div class="wrap cols">
-      <div>
-        <a class="logo" href="#top">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7 23h9l9-13"/></svg>
-          <span>Трамплин</span>
-        </a>
-        <p>Независимый некоммерческий проект. Собираем проверенные пути переезда для молодых людей без денег и поддержки.</p>
-      </div>
-      <div>
-        <h4>Важно</h4>
-        <p>Это информация, а не консультация и не гарантия визы. Правила меняются — сверяйтесь с источниками в каждой карточке.</p>
-      </div>
-      <div>
-        <h4>Приватность</h4>
-        <p>Без cookies, аналитики и внешних скриптов. Ваши ответы не покидают браузер.</p>
-        <p class="muted">Данные обновлены: <span id="updated"></span></p>
-      </div>
+  <footer class="band foot">
+    <div>
+      <a class="logo" href="#top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="9"/><path d="M7 23h9l9-12"/></svg>
+        Трамплин
+      </a>
+      <p>Некоммерческий проект. Собираем проверенные пути переезда для тех, кому помочь некому.</p>
+    </div>
+    <div>
+      <h3>Важно</h3>
+      <p>Это информация, а не консультация и не гарантия визы. Правила меняются: сверяйтесь с источниками в каждой карточке.</p>
+    </div>
+    <div>
+      <h3>Приватность</h3>
+      <p>Без cookies, аналитики и внешних запросов. Сайт помнит только выбранную тему.</p>
+      <p class="small">Данные проверены <span id="updated"></span></p>
     </div>
   </footer>
 
