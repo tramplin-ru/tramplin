@@ -661,3 +661,4 @@ ul.facts a { color: inherit; text-decoration: none; } ul.facts a:hover { color: 
 .f-sub a + a { margin-left: 16px; }
 .buddy-a { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
 @media (max-width: 720px) { .tg-top { margin-left: auto; } }
+.rules { padding-left: 22px; } .rules li { margin: 8px 0; } .rules-l { color: var(--accent); font-size: 15px; }
