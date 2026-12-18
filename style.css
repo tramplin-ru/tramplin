@@ -384,3 +384,16 @@ ul.facts b { font-weight: 700; }
 .next .btn2:not(.hot) { border: 1px solid var(--rule); border-radius: 4px; }
 .page > .cta { margin-top: 32px; }
 .page > .cta .btn2:not(.hot) { color: var(--accent); }
+
+/* Подвал v2 */
+.foot { display: block; margin-top: 64px; padding-bottom: 20px; }
+.f-cols { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr; gap: 32px 40px; }
+@media (max-width: 900px) { .f-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .f-cols { grid-template-columns: minmax(0, 1fr); } }
+.f-nav { display: flex; flex-direction: column; gap: 2px; margin: 0; }
+.f-nav a { color: var(--ink); text-decoration: none; font-size: 15px; padding: 3px 0; width: max-content; }
+.f-nav a:hover { color: var(--accent); text-decoration: underline; }
+.f-sub { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 14px; }
+.f-sub a { color: var(--accent); }
+.results + * , .page { margin-bottom: 0; }
+.foot { margin-top: 24px; }

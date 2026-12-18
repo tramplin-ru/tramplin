@@ -41,12 +41,20 @@ window.T = (() => {
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       </button>`;
+    const FOOT_NAV = [["./", "Подбор путей"], ["strany.html", "Все страны"], ["raschet.html", "Калькулятор переезда"], ["srochno.html", "Уехать срочно"], ["zhilyo.html", "Где жить дёшево"], ["o-proekte.html", "О проекте"]];
     $("foot").innerHTML = `
-      <div><a class="logo" href="./">${logo}</a>
-        <p>Некоммерческий проект. Собираем проверенные пути переезда для тех, кому помочь некому.</p></div>
-      <div><h3>Важно</h3><p>Это информация, а не консультация и не гарантия визы. Правила меняются: сверяйтесь с источниками.</p></div>
-      <div><h3>Приватность</h3><p>Без cookies, аналитики и внешних запросов. Сайт помнит только выбранную тему.</p>
-        <p class="small">Данные проверены <span id="updated">…</span></p></div>`;
+      <div class="f-cols">
+        <div><a class="logo" href="./">${logo}</a>
+          <p>Некоммерческий справочник. Собираем проверенные пути переезда для тех, кому помочь некому.</p></div>
+        <nav class="f-nav" aria-label="Разделы"><h3>Разделы</h3>${FOOT_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
+        <div><h3>Важно</h3><p>Это информация, а не консультация и не гарантия визы. Правила меняются: сверяйтесь с источниками у каждого пути.</p></div>
+        <div><h3>Приватность</h3><p>Без cookies, аналитики и внешних запросов. Сайт помнит только выбранную тему.</p>
+          <p>Данные проверены <span id="updated">…</span></p></div>
+      </div>
+      <div class="f-sub">
+        <span>2026 · Трамплин · некоммерческий справочник</span>
+        <a href="https://github.com/tramplin-ru/tramplin/issues/new" rel="noopener noreferrer" target="_blank">Сообщить об ошибке или предложить путь</a>
+      </div>`;
 
     const media = matchMedia("(prefers-color-scheme: dark)");
     const apply = () => {
