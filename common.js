@@ -50,6 +50,7 @@ window.T = (() => {
     "strany.html": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
     "raschet.html": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/>',
     "podgotovka.html": '<path d="M9 5h10M9 12h10M9 19h10M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/>',
+    "shablony.html": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     "srochno.html": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12h18"/>',
     "zhilyo.html": '<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
     "sravnit.html": '<path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6h6zM18 8l-3 6h6z"/>',
@@ -65,7 +66,7 @@ window.T = (() => {
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       </button>`;
-    const FOOT_NAV = [["./", "Подбор путей"], ["strany.html", "Все страны"], ["raschet.html", "Калькулятор переезда"], ["podgotovka.html", "План подготовки"], ["srochno.html", "Уехать срочно"], ["zhilyo.html", "Где жить дёшево"], ["sravnit.html", "Сравнить страны"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]];
+    const FOOT_NAV = [["./", "Подбор путей"], ["strany.html", "Все страны"], ["raschet.html", "Калькулятор переезда"], ["podgotovka.html", "План подготовки"], ["shablony.html", "Шаблоны писем"], ["srochno.html", "Уехать срочно"], ["zhilyo.html", "Где жить дёшево"], ["sravnit.html", "Сравнить страны"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]];
     $("foot").innerHTML = `
       <div class="f-cols">
         <div><a class="logo" href="./">${logo}</a>

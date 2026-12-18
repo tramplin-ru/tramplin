@@ -2036,12 +2036,20 @@
     ],
     "ifFail": [
       [
+        "Вернуться — не провал",
+        "Сменить страну или вернуться домой — нормальный шаг, так делают очень многие. Опыт, язык и документы останутся с вами."
+      ],
+      [
         "Не задерживайтесь дольше разрешённого",
         "Следите за сроком безвизового пребывания. Просрочка грозит штрафом и запретом на въезд, а это закроет страну надолго. Лучше выехать вовремя и вернуться позже."
       ],
       [
         "Держите деньги на обратный билет",
         "Неприкосновенный запас на дорогу домой или в соседнюю безвизовую страну решает почти любую проблему."
+      ],
+      [
+        "Закройте дела перед выездом",
+        "Предупредите хозяина жилья заранее, как сказано в договоре, и заберите залог. Если вставали на учёт или оформляли статус, узнайте, нужно ли сняться с учёта. Это защищает от штрафов и проблем при следующем въезде."
       ],
       [
         "Потеряли паспорт",
@@ -2249,6 +2257,100 @@
         "Безвиз — не разрешение на работу",
         "Въезд без визы в Грузию, Турцию или Сербию сам по себе не даёт права работать на местного работодателя. Правила разные, проверяйте их для своей страны."
       ]
+    ],
+    "parents": [
+      [
+        "Покажите официальную страницу",
+        "Ссылка на сайт программы, условия, куратор, страховка и жильё убеждают лучше любых слов. Распечатайте расчёт денег с сайта."
+      ],
+      [
+        "Говорите про план Б",
+        "Скажите, сколько отложено на обратный билет и что вы будете делать, если не получится. Родителей пугает неизвестность, а не сам отъезд."
+      ],
+      [
+        "Договоритесь о связи",
+        "Раз в неделю созвон, адрес жилья и контакт куратора у родных. Это успокаивает обе стороны."
+      ],
+      [
+        "Если поддержки нет",
+        "Это тяжело, но не приговор: многие уезжают без одобрения семьи. Не ругайтесь перед отъездом — отношения часто налаживаются, когда родные видят, что у вас всё в порядке."
+      ]
+    ],
+    "poa": [
+      [
+        "Доверенность на документы",
+        "Нотариальная доверенность на близкого человека: забрать справку из вуза или колледжа, оригинал диплома, почту, получить документы в МФЦ. Перечислите в ней конкретные полномочия."
+      ],
+      [
+        "Банки",
+        "Многие банки принимают только свою форму доверенности или требуют присутствия. Узнайте в своём банке до отъезда."
+      ],
+      [
+        "Сделайте за границей, если забыли",
+        "Доверенность можно оформить и в консульстве России, но запись туда бывает на недели вперёд."
+      ]
+    ],
+    "life": [
+      [
+        "Врач без страховки — дорого",
+        "Приём у врача за границей может стоить 50–500 €. Купите страховку, которая покрывает лечение, и сохраните номер страховой в телефоне."
+      ],
+      [
+        "Аптечка",
+        "Многие привычные лекарства за границей продают только по рецепту. Возьмите то, что пьёте постоянно, с рецептом или выпиской, а также жаропонижающее и средства от простуды и отравления."
+      ],
+      [
+        "Залог за жильё",
+        "Обычно просят 1–2 месяца аренды вперёд плюс первый месяц. Залог возвращают при выезде, если всё цело: фотографируйте квартиру при заезде."
+      ],
+      [
+        "Российский номер",
+        "Он нужен для входа в Госуслуги и банки. Перейдите на тариф с минимальной платой и узнайте у оператора, работают ли звонки и СМС через Wi-Fi и в роуминге. Пополняйте баланс заранее."
+      ],
+      [
+        "Местная SIM-карта",
+        "Для местных сервисов, такси и работы нужен местный номер. Обычно её продают по загранпаспорту."
+      ]
     ]
+  },
+  "buddyCheck": [
+    "Поговорите по видео до того, как скидываться на жильё.",
+    "Посмотрите его профили и общих знакомых, спросите в чате, знает ли его кто-то.",
+    "Договор аренды — на обоих, или хотя бы письменная договорённость, кто сколько платит.",
+    "Не отправляйте деньги «за двоих» до того, как увидите жильё.",
+    "Первые дни живите в хостеле вместе — так проще понять, уживётесь ли."
+  ],
+  "templates": {
+    "letters": [
+      {
+        "id": "host",
+        "title": "Хозяину хостела или фермы (Workaway, Worldpackers)",
+        "text": "Hi [Name],\n\nMy name is [Your name], I'm [age] and from Russia. I'm planning to be in [city/country] from [date] to [date] and I'd love to help at your [hostel/farm].\n\nI read your profile carefully and I think I can be useful with [cleaning, reception, gardening, social media, cooking — choose 2–3]. I speak Russian and [English level] English.\n\nCould you tell me if these dates work for you, how many hours a day you expect and what kind of accommodation you offer?\n\nThank you and have a nice day,\n[Your name]"
+      },
+      {
+        "id": "visa",
+        "title": "Куратору программы: вопрос о визе и документах",
+        "text": "Dear [Name],\n\nI'm [Your name], selected for [programme name] starting on [date]. I'm a Russian citizen, and I'd like to make sure I prepare everything correctly.\n\nCould you please tell me:\n1. Which documents does the organisation provide for my visa application?\n2. Should I apply in Russia or in another country?\n3. Is health insurance included, or should I buy it myself?\n\nThank you for your help,\n[Your name]"
+      },
+      {
+        "id": "uni",
+        "title": "В приёмную комиссию: вопрос о поступлении",
+        "text": "Dear Admissions Office,\n\nMy name is [Your name], I'm a Russian citizen finishing [school/college] in [year]. I'm interested in the [programme name] programme.\n\nCould you please clarify:\n1. Is my [certificate/diploma] accepted for admission, or is a foundation year required?\n2. Which language certificate and minimum score do you accept?\n3. What is the application deadline for international students?\n\nThank you in advance,\n[Your name]"
+      },
+      {
+        "id": "thanks",
+        "title": "После отказа: вежливо спросить, что улучшить",
+        "text": "Dear [Name],\n\nThank you for considering my application to [programme name]. I understand the decision.\n\nIf possible, could you share any feedback on how I could make my application stronger next time?\n\nBest regards,\n[Your name]"
+      }
+    ],
+    "mistakes": [
+      "Одно письмо всем программам. Комиссия сразу видит шаблон: упомяните конкретный проект и почему именно он.",
+      "Пересказ резюме. Письмо — о мотивации и о том, что вы сделаете, а не список оценок.",
+      "Общие слова вроде «я ответственный и коммуникабельный». Нужен пример: что сделали, когда, что получилось.",
+      "Ничего про будущее. Скажите, что будете делать после программы и как она поможет.",
+      "Ошибки и лишний объём. Держитесь лимита слов, дайте прочитать кому-то ещё, проверьте английский.",
+      "Подача в последний день. Сайты падают, документы теряются: подавайте за неделю."
+    ],
+    "motivation": "Dear [Committee / Organisation],\n\nI am applying for [programme] because [one concrete reason connected to this programme].\n\n[Experience: what you did — a volunteer project, job, school activity — and what you learned from it.]\n\nDuring the programme I would like to [what you want to do and learn], and I can contribute [your skills].\n\nAfter the programme I plan to [your next step], and this experience will help me [how].\n\nThank you for considering my application.\n[Your name]"
   }
 }
