@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ffd400">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612182028">
+  <link rel="stylesheet" href="style.css?v=202612182029">
 </head>
 <body data-page="index">
   <header id="bar" class="top band"></header>
@@ -98,6 +98,12 @@
   <main>
     <section id="match" class="band quiz">
       <form id="form" autocomplete="off">
+        <p class="from"><label>Вы сейчас
+          <select id="from" aria-label="Где вы сейчас">
+            <option value="ru" selected>в России</option>
+          </select></label>
+          <small class="hint">Пока считаем только для граждан РФ, которые уезжают из России.</small>
+        </p>
         <div class="q">
           <label>Мне лет<input id="age" type="number" inputmode="numeric" min="14" max="60" value="19"><small class="hint">У многих программ есть предел по возрасту.</small></label>
           <label>Накоплено, €<input id="savings" type="number" inputmode="numeric" min="0" step="100" value="300"><small class="hint">Что будет на руках к отъезду. <a href="raschet.html">Сколько нужно?</a></small></label>
@@ -153,7 +159,7 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612182028"></script>
-  <script src="app.js?v=202612182028"></script>
+  <script src="common.js?v=202612182029"></script>
+  <script src="app.js?v=202612182029"></script>
 </body>
 </html>

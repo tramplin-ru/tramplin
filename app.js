@@ -35,7 +35,7 @@
     work: "Работа с жильём, например au pair.",
   };
   // Ответы хранятся только в адресе после #: браузер не отправляет эту часть на сервер
-  const FIELDS = ["age", "savings", "en", "goal", "save", "income", "edu"];
+  const FIELDS = ["from", "age", "savings", "en", "goal", "save", "income", "edu"];
   function toHash() {
     const q = new URLSearchParams();
     for (const f of FIELDS) q.set(f, $(f).value);
