@@ -538,3 +538,8 @@ ul.facts a { color: inherit; text-decoration: none; } ul.facts a:hover { color: 
 .small, .r-t small, .line, .hint, .u-d small, .u-h small, .c-row small { line-height: 1.55; }
 .toggle { margin-left: 0; padding-left: 0; }
 @media (max-width: 400px) { .tabs { gap: 10px; } .tabs button { font-size: 14px; } }
+.globe canvas { cursor: grab; outline-offset: 4px; }
+.globe { overflow: hidden; }
+.g-zoom { position: absolute; right: 0; top: 0; display: grid; gap: 4px; }
+.g-zoom button { width: 36px; height: 36px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); font: 700 20px/1 var(--head); cursor: pointer; padding: 0; }
+.g-zoom button:hover { background: var(--yellow); color: #121212; }

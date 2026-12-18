@@ -29,13 +29,13 @@
     }
     centers.am = [44.8, 40.2]; centers.ge = [43.6, 42.1]; centers.rs = [20.8, 44.1]; centers.kr = [127.8, 36.4];
 
-    let R = 0, cx = 0, cy = 0, dpr = 1;
+    let R = 0, R0 = 0, zoom = 1, cx = 0, cy = 0, dpr = 1;
     function resize() {
       dpr = Math.min(devicePixelRatio || 1, 2);
       const size = box.clientWidth;
       canvas.width = canvas.height = Math.round(size * dpr);
       canvas.style.width = canvas.style.height = size + "px";
-      R = size * dpr * 0.46; cx = cy = size * dpr / 2;
+      R0 = size * dpr * 0.46; R = R0 * zoom; cx = cy = size * dpr / 2;
     }
     resize();
     addEventListener("resize", () => { resize(); draw(); });
@@ -89,6 +89,7 @@
     function draw() {
       const k = colors();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R0, 0, Math.PI * 2); ctx.clip(); // при приближении глобус остаётся кругом
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = k.sea; ctx.fill();
       ctx.lineJoin = "round";
       for (const s of shapes) {
@@ -133,7 +134,8 @@
         if (hv) { ctx.beginPath(); ctx.arc(hx, hy, 4 * dpr, 0, Math.PI * 2); ctx.fillStyle = k.rim; ctx.fill(); }
         if (last && arcT >= 1) { ctx.beginPath(); ctx.arc(last[0], last[1], 5 * dpr, 0, Math.PI * 2); ctx.fillStyle = k.now; ctx.fill(); ctx.strokeStyle = k.rim; ctx.lineWidth = 1.5 * dpr; ctx.stroke(); }
       }
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.strokeStyle = k.rim; ctx.lineWidth = 2.5 * dpr; ctx.stroke();
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(cx, cy, Math.min(R, R0), 0, Math.PI * 2); ctx.strokeStyle = k.rim; ctx.lineWidth = 2.5 * dpr; ctx.stroke();
     }
     function vec([lon, lat]) {
       const l = lon * rad, p = lat * rad;
@@ -157,6 +159,8 @@
     // Анимация: поворот к стране → прыжок → пауза → следующая
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let phase = "turn", t0 = performance.now(), from = [lon0, lat0], running = true;
+    let manualUntil = 0, zFrom = 1; // пока человек крутит сам, автопилот ждёт
+    const setZoom = (z) => { zoom = Math.max(1, Math.min(5, z)); R = R0 * zoom; };
     const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
     function aim(cc) {
       const [lon, lat] = centers[cc];
@@ -165,12 +169,16 @@
     }
     function frame(now) {
       if (!running) return;
+      if (now < manualUntil) { requestAnimationFrame(frame); return; }
+      if (manualUntil) { manualUntil = 0; phase = "turn"; t0 = now; from = [lon0, lat0]; zFrom = zoom; target = (target + 1) % ORDER.length; label.hidden = true; }
       const cc = ORDER[target];
       const to = aim(cc);
       if (phase === "turn") {
         const t = Math.min(1, (now - t0) / 1400), e = ease(t);
         let dl = ((to[0] - from[0] + 540) % 360) - 180;
         lon0 = from[0] + dl * e; lat0 = from[1] + (to[1] - from[1]) * e; arcT = 0;
+        if (zFrom !== 1) setZoom(zFrom + (1 - zFrom) * e);
+        if (t >= 1) zFrom = 1;
         if (t >= 1) { phase = "jump"; t0 = now; }
       } else if (phase === "jump") {
         arcT = Math.min(1, (now - t0) / 1100);
@@ -208,7 +216,52 @@
       if (still) draw();
     });
     canvas.addEventListener("mouseleave", () => { hover = ""; canvas.style.cursor = ""; if (still) draw(); });
-    canvas.addEventListener("click", (ev) => { const cc = pick(ev); if (cc) location.href = `strana.html?c=${cc}`; });
+    // Крутить мышью или пальцем, приближать колёсиком, щипком или кнопками
+    const pts = new Map();
+    let moved = 0, pinch = 0;
+    function touched() { manualUntil = performance.now() + 7000; arcT = 0; }
+    function redraw() { if (still || manualUntil) draw(); }
+    canvas.addEventListener("pointerdown", (ev) => {
+      pts.set(ev.pointerId, [ev.clientX, ev.clientY]); moved = 0;
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+      canvas.setPointerCapture(ev.pointerId);
+    });
+    canvas.addEventListener("pointermove", (ev) => {
+      const p = pts.get(ev.pointerId);
+      if (!p) return;
+      const dx = ev.clientX - p[0], dy = ev.clientY - p[1];
+      pts.set(ev.pointerId, [ev.clientX, ev.clientY]);
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()], dist = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (pinch) setZoom(zoom * dist / pinch);
+        pinch = dist; touched(); redraw(); return;
+      }
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (moved < 4) return;
+      const k = (dpr / R) * (180 / Math.PI);
+      lon0 -= dx * k; lat0 = Math.max(-80, Math.min(80, lat0 + dy * k));
+      touched(); label.hidden = true; canvas.style.cursor = "grabbing"; redraw();
+    });
+    const up = (ev) => { pts.delete(ev.pointerId); pinch = 0; canvas.style.cursor = ""; };
+    canvas.addEventListener("pointerup", up);
+    canvas.addEventListener("pointercancel", up);
+    canvas.addEventListener("wheel", (ev) => {
+      if (!ev.ctrlKey && document.activeElement !== canvas) return; // не мешаем прокрутке страницы
+      ev.preventDefault();
+      setZoom(zoom * Math.exp(-ev.deltaY * 0.0015)); touched(); redraw();
+    }, { passive: false });
+    box.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => {
+      setZoom(b.dataset.zoom === "0" ? 1 : zoom * (+b.dataset.zoom)); touched(); redraw();
+    }));
+    canvas.addEventListener("keydown", (ev) => {
+      const step = 8 / zoom, keys = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+      if (keys[ev.key]) { lon0 += keys[ev.key][0]; lat0 = Math.max(-80, Math.min(80, lat0 + keys[ev.key][1])); }
+      else if (ev.key === "+" || ev.key === "=") setZoom(zoom * 1.4);
+      else if (ev.key === "-") setZoom(zoom / 1.4);
+      else return;
+      ev.preventDefault(); touched(); redraw();
+    });
+    canvas.addEventListener("click", (ev) => { if (moved >= 4) return; const cc = pick(ev); if (cc) location.href = `strana.html?c=${cc}`; });
     new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   }
 }
