@@ -537,3 +537,4 @@ ul.facts a { color: inherit; text-decoration: none; } ul.facts a:hover { color: 
 .c-rub label { font-weight: 400; color: var(--muted); font-size: 15px; }
 .small, .r-t small, .line, .hint, .u-d small, .u-h small, .c-row small { line-height: 1.55; }
 .toggle { margin-left: 0; padding-left: 0; }
+@media (max-width: 400px) { .tabs { gap: 10px; } .tabs button { font-size: 14px; } }

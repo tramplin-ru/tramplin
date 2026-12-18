@@ -4,7 +4,7 @@
   const { $, esc, data, date, evaluate, card } = window.T;
 
   function readProfile() {
-    const langs = { en: $("en").value };
+    const langs = { en: $("en").value, ru: "C2" }; // уезжают из России: русский есть всегда
     for (const i of document.querySelectorAll(".langs input:checked")) langs[i.value] = i.value === "ru" ? "C2" : "B2";
     return {
       types: GOALS[$("goal").value] || GOALS.all,
@@ -76,19 +76,22 @@
       `<button type="button" role="tab" data-tab="${id}" aria-selected="${id === tab}">${name}<sup>${list.length}</sup></button>`).join("");
     const list = groups[tab][1];
     $("results").innerHTML = list.length
-      ? `<div class="board">${list.map((e) => card(d, e)).join("")}</div>` + (tab === "now" ? almost(all) : "")
+      ? `<div class="board">${list.map((e) => card(d, e)).join("")}</div>` + (tab === "now" ? almost(all, groups) : "")
       : emptyState(groups, all);
   }
 
   // «Почти хватает»: пути, где не хватает только денег, и немного
-  function almost(all) {
+  function almost(all, groups) {
     const p = readProfile();
-    const near = all.filter((e) => !e.ready && !e.fatal && e.g.filter((x) => !x.soft).length === 1 && e.r.startEUR - p.savings > 0 && e.r.startEUR - p.savings <= 1000)
+    // Только то, куда можно выехать в любой момент: без приёмных кампаний и стипендий
+    const NOW = ["live", "nomad", "work", "volunteer"];
+    const near = all.filter((e) => NOW.includes(e.r.type) && !e.ready && !e.fatal && e.g.filter((x) => !x.soft).length === 1 && e.r.startEUR - p.savings > 0 && e.r.startEUR - p.savings <= 1000)
       .sort((a, b) => a.r.startEUR - b.r.startEUR).slice(0, 4);
     if (!near.length) return "";
+    const GROUND = ["ge", "am", "kz"];
     return `<div class="almost"><p><b>Почти хватает.</b> Не хватает только денег, и немного:</p>
-      <ul>${near.map((e) => `<li><a href="strana.html?c=${esc(e.r.cc)}">${esc(e.r.title)}</a> — ещё ${(e.r.startEUR - p.savings).toLocaleString("ru-RU")} €</li>`).join("")}</ul>
-      <p><button type="button" class="btn2" data-go="soon">Все пути на ближайший год</button></p></div>`;
+      <ul>${near.map((e) => `<li><a href="strana.html?c=${esc(e.r.cc)}">${esc(e.r.title)}</a> — ещё ${(e.r.startEUR - p.savings).toLocaleString("ru-RU")} €${GROUND.includes(e.r.cc) ? ` · <a href="raschet.html?c=${esc(e.r.cc)}&way=ground${e.r.type === "nomad" ? "&home=help" : ""}&sav=${p.savings}">дешевле по земле</a>` : ""}</li>`).join("")}</ul>
+      <p><button type="button" class="btn2" data-go="${groups.soon[1].length ? "soon" : "far"}">${groups.soon[1].length ? "Все пути на ближайший год" : "Все остальные пути"}</button></p></div>`;
   }
 
   // Пустая вкладка: показываем ближайшие пути и чего им не хватает
