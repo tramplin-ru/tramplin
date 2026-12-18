@@ -42,7 +42,7 @@
     work: "Работа по договору в ЕАЭС и au pair.",
   };
   // Ответы хранятся только в адресе после #: браузер не отправляет эту часть на сервер
-  const FIELDS = ["from", "age", "savings", "en", "goal", "save", "income", "edu"];
+  const FIELDS = ["age", "savings", "en", "goal", "save", "income", "edu"];
   function toHash() {
     const q = new URLSearchParams();
     const done = new URLSearchParams(location.hash.slice(1)).get("done"); // отметки плана не теряем

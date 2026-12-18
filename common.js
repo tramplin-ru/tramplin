@@ -70,7 +70,7 @@ window.T = (() => {
     $("foot").innerHTML = `
       <div class="f-cols">
         <div><a class="logo" href="./">${logo}</a>
-          <p>Некоммерческий справочник. Собираем проверенные пути переезда для тех, кому помочь некому.</p>
+          <p>Некоммерческий гайд для граждан России. Собираем пути переезда, которые реально открыты россиянам, — для тех, кому помочь некому.</p>
           <p>${COMPANIONS ? `<a href="${esc(COMPANIONS)}" rel="noopener noreferrer" target="_blank">Чат попутчиков →</a>` : `Чат попутчиков <span class="soon-tag">скоро</span>`}</p></div>
         <nav class="f-nav" aria-label="Разделы"><h3>Разделы</h3>${FOOT_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
         <div><h3>Важно</h3><p>Это информация, а не консультация и не гарантия визы. Правила меняются: сверяйтесь с источниками у каждого пути.</p></div>
@@ -78,7 +78,7 @@ window.T = (() => {
           <p>Данные проверены <span id="updated">…</span></p></div>
       </div>
       <div class="f-sub">
-        <span>2026 · Трамплин · некоммерческий справочник</span>
+        <span>2026 · Трамплин · гайд для граждан России</span>
         <a href="https://github.com/tramplin-ru/tramplin/issues/new" rel="noopener noreferrer" target="_blank">Сообщить об ошибке или предложить путь</a>
       </div>`;
 
