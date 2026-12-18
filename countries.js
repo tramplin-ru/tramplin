@@ -29,6 +29,7 @@
       const on = new Set([...document.querySelectorAll("#cf input:checked")].map((i) => i.value));
       const sort = $("sort").value;
       const list = d.countries.filter((c) => !shut(c)).filter((c) =>
+        (!on.has("noblock") || routesOf(c.cc).some((r) => r.noBlock)) &&
         (!on.has("visafree") || c.visaFreeDays) &&
         (!on.has("internal") || c.doc === "internal") &&
         (!on.has("cheap") || (c.livingEUR && c.livingEUR <= 700)) &&

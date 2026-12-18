@@ -85,7 +85,7 @@
     const minor = readProfile().age < 18 ? `<p class="warn17"><b>Вам меньше 18.</b> Для выезда без родителей нужно нотариальное согласие одного из них, а снять жильё, открыть счёт или подписать договор за границей без взрослого почти невозможно. Большинство путей откроются с 18 — <a href="podgotovka.html">используйте время на подготовку</a>.</p>` : "";
     if (!d.routes.length) { $("results").innerHTML = T.REBUILD; return; }
     $("results").innerHTML = minor + (list.length
-      ? `<div class="board">${list.map((e) => card(d, e)).join("")}</div>` + (tab === "now" ? almost(all, groups) : "")
+      ? T.board(d, list) + (tab === "now" ? almost(all, groups) : "")
       : emptyState(d, groups, all));
   }
 
@@ -119,7 +119,7 @@
     if (!near.length) return `<div class="empty"><p>По этим ответам совпадений нет. Попробуйте выбрать «всё подряд» в поле «Что ищу» или проверьте возраст.</p><p><button type="button" class="btn2" id="reset">Сбросить ответы</button></p></div>`;
     const landHelps = !p.ground && d.countries.some((c) => c.groundEUR);
     return `<p class="near-h"><b>Прямо сейчас чуть-чуть не хватает. Ближе всего:</b>${landHelps ? ` <button type="button" class="linkish" data-ground>посчитать дорогу по земле</button>` : ""}</p>
-      <div class="board">${near.map((e) => card(d, e)).join("")}</div>
+      ${T.board(d, near)}
       <p><button type="button" class="btn2" data-go="${groups.soon[1].length ? "soon" : "far"}">Все пути на потом</button> <button type="button" class="btn2 quiet" id="reset">Сбросить ответы</button></p>`;
   }
   $("results").addEventListener("click", (ev) => {

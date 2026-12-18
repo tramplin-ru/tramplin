@@ -648,3 +648,8 @@ ul.facts a { color: inherit; text-decoration: none; } ul.facts a:hover { color: 
 .buddy.soon { border: 1px solid var(--hair); box-shadow: none; border-radius: 6px; }
 .t-txt { font-style: normal; }
 .almost { border: 1px solid var(--hair) !important; border-radius: 6px; }
+.checked { font-size: 14px; margin-top: 14px; } .checked a { color: var(--accent); }
+.noblock { font-weight: 600; color: var(--go); }
+.multi .r-c .fl + .fl { margin-left: -4px; }
+.multi .r-body > .board { grid-template-columns: minmax(0, 1fr); }
+.zero .plan { max-width: 760px; }

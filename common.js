@@ -10,7 +10,9 @@ window.T = (() => {
   const TYPE = { live: "жить без визы", nomad: "обмен трудом", study: "учёба", scholarship: "стипендия", volunteer: "волонтёрство", work: "работа" };
   const VISA = { open: ["визы дают", "ok"], restricted: ["виза с условиями", "warn"], unknown: ["визу проверить", "warn"], closed: ["закрыто", "warn"] };
   const STATUS = { open: "открыто", restricted: "с условиями", unknown: "проверить", closed: "закрыто" };
-  const CONF = { high: "проверено по официальным источникам", medium: "частично проверено", low: "ориентир, нужна проверка" };
+  const CONF = { high: "Проверено по официальным правилам", medium: "Частично проверено по официальным источникам", low: "Ориентир по опыту людей — проверьте перед поездкой" };
+  const MONTHS = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
+  const monthOf = (iso) => { const [y, m] = String(iso).split("-"); return m ? `${MONTHS[+m - 1]} ${y}` : ""; };
   const PAGES = [
     ["index", "./", "Подбор"],
     ["countries", "strany.html", "Страны"],
@@ -238,6 +240,7 @@ window.T = (() => {
       </summary>
       <div class="r-body">
         <p class="brief">${esc(brief)}</p>
+        ${r.noBlock ? `<p class="noblock">Блок-счёт и справка о крупной сумме на счёте не нужны.</p>` : ""}
         ${r.type === "scholarship" ? `<p class="tip-in"><b>Когда начинать.</b> На стипендии подаются за 8–10 месяцев до учёбы, апостиль на аттестат в России делают до 45 рабочих дней. <a href="podgotovka.html">План подготовки по месяцам →</a></p>` : ""}
         ${hard.length ? `<p class="gap"><b>Не хватает:</b> ${hard.map((x) => esc(x.text.charAt(0).toLowerCase() + x.text.slice(1))).join("; ")}</p>` : ""}
         ${r.selection ? `<p><b>Что смотрят при отборе.</b> ${gloss(esc(r.selection))}</p>` : ""}
@@ -246,12 +249,38 @@ window.T = (() => {
         <p><b>Сроки.</b> ${esc(r.deadlines)}</p>
         ${r.support ? `<p class="sup-line"><b>Вы не один.</b> ${esc(r.support)}</p>` : ""}
         ${plan(r.id, r.steps, "Что сделать")}
-        <p class="small">Источники: ${src}. Проверено ${esc(date(r.checked))}, ${esc(CONF[r.confidence] || "")}. ${c ? `<a href="strana.html?c=${esc(r.cc)}">Всё про страну ${esc(c.name)}</a>` : ""}</p>
+        <p class="checked"><b>${esc(CONF[r.confidence] || "Проверено")} · ${esc(monthOf(r.checked))}</b> · <a href="https://github.com/tramplin-ru/tramplin/issues/new?title=${encodeURIComponent("Изменились правила: " + r.title)}" rel="noopener noreferrer" target="_blank">Сообщить, если правила изменились</a></p>
+        <p class="small">Источники: ${src}. ${c ? `<a href="strana.html?c=${esc(r.cc)}">Всё про страну ${esc(c.name)}</a>` : ""}</p>
+      </div>
+    </details>`;
+  }
+
+  // Один формат в нескольких странах — одна карточка, внутри выбор страны
+  function board(d, list) {
+    const groups = new Map();
+    for (const e of list) { const k = e.r.type + "|" + e.r.title; groups.has(k) ? groups.get(k).push(e) : groups.set(k, [e]); }
+    return `<div class="board">${[...groups.values()].map((g) => g.length === 1 ? card(d, g[0]) : multi(d, g)).join("")}</div>`;
+  }
+  function multi(d, g) {
+    const r = g[0].r, min = Math.min(...g.map((e) => e.r.startEUR)), names = g.map((e) => country(d, e.r.cc)?.name).filter(Boolean);
+    const ready = g.filter((e) => !("ready" in e) || e.ready);
+    const tag = ready.length ? `<span class="r-tag">от ${eur(Math.min(...ready.map((e) => e.r.startEUR)))}</span>` : `<span class="r-tag wait">${sticker(g.slice().sort((a, b) => a.months - b.months)[0])}</span>`;
+    return `
+    <details class="row multi">
+      <summary>
+        <span class="r-c">${g.map((e) => flag(e.r.cc)).join("")}<span>${esc(names.join(", "))}</span></span>
+        ${tag}
+        <b class="r-tt">${esc(r.title)}</b>
+        <small class="r-m">${esc(TYPE[r.type] || r.type)} · ${g.length} ${g.length < 5 ? "страны" : "стран"} на выбор</small>
+      </summary>
+      <div class="r-body">
+        <p class="brief">Один формат в нескольких странах, на старт от ~${eur(min)}. Выберите страну:</p>
+        <div class="board">${g.map((e) => card(d, e)).join("")}</div>
       </div>
     </details>`;
   }
 
   chrome();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-  return { $, esc, companions, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, card, gloss, STATUS };
+  return { $, esc, companions, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, card, board, gloss, STATUS };
 })();
