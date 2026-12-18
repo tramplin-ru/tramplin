@@ -25,3 +25,5 @@ GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
 
 Шрифт Unbounded и Onest лежит в fonts/ (SIL Open Font License), грузится с самого сайта, без запросов к Google.
 Флаги — flag-icons (MIT, Panayiotis Lipiridis), лежат в flags/.
+
+Перед публикацией запустите `./bump.sh`: он обновит метку версии у стилей и скриптов, и посетители не получат старые файлы из кэша.
