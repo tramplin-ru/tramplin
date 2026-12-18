@@ -12,7 +12,7 @@ window.T = (() => {
   const STATUS = { open: "открыто", restricted: "с условиями", unknown: "проверить", closed: "закрыто" };
   const CONF = { high: "проверено по официальным источникам", medium: "частично проверено", low: "ориентир, нужна проверка" };
   const PAGES = [
-    ["index", "index.html", "Подбор"],
+    ["index", "./", "Подбор"],
     ["countries", "strany.html", "Страны"],
     ["calc", "raschet.html", "Расчёт"],
     ["urgent", "srochno.html", "Срочно"],
@@ -35,14 +35,14 @@ window.T = (() => {
   function chrome() {
     const page = document.body.dataset.page;
     $("bar").innerHTML = `
-      <a class="logo" href="index.html" aria-label="Трамплин, на главную">${logo}</a>
+      <a class="logo" href="./" aria-label="Трамплин, на главную">${logo}</a>
       <nav>${PAGES.map(([id, href, name]) => `<a href="${href}"${id === page ? ' aria-current="page"' : ""}>${name}</a>`).join("")}</nav>
       <button id="theme" class="theme" type="button" aria-label="Переключить тему">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       </button>`;
     $("foot").innerHTML = `
-      <div><a class="logo" href="index.html">${logo}</a>
+      <div><a class="logo" href="./">${logo}</a>
         <p>Некоммерческий проект. Собираем проверенные пути переезда для тех, кому помочь некому.</p></div>
       <div><h3>Важно</h3><p>Это информация, а не консультация и не гарантия визы. Правила меняются: сверяйтесь с источниками.</p></div>
       <div><h3>Приватность</h3><p>Без cookies, аналитики и внешних запросов. Сайт помнит только выбранную тему.</p>
@@ -132,12 +132,12 @@ window.T = (() => {
       : "пока не добавлены";
     const status = "ready" in e
       ? `<span class="st ${e.ready ? "go" : e.months > 12 ? "far" : "wait"}">${sticker(e)}</span>`
-      : `<span class="st plain">~${eur(r.startEUR)}</span>`;
+      : `<span class="st plain">~${eur(r.startEUR)}<small>нужно на старт</small></span>`;
     return `
     <details class="row">
       <summary>
         <span class="r-c">${flag(r.cc)}<span>${c ? esc(c.name) : ""}</span></span>
-        <span class="r-t"><b>${esc(r.title)}</b><small>${esc(TYPE[r.type] || r.type)} · на старт ~${eur(r.startEUR)} · ${esc(lang)}</small></span>
+        <span class="r-t"><b>${esc(r.title)}</b><small>${esc(TYPE[r.type] || r.type)} · на старт ~${eur(r.startEUR)} (дорога, первые взносы и месяцы) · ${esc(lang)}</small></span>
         ${status}
       </summary>
       <div class="r-body">

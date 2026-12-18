@@ -87,7 +87,7 @@
   data().then((d) => {
     cached = d;
     const nc = new Set(d.routes.map((r) => r.cc).filter((c) => c !== "eu")).size;
-    $("stats").innerHTML = `<b>${d.routes.length}</b> путей в <b>${nc}</b> странах и ЕС · у каждого есть источники · данные проверены <b>${date(d.meta.updated)}</b> · ничего не сохраняем, всё считается в браузере`;
+    $("stats").innerHTML = [`<b>${d.routes.length}</b> путей с источниками`, `<b>${nc}</b> стран и ЕС`, `проверено <b>${date(d.meta.updated)}</b>`, "ничего не сохраняем"].map((x) => `<li>${x}</li>`).join("");
     const upd = () => { render(d); toHash(); };
     $("form").addEventListener("input", upd);
     $("form").addEventListener("change", upd);

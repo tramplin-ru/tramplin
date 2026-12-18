@@ -349,3 +349,26 @@ a.crow:hover .c-n { color: var(--accent); }
 .h-price mark { font: 700 16px var(--head); padding: 2px 8px; }
 .h-price small { display: block; color: var(--muted); font-weight: 400; font-size: 14px; margin-top: 3px; }
 a.li.chat { text-decoration: none; } a.li.chat:hover { background: var(--soft); } a.li.chat:hover b { color: var(--accent); } a.li.chat .price { color: var(--accent); }
+
+/* Контраст и удобство (отзыв 2) */
+:root { --muted: light-dark(#555555, #b4b4ba); }
+.hint { font-size: 14px; }
+.q label, .label { font-size: 15px; color: var(--ink); font-weight: 500; }
+.small { font-size: 15px; }
+.foot p { font-size: 15px; line-height: 1.6; margin: 8px 0; }
+.foot h3 { font-size: 16px; }
+.fl { box-shadow: none; border: 1px solid light-dark(rgba(0, 0, 0, .15), rgba(255, 255, 255, .2)); }
+.big-fl { border: 1px solid light-dark(rgba(0, 0, 0, .15), rgba(255, 255, 255, .2)); box-shadow: none; aspect-ratio: 4 / 3; object-fit: cover; }
+ul.facts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+ul.facts li { font-size: 15px; color: var(--ink); background: var(--soft); border: 1px solid var(--hair); padding: 5px 12px; border-radius: 999px; }
+ul.facts b { font-weight: 700; }
+.hero .scene { justify-self: end; }
+.st.plain { flex-direction: column; align-items: flex-end; gap: 0; }
+.st.plain small { font-weight: 400; font-size: 13px; color: var(--muted); }
+.calc .chips span { min-height: 46px; padding: 8px 18px; font-size: 16px; }
+.c-pick { display: none; width: 100%; font: 600 20px/1.2 var(--head); color: var(--ink); background: transparent; border: 0; border-bottom: 2px solid var(--rule); padding: 8px 0; min-height: 52px; }
+@media (max-width: 700px) {
+  .c-pick { display: block; }
+  #c-cc { display: none; }
+}
+.c-out .share { margin: 18px 0 10px; }

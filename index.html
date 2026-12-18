@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Трамплин — пути переезда без денег и связей</title>
+  <!-- og -->
+  <link rel="canonical" href="https://tramplin-ru.github.io/tramplin/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Трамплин">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Трамплин — пути переезда без денег и связей">
+  <meta property="og:description" content="Куда реально уехать учиться в 17–25 без денег и поддержки: учёба, стипендии, волонтёрство. Подбор под ваш возраст, бюджет и языки.">
+  <meta property="og:url" content="https://tramplin-ru.github.io/tramplin/">
+  <meta property="og:image" content="https://tramplin-ru.github.io/tramplin/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /og -->
   <meta name="description" content="Куда реально уехать учиться в 17–25 без денег и поддержки: учёба, стипендии, волонтёрство. Подбор под ваш возраст, бюджет и языки.">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffd43b' stroke='%23161616' stroke-width='3'/%3E%3Cpath d='M7 23h9l9-12' stroke='%23161616' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -12,7 +25,7 @@
       if (t) d.dataset.theme = t;
       if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) d.classList.add("is-dark"); }
   </script>
-  <link rel="stylesheet" href="style.css?v=202612182005">
+  <link rel="stylesheet" href="style.css?v=202612182010">
 </head>
 <body data-page="index">
   <header id="bar" class="top band"></header>
@@ -20,9 +33,9 @@
   <section class="hero band" id="top">
     <div class="hero-text">
       <h1>Ни денег, ни связей? <mark>Не проблема.</mark></h1>
-      <p class="lead">Ответьте на пару вопросов, и мы покажем, куда реально уехать учиться в 17–25 лет без денег и поддержки.</p>
-      <p class="facts" id="stats"></p>
-      <div class="cta"><a class="btn2 hot" href="srochno.html">Нужно уехать срочно →</a><a class="btn2" href="strany.html">Все страны →</a></div>
+      <p class="lead">Ответьте на 4 вопроса, и мы покажем, куда реально уехать учиться в 17–25 лет без денег и поддержки.</p>
+      <ul class="facts" id="stats"></ul>
+      <div class="cta"><a class="btn2 hot" href="srochno.html">Уехать завтра: куда без визы →</a><a class="btn2" href="strany.html">Все страны →</a></div>
     </div>
     <svg class="scene" viewBox="0 0 600 440" role="img" aria-label="Человечек с рюкзаком прыгает с трамплина через море к городу на холме">
       <defs>
@@ -84,7 +97,7 @@
       <form id="form" autocomplete="off">
         <div class="q">
           <label>Мне лет<input id="age" type="number" inputmode="numeric" min="14" max="60" value="19"><small class="hint">У многих программ есть предел по возрасту.</small></label>
-          <label>Накоплено, €<input id="savings" type="number" inputmode="numeric" min="0" step="100" value="4000"><small class="hint">Что будет на руках к отъезду. <a href="raschet.html">Сколько нужно?</a></small></label>
+          <label>Накоплено, €<input id="savings" type="number" inputmode="numeric" min="0" step="100" value="300"><small class="hint">Что будет на руках к отъезду. <a href="raschet.html">Сколько нужно?</a></small></label>
           <label>Английский
             <select id="en">
               <option value="A0">не знаю</option><option value="A1">A1, начальный</option>
@@ -130,7 +143,7 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612182005"></script>
-  <script src="app.js?v=202612182005"></script>
+  <script src="common.js?v=202612182010"></script>
+  <script src="app.js?v=202612182010"></script>
 </body>
 </html>
