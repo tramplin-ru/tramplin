@@ -397,3 +397,5 @@ ul.facts b { font-weight: 700; }
 .f-sub a { color: var(--accent); }
 .results + * , .page { margin-bottom: 0; }
 .foot { margin-top: 24px; }
+.c-warn { background: light-dark(#fff4cc, #3a3010); border-left: 4px solid var(--yellow); padding: 10px 14px; margin: -8px 0 22px; font-size: 16px; }
+.chips.flags input + span .fl { border-color: light-dark(rgba(0,0,0,.2), rgba(255,255,255,.3)); }

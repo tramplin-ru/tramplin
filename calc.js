@@ -22,6 +22,8 @@
     const draw = () => {
       const c = list.find((x) => x.cc === document.querySelector("input[name=cc]:checked").value);
       $("c-pick").value = c.cc;
+      $("c-warn").hidden = c.status === "open";
+      $("c-warn").innerHTML = c.status === "open" ? "" : `<b>Для граждан РФ есть ограничения.</b> ${esc(c.entry)}. Сначала проверьте условия в посольстве.`;
       const flat = document.querySelector("input[name=home]:checked").value === "flat";
       const m = +document.querySelector("input[name=m]:checked").value;
       const save = Math.max(0, +$("c-save").value || 0);
@@ -40,7 +42,7 @@
       $("c-where").innerHTML = `${flag(c.cc)}${esc(c.name)} · ${flat ? "студия" : "комната"} · ${m} мес.`;
       $("c-total").textContent = eur(total);
       $("c-verdict").innerHTML = have >= total
-        ? `<b class="ok">Хватает.</b> В запасе останется около ${eur(have - total)}${inc ? " с учётом дохода" : ""}.`
+        ? `<b class="ok">Хватает.</b> В запасе останется около ${eur(have - total)}${inc ? `, если доход ${eur(inc)} будет все ${m} мес` : ""}.`
         : `<b class="no">Не хватает около ${eur(total - have)}.</b> ${flat ? "Можно взять комнату вместо студии, заложить меньше месяцев" : "Можно заложить меньше месяцев"}${inc ? "" : " или указать доход, если он будет"}.`;
       $("c-bar").innerHTML = rows.map((r, i) => `<span style="flex:${r[1]};background:${COLORS[i]}"></span>`).join("");
       $("c-rows").innerHTML = rows.map((r, i) => `

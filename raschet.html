@@ -25,7 +25,7 @@
       if (t) d.dataset.theme = t;
       if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) d.classList.add("is-dark"); }
   </script>
-  <link rel="stylesheet" href="style.css?v=202612182013">
+  <link rel="stylesheet" href="style.css?v=202612182014">
 </head>
 <body data-page="calc">
   <header id="bar" class="top band"></header>
@@ -52,13 +52,14 @@
         </div>
         <div class="q two">
           <label>Накоплено, €<input id="c-save" type="number" inputmode="numeric" min="0" step="100" value="4000"></label>
-          <label>Доход в месяц, €<input id="c-inc" type="number" inputmode="numeric" min="0" step="50" value="0"></label>
+          <label>Доход в месяц, €<input id="c-inc" type="number" inputmode="numeric" min="0" step="50" value="0"><small class="hint">Только если он будет с первого месяца: удалёнка или стипендия. Иначе оставьте 0.</small></label>
         </div>
       </form>
       <section class="c-out" aria-live="polite">
         <p class="c-where" id="c-where"></p>
         <p class="c-total" id="c-total"></p>
         <p class="c-verdict" id="c-verdict"></p>
+        <p class="c-warn" id="c-warn" hidden></p>
         <div class="c-bar" id="c-bar" aria-hidden="true"></div>
         <div id="c-rows"></div>
         <p class="share"><button type="button" id="c-share" class="btn2">Скопировать ссылку на этот расчёт</button><span class="small" id="c-share-note"></span></p>
@@ -69,7 +70,7 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612182013"></script>
-  <script src="calc.js?v=202612182013"></script>
+  <script src="common.js?v=202612182014"></script>
+  <script src="calc.js?v=202612182014"></script>
 </body>
 </html>
