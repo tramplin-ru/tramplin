@@ -40,6 +40,7 @@
       <div class="list">${c.chats.map((x) => `
         <a class="li chat" href="${esc(x.url)}" rel="noopener noreferrer" target="_blank"><b>${esc(x.title)}</b><span class="price">Telegram →</span><p>${esc(x.note)}</p></a>`).join("")}</div>
         <p class="small">${esc(d.meta.chatsNote)}</p>` : ""}
+      ${c.status !== "closed" ? `<h2>Попутчики</h2>${T.companions(`Если едете в страну «${c.name}» впервые, не обязательно одному.`)}` : ""}
       ${c.flightEUR ? `<p class="cta"><a class="btn2 hot" href="raschet.html?c=${esc(c.cc)}">Посчитать переезд в эту страну →</a><a class="btn2" href="sravnit.html?c=${esc(c.cc)}">Сравнить с другими →</a></p>` : ""}
       <p class="small">Подобрать пути под свои деньги и языки можно на странице <a href="./">подбора</a>. Знаете полезный чат или сайт для этой страны? <a href="https://github.com/tramplin-ru/tramplin/issues" rel="noopener noreferrer" target="_blank">Пришлите нам</a>.</p>`;
   });

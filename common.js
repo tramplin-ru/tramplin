@@ -32,6 +32,18 @@ window.T = (() => {
 
   // ---------- Шапка и подвал ----------
   const logo = `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="9"/><path d="M7 23h9l9-12"/></svg>Трамплин`;
+  // Чат попутчиков. Пока пусто: блоки показываются с пометкой «скоро».
+  // Когда появится настоящий чат, впишите ссылку сюда, например "https://t.me/…".
+  const COMPANIONS = "";
+  function companions(where) {
+    const live = !!COMPANIONS;
+    return `<div class="buddy${live ? "" : " soon"}">
+      <p><b>Вдвоём дешевле и спокойнее.</b> ${esc(where)} В чате попутчиков ищут, с кем поехать, снять комнату на двоих или вместе податься на программу.</p>
+      ${live ? `<a class="btn2 main" href="${esc(COMPANIONS)}" rel="noopener noreferrer" target="_blank">Чат попутчиков в Telegram →</a>` : `<span class="btn2 off" aria-disabled="true">Чат попутчиков · скоро</span>`}
+      <p class="small">Только быт: дорога, жильё, документы. Никому не отдавайте паспорт и деньги вперёд, встречайтесь в людных местах.</p>
+    </div>`;
+  }
+
   // Значки разделов в заголовках страниц
   const ICONS = {
     "strany.html": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
@@ -55,7 +67,8 @@ window.T = (() => {
     $("foot").innerHTML = `
       <div class="f-cols">
         <div><a class="logo" href="./">${logo}</a>
-          <p>Некоммерческий справочник. Собираем проверенные пути переезда для тех, кому помочь некому.</p></div>
+          <p>Некоммерческий справочник. Собираем проверенные пути переезда для тех, кому помочь некому.</p>
+          <p>${COMPANIONS ? `<a href="${esc(COMPANIONS)}" rel="noopener noreferrer" target="_blank">Чат попутчиков →</a>` : `Чат попутчиков <span class="soon-tag">скоро</span>`}</p></div>
         <nav class="f-nav" aria-label="Разделы"><h3>Разделы</h3>${FOOT_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
         <div><h3>Важно</h3><p>Это информация, а не консультация и не гарантия визы. Правила меняются: сверяйтесь с источниками у каждого пути.</p></div>
         <div><h3>Приватность</h3><p>Без cookies, аналитики и внешних запросов. Сайт помнит только выбранную тему, а копию страниц хранит для работы без интернета.</p>
@@ -196,5 +209,5 @@ window.T = (() => {
 
   chrome();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-  return { $, esc, eur, date, data, country, countryLink, flag, evaluate, card, gloss, STATUS };
+  return { $, esc, companions, eur, date, data, country, countryLink, flag, evaluate, card, gloss, STATUS };
 })();
