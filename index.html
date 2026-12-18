@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Маршрут — куда уехать учиться без денег и связей</title>
+  <meta name="description" content="Реальные пути переезда для молодых: учёба, стипендии, волонтёрство. Под ваш возраст, бюджет и языки.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Маршрут</h1>
+    <p class="lead">Куда реально уехать учиться, если вам 17–25, денег мало и помочь некому. Не страны, а <b>пути</b>. И никогда не «ничего не нашлось».</p>
+  </header>
+
+  <main>
+    <form id="form" autocomplete="off">
+      <fieldset>
+        <legend>О вас</legend>
+        <label>Возраст <input type="number" id="age" min="14" max="60" value="19"></label>
+        <label>Накопления, € <input type="number" id="savings" min="0" step="100" value="4000"></label>
+        <label>Можете откладывать в месяц, € <input type="number" id="save" min="0" step="50" value="300"></label>
+        <label>Доход в месяц на жизнь, € <input type="number" id="income" min="0" step="50" value="900"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Языки</legend>
+        <label>Английский
+          <select id="en">
+            <option value="A0">нет</option><option value="A1">A1</option>
+            <option value="A2" selected>A2</option><option value="B1">B1</option>
+            <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="ru" checked> Русский свободно</label>
+        <p class="hint">Другие языки на уровне B2 и выше:</p>
+        <div class="langs">
+          <label class="check"><input type="checkbox" value="es"> испанский</label>
+          <label class="check"><input type="checkbox" value="de"> немецкий</label>
+          <label class="check"><input type="checkbox" value="tr"> турецкий</label>
+          <label class="check"><input type="checkbox" value="sr"> сербский</label>
+          <label class="check"><input type="checkbox" value="ko"> корейский</label>
+        </div>
+      </fieldset>
+    </form>
+
+    <section id="results" aria-live="polite"></section>
+
+    <details class="closed">
+      <summary>Куда сейчас закрыто для граждан РФ</summary>
+      <ul id="closed"></ul>
+    </details>
+  </main>
+
+  <footer>
+    <p>Это информация, а не консультация и не гарантия визы. Правила меняются — проверяйте по ссылкам на источники. Данные обновлены: <span id="updated"></span>.</p>
+    <p>Сайт ничего о вас не сохраняет и не отправляет: всё считается в вашем браузере.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
