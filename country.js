@@ -30,6 +30,10 @@
       <h2>Где жить</h2>
       ${c.housing.length ? `<div class="list">${c.housing.map((h) => `
         <div class="li"><b>${esc(h.title)}</b><span class="price">${esc(h.price)}</span><p>${esc(h.how)}</p></div>`).join("")}</div>` : `<p class="empty">Пока не собрали. Общие способы — на странице <a href="zhilyo.html">«Где жить»</a>.</p>`}
+      <h2>Чаты и сообщества</h2>
+      ${c.chats.length ? `<div class="list">${c.chats.map((x) => `
+        <a class="li chat" href="${esc(x.url)}" rel="noopener noreferrer" target="_blank"><b>${esc(x.title)}</b><span class="price">Telegram →</span><p>${esc(x.note)}</p></a>`).join("")}</div>
+        <p class="small">${esc(d.meta.chatsNote)}</p>` : `<p class="empty">Пока не собрали. Знаете хороший чат? <a href="https://github.com/tramplin-ru/tramplin/issues" rel="noopener noreferrer" target="_blank">Предложите его</a>.</p>`}
       ${c.flightEUR ? `<p class="cta"><a class="btn2 hot" href="raschet.html?c=${esc(c.cc)}">Посчитать переезд в эту страну →</a></p>` : ""}
       <p class="small">Подобрать пути под свои деньги и языки можно на странице <a href="index.html">подбора</a>.</p>`;
   });

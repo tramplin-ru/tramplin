@@ -348,3 +348,4 @@ a.crow:hover .c-n { color: var(--accent); }
 }
 .h-price mark { font: 700 16px var(--head); padding: 2px 8px; }
 .h-price small { display: block; color: var(--muted); font-weight: 400; font-size: 14px; margin-top: 3px; }
+a.li.chat { text-decoration: none; } a.li.chat:hover { background: var(--soft); } a.li.chat:hover b { color: var(--accent); } a.li.chat .price { color: var(--accent); }

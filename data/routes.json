@@ -4,7 +4,8 @@
     "citizenship": "RU",
     "note": "Суммы в евро — ориентиры. startEUR = сколько нужно на старте (первая оплата, дорога, первые месяцы или сумма для визы). monthlyEUR = примерная жизнь в месяц. Всё проверяйте по источникам.",
     "countryNote": "livingEUR и rentEUR — грубая оценка на одного человека в месяц (комната или студия), не официальные данные.",
-    "calcNote": "Билет — в одну сторону из Москвы, документы — переводы, апостиль, страховка и виза, если она нужна. Всё это грубые оценки."
+    "calcNote": "Билет — в одну сторону из Москвы, документы — переводы, апостиль, страховка и виза, если она нужна. Всё это грубые оценки.",
+    "chatsNote": "Чаты ведут другие люди, мы за них не отвечаем. Не переводите деньги незнакомым и не присылайте документы."
   },
   "routes": [
     {
@@ -1009,7 +1010,14 @@
       "rentEUR": 300,
       "flightEUR": 250,
       "hostelEUR": 12,
-      "docsEUR": 150
+      "docsEUR": 150,
+      "chats": [
+        {
+          "title": "Teens Tbilisi",
+          "url": "https://t.me/teens_tbilisi",
+          "note": "Чат подростков и молодёжи в Тбилиси"
+        }
+      ]
     },
     {
       "cc": "am",
@@ -1037,7 +1045,8 @@
       "rentEUR": 300,
       "flightEUR": 200,
       "hostelEUR": 12,
-      "docsEUR": 100
+      "docsEUR": 100,
+      "chats": []
     },
     {
       "cc": "kz",
@@ -1065,7 +1074,8 @@
       "rentEUR": 250,
       "flightEUR": 200,
       "hostelEUR": 12,
-      "docsEUR": 100
+      "docsEUR": 100,
+      "chats": []
     },
     {
       "cc": "rs",
@@ -1093,7 +1103,8 @@
       "rentEUR": 350,
       "flightEUR": 300,
       "hostelEUR": 18,
-      "docsEUR": 150
+      "docsEUR": 150,
+      "chats": []
     },
     {
       "cc": "tr",
@@ -1116,7 +1127,8 @@
       "rentEUR": 300,
       "flightEUR": 200,
       "hostelEUR": 15,
-      "docsEUR": 150
+      "docsEUR": 150,
+      "chats": []
     },
     {
       "cc": "pl",
@@ -1144,7 +1156,8 @@
       "rentEUR": 400,
       "flightEUR": 350,
       "hostelEUR": 18,
-      "docsEUR": 450
+      "docsEUR": 450,
+      "chats": []
     },
     {
       "cc": "hu",
@@ -1167,7 +1180,8 @@
       "rentEUR": 400,
       "flightEUR": 350,
       "hostelEUR": 18,
-      "docsEUR": 450
+      "docsEUR": 450,
+      "chats": []
     },
     {
       "cc": "it",
@@ -1195,7 +1209,8 @@
       "rentEUR": 450,
       "flightEUR": 400,
       "hostelEUR": 30,
-      "docsEUR": 450
+      "docsEUR": 450,
+      "chats": []
     },
     {
       "cc": "es",
@@ -1218,7 +1233,8 @@
       "rentEUR": 500,
       "flightEUR": 450,
       "hostelEUR": 28,
-      "docsEUR": 450
+      "docsEUR": 450,
+      "chats": []
     },
     {
       "cc": "de",
@@ -1246,7 +1262,8 @@
       "rentEUR": 500,
       "flightEUR": 400,
       "hostelEUR": 30,
-      "docsEUR": 450
+      "docsEUR": 450,
+      "chats": []
     },
     {
       "cc": "kr",
@@ -1274,7 +1291,8 @@
       "rentEUR": 350,
       "flightEUR": 700,
       "hostelEUR": 25,
-      "docsEUR": 250
+      "docsEUR": 250,
+      "chats": []
     },
     {
       "cc": "ar",
@@ -1297,7 +1315,8 @@
       "rentEUR": 300,
       "flightEUR": 1300,
       "hostelEUR": 15,
-      "docsEUR": 250
+      "docsEUR": 250,
+      "chats": []
     },
     {
       "cc": "uy",
@@ -1314,7 +1333,8 @@
       "rentEUR": 450,
       "flightEUR": 1400,
       "hostelEUR": 20,
-      "docsEUR": 250
+      "docsEUR": 250,
+      "chats": []
     },
     {
       "cc": "eu",
@@ -1334,7 +1354,8 @@
       "doc": "foreign",
       "visaFreeDays": 0,
       "livingEUR": null,
-      "rentEUR": null
+      "rentEUR": null,
+      "chats": []
     },
     {
       "cc": "cz",
@@ -1348,7 +1369,8 @@
       "doc": "foreign",
       "visaFreeDays": 0,
       "livingEUR": null,
-      "rentEUR": null
+      "rentEUR": null,
+      "chats": []
     },
     {
       "cc": "lt",
@@ -1362,7 +1384,8 @@
       "doc": "foreign",
       "visaFreeDays": 0,
       "livingEUR": null,
-      "rentEUR": null
+      "rentEUR": null,
+      "chats": []
     },
     {
       "cc": "ee",
@@ -1376,7 +1399,8 @@
       "doc": "foreign",
       "visaFreeDays": 0,
       "livingEUR": null,
-      "rentEUR": null
+      "rentEUR": null,
+      "chats": []
     }
   ],
   "urgent": {
