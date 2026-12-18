@@ -1,13 +1,13 @@
 "use strict";
 // Страница подбора.
 {
-  const { $, data, evaluate, card } = window.T;
+  const { $, data, date, evaluate, card } = window.T;
 
   function readProfile() {
     const langs = { en: $("en").value };
     for (const i of document.querySelectorAll(".langs input:checked")) langs[i.value] = i.value === "ru" ? "C2" : "B2";
     return {
-      types: [...document.querySelectorAll(".types input:checked")].map((i) => i.value),
+      types: $("goal").value === "all" ? ["study", "scholarship", "volunteer", "work"] : [$("goal").value],
       onlyEnRu: $("onlyEnRu").checked,
       age: Number($("age").value) || 0,
       savings: Number($("savings").value) || 0,
@@ -17,9 +17,46 @@
     };
   }
 
+  const EN_HINT = {
+    A0: "Учить придётся с нуля, это нормально.",
+    A1: "Знаете отдельные слова и фразы.",
+    A2: "Объяснитесь в магазине и в простом разговоре.",
+    B1: "Поддержите разговор и поймёте простой текст.",
+    B2: "Сможете учиться на английском. Обычно это нужно вузам.",
+    C1: "Свободно читаете, пишете и говорите.",
+  };
+  const GOAL_HINT = {
+    all: "Покажем все варианты.",
+    study: "Поступление в вуз, платно или бесплатно.",
+    scholarship: "Учёба, жильё и перелёт за счёт программы.",
+    volunteer: "Проект на 2–12 месяцев с жильём и карманными.",
+    work: "Работа с жильём, например au pair.",
+  };
+  // Ответы хранятся только в адресе после #: браузер не отправляет эту часть на сервер
+  const FIELDS = ["age", "savings", "en", "goal", "save", "income"];
+  function toHash() {
+    const q = new URLSearchParams();
+    for (const f of FIELDS) q.set(f, $(f).value);
+    q.set("langs", [...document.querySelectorAll(".langs input:checked")].map((i) => i.value).join("."));
+    if ($("onlyEnRu").checked) q.set("enru", "1");
+    history.replaceState(null, "", "#" + q);
+  }
+  function fromHash() {
+    const q = new URLSearchParams(location.hash.slice(1));
+    if (!q.has("age")) return;
+    for (const f of FIELDS) if (q.has(f)) $(f).value = q.get(f);
+    const langs = (q.get("langs") || "").split(".");
+    for (const i of document.querySelectorAll(".langs input")) i.checked = langs.includes(i.value);
+    $("onlyEnRu").checked = q.get("enru") === "1";
+    if ([...$("form").querySelectorAll("#save,#income,.langs input:not(#ru),#onlyEnRu")].some((i) => i.type === "checkbox" ? i.checked : i.value !== i.defaultValue)) $("form").querySelector(".more").open = true;
+  }
+  fromHash();
+
   let tab = "now";
   function render(d) {
     const p = readProfile();
+    $("en-hint").textContent = EN_HINT[$("en").value] || "";
+    $("goal-hint").textContent = GOAL_HINT[$("goal").value] || "";
     const enRu = (r) => r.languages.every((l) => l.lang === "en" || l.lang === "ru");
     const all = d.routes.filter((r) => p.types.includes(r.type) && (!p.onlyEnRu || enRu(r))).map((r) => evaluate(r, p));
     const groups = {
@@ -40,11 +77,20 @@
     if (b) { tab = b.dataset.tab; render(cached); }
   });
   let cached = null;
+  $("share").addEventListener("click", () => {
+    toHash();
+    navigator.clipboard?.writeText(location.href).then(
+      () => { $("share-note").textContent = "Ссылка скопирована. Её можно отправить кому угодно."; },
+      () => { $("share-note").textContent = "Скопируйте адрес из строки браузера."; });
+  });
 
   data().then((d) => {
     cached = d;
-    $("form").addEventListener("input", () => render(d));
-    $("form").addEventListener("change", () => render(d));
+    const nc = new Set(d.routes.map((r) => r.cc).filter((c) => c !== "eu")).size;
+    $("stats").innerHTML = `<b>${d.routes.length}</b> путей в <b>${nc}</b> странах и ЕС · у каждого есть источники · данные проверены <b>${date(d.meta.updated)}</b> · ничего не сохраняем, всё считается в браузере`;
+    const upd = () => { render(d); toHash(); };
+    $("form").addEventListener("input", upd);
+    $("form").addEventListener("change", upd);
     render(d);
   }).catch((err) => {
     $("results").innerHTML = `<p class="empty">Не удалось загрузить данные. Откройте сайт через веб-сервер, а не как файл.</p>`;

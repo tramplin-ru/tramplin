@@ -292,3 +292,31 @@ a.crow:hover .c-n { color: var(--accent); }
 .c-sum { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .c-tot { border-bottom: 2px solid var(--rule); }
 .c-tot b, .c-tot .c-sum { font: 700 20px var(--head); }
+
+/* Доработки по отзыву */
+.hero { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); padding-bottom: 0; align-items: end; }
+.hero-text { padding-bottom: 32px; }
+.scene { margin-bottom: -1px; }
+.scene .frame { display: none; }
+.facts { font-size: 15px; color: var(--muted); margin: 10px 0 0; max-width: 40em; }
+.facts b { color: var(--ink); font-weight: 700; }
+.btn2.hot { background: var(--yellow); color: #121212; border: 2px solid #121212; border-radius: 4px; box-shadow: 4px 4px 0 #121212; transition: transform .1s, box-shadow .1s; }
+.btn2.hot:hover { background: var(--yellow); color: #121212; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #121212; }
+:root.is-dark .btn2.hot { color: #121212; border-color: var(--yellow); box-shadow: none; }
+.hint { color: var(--muted); font-size: 13px; line-height: 1.35; margin-top: 4px; min-height: 2.7em; }
+.hint a { color: var(--accent); }
+.q { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.row > summary { grid-template-columns: minmax(0, 200px) minmax(0, 1fr) auto 24px; }
+.row > summary::after { content: ""; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-3px); justify-self: center; transition: transform .15s; }
+.row[open] > summary::after { transform: rotate(-135deg); }
+.row > summary:hover::after { border-color: var(--ink); }
+.row > summary:hover .r-t b { color: var(--accent); }
+.solo .row > summary { grid-template-columns: minmax(0, 1fr) auto 24px; }
+@media (max-width: 700px) {
+  .row > summary, .solo .row > summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .row > summary::after { display: none; }
+}
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 24px 0 0; }
+.share .btn2 { font: inherit; font-weight: 600; background: none; border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; color: var(--ink); }
+.share .btn2:hover { background: var(--soft); text-decoration: none; }
+.q label { align-content: start; }
