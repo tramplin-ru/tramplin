@@ -225,3 +225,11 @@ details.out > summary { cursor: pointer; font-weight: 700; font-size: 18px; }
   .seg span { min-width: 0; padding: 10px 2px; }
   .label { min-width: 0; width: 100%; }
 }
+
+/* Где жить */
+.live .intro { font-size: 19px; max-width: 40em; margin: -8px 0 32px; }
+.card.home h3 { padding-right: 0; margin-top: 8px; }
+.card.home .sticker { background: var(--blue); color: #fff; transform: rotate(-2deg); max-width: calc(100% - 28px); white-space: normal; }
+.pc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 15px; }
+@media (max-width: 480px) { .pc { grid-template-columns: minmax(0, 1fr); } }
+.pc ul { margin: 4px 0 0; padding-left: 18px; }

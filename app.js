@@ -173,6 +173,21 @@
     DATA = await res.json();
     $("updated").textContent = DATA.meta.updated.split("-").reverse().join(".");
     $("closed-list").innerHTML = DATA.closed.map((c) => `<li><b>${esc(c.country)}</b>${esc(c.why)}</li>`).join("");
+    $("housing").innerHTML = (DATA.housing || []).map((h) => `
+      <article class="card home">
+        <span class="sticker">${esc(h.price)}</span>
+        <p class="where">${esc(h.who)}</p>
+        <h3>${esc(h.title)}</h3>
+        <div class="pc">
+          <div><b>Плюсы</b><ul>${h.pros.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div><b>Минусы</b><ul>${h.cons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        </div>
+        <details>
+          <summary>Где искать и на что смотреть</summary>
+          <ul>${h.examples.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          <p><b>Риски:</b> ${esc(h.risk)}</p>
+        </details>
+      </article>`).join("");
     $("form").addEventListener("input", render);
     $("form").addEventListener("change", render);
     render();
