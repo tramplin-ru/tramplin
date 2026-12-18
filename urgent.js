@@ -1,6 +1,6 @@
 "use strict";
 {
-  const { $, esc, data, flag, country, gloss } = window.T;
+  const { $, esc, data, flag, country, gloss, plan } = window.T;
   data().then((d) => {
     const u = d.urgent;
     $("u-intro").textContent = u.intro;
@@ -13,6 +13,7 @@
         <span class="u-h">${esc(p.how)} <small>${esc(p.first)}</small>${country(d, p.cc)?.groundEUR ? `<small><b>Без самолёта, от ~${country(d, p.cc).groundEUR} €:</b> ${esc(country(d, p.cc).groundNote)}.</small>` : ""}${country(d, p.cc) ? `<a class="u-go" href="strana.html?c=${esc(p.cc)}">Жильё, пути и чаты</a>${country(d, p.cc).flightEUR ? ` · <a class="u-go" href="raschet.html?c=${esc(p.cc)}">Посчитать переезд</a>` : ""}` : ""}</span>
       </div>`;
     }).join("");
-    $("u-check").innerHTML = u.checklist.map(([t, x]) => `<li><b>${esc(t)}.</b> ${gloss(esc(x))}</li>`).join("");
+    $("u-check").innerHTML = plan("u", u.checklist, "Чек-лист");
+    $("u-fail").innerHTML = u.ifFail.map(([t, x]) => `<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("");
   });
 }

@@ -44,9 +44,11 @@
   const FIELDS = ["from", "age", "savings", "en", "goal", "save", "income", "edu"];
   function toHash() {
     const q = new URLSearchParams();
+    const done = new URLSearchParams(location.hash.slice(1)).get("done"); // отметки плана не теряем
     for (const f of FIELDS) q.set(f, $(f).value);
     q.set("langs", [...document.querySelectorAll(".langs input:checked")].map((i) => i.value).join("."));
     if ($("onlyEnRu").checked) q.set("enru", "1");
+    if (done) q.set("done", done);
     history.replaceState(null, "", "#" + q);
   }
   function fromHash() {

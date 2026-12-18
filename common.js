@@ -177,6 +177,36 @@ window.T = (() => {
   const DIFF = { easy: "лёгкий старт", medium: "средне", hard: "много бюрократии" };
 
   // Строка «табло». e: результат evaluate или { r } без расчёта (на странице страны)
+  // План с галочками. Отметки живут только в адресе страницы (#done=…), браузер их не хранит.
+  function doneSet() { return new Set((new URLSearchParams(location.hash.slice(1)).get("done") || "").split(",").filter(Boolean)); }
+  function plan(id, steps, title) {
+    const done = doneSet(), n = steps.filter((_, i) => done.has(`${id}.${i}`)).length;
+    return `<div class="plan" data-plan="${esc(id)}">
+      <p class="plan-h"><b>${esc(title)}</b> <span class="plan-n">готово ${n} из ${steps.length}</span></p>
+      <span class="plan-bar"><i style="width:${(100 * n) / steps.length}%"></i></span>
+      <ol>${steps.map((s, i) => `<li><label><input type="checkbox" value="${esc(id)}.${i}"${done.has(`${id}.${i}`) ? " checked" : ""}><span>${Array.isArray(s) ? `<b>${esc(s[0])}.</b> ${gloss(esc(s[1]))}` : gloss(esc(s))}</span></label></li>`).join("")}</ol>
+      <p class="small">Отметки сохраняются только в ссылке. Чтобы вернуться к ним, добавьте страницу в закладки или <a href="#" class="plan-copy">скопируйте ссылку</a>.</p>
+    </div>`;
+  }
+  document.addEventListener("change", (ev) => {
+    const box = ev.target.closest(".plan input[type=checkbox]");
+    if (!box) return;
+    const done = doneSet();
+    box.checked ? done.add(box.value) : done.delete(box.value);
+    const q = new URLSearchParams(location.hash.slice(1));
+    done.size ? q.set("done", [...done].join(",")) : q.delete("done");
+    history.replaceState(null, "", location.pathname + location.search + "#" + q);
+    const wrap = box.closest(".plan"), all = wrap.querySelectorAll("input"), n = [...all].filter((i) => i.checked).length;
+    wrap.querySelector(".plan-n").textContent = `готово ${n} из ${all.length}`;
+    wrap.querySelector(".plan-bar i").style.width = `${(100 * n) / all.length}%`;
+  });
+  document.addEventListener("click", (ev) => {
+    const a = ev.target.closest(".plan-copy");
+    if (!a) return;
+    ev.preventDefault();
+    navigator.clipboard?.writeText(location.href).then(() => { a.textContent = "ссылка скопирована"; });
+  });
+
   function card(d, e) {
     const { r, g = [] } = e;
     const lang = r.languages.map((l) => lvl(l.level) <= 0 ? `${LANG[l.lang]} (учат на месте)` : `${LANG[l.lang]} ${l.level}`).join(", ");
@@ -192,7 +222,7 @@ window.T = (() => {
     <details class="row">
       <summary>
         <span class="r-c">${flag(r.cc)}<span>${c ? esc(c.name) : ""}</span></span>
-        <span class="r-t"><b>${esc(r.title)}</b><small><span class="win">${r.type === "live" ? "" : "приём: "}${esc(r.window)}</span>${r.difficulty ? `<span class="diff ${r.difficulty}">${DIFF[r.difficulty]}</span>` : ""} ${esc(TYPE[r.type] || r.type)} · на старт ~${eur(r.startEUR)} (дорога, первые взносы и месяцы) · ${esc(lang)}</small></span>
+        <span class="r-t"><b>${esc(r.title)}</b><small><span class="win">${r.type === "live" ? "" : "приём: "}${esc(r.window)}</span>${r.difficulty ? `<span class="diff ${r.difficulty}">${DIFF[r.difficulty]}</span>` : ""}${r.support ? `<span class="diff sup">есть куратор</span>` : ""} ${esc(TYPE[r.type] || r.type)} · на старт ~${eur(r.startEUR)} (дорога, первые взносы и месяцы) · ${esc(lang)}</small></span>
         ${status}
       </summary>
       <div class="r-body">
@@ -201,7 +231,8 @@ window.T = (() => {
         <ul>${r.facts.map((f) => `<li>${gloss(esc(f))}</li>`).join("")}</ul>
         <p><b>Виза.</b> ${gloss(esc(r.visaNote))}</p>
         <p><b>Сроки.</b> ${esc(r.deadlines)}</p>
-        <p><b>Что сделать:</b> ${gloss(r.steps.map(esc).join(" → "))}</p>
+        ${r.support ? `<p class="sup-line"><b>Вы не один.</b> ${esc(r.support)}</p>` : ""}
+        ${plan(r.id, r.steps, "Что сделать")}
         <p class="small">Источники: ${src}. Проверено ${esc(date(r.checked))}, ${esc(CONF[r.confidence] || "")}. ${c ? `<a href="strana.html?c=${esc(r.cc)}">Всё про страну ${esc(c.name)}</a>` : ""}</p>
       </div>
     </details>`;
@@ -209,5 +240,5 @@ window.T = (() => {
 
   chrome();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-  return { $, esc, companions, eur, date, data, country, countryLink, flag, evaluate, card, gloss, STATUS };
+  return { $, esc, companions, plan, eur, date, data, country, countryLink, flag, evaluate, card, gloss, STATUS };
 })();

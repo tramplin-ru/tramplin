@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ffd400">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612182100">
+  <link rel="stylesheet" href="style.css?v=202612182105">
 </head>
 <body data-page="urgent">
   <header id="bar" class="top band"></header>
@@ -39,13 +39,16 @@
     <div id="u-places" class="table"></div>
     <h2>Что взять и проверить перед выездом</h2>
     <p class="noprint"><button type="button" class="btn2 quiet" onclick="print()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Распечатать или сохранить PDF</button></p>
-    <ol id="u-check" class="nums-list"></ol>
+    <div id="u-check"></div>
     <p class="small note">Правила въезда меняются. Перед покупкой билета проверьте их на сайте посольства или авиакомпании.</p>
+    <h2>Если план сорвался</h2>
+    <p class="intro">Так бывает почти у всех, и это поправимо. Главное — не паниковать и не нарушать правила пребывания.</p>
+    <ol id="u-fail" class="nums-list small-nums"></ol>
   </main>
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612182100"></script>
-  <script src="urgent.js?v=202612182100"></script>
+  <script src="common.js?v=202612182105"></script>
+  <script src="urgent.js?v=202612182105"></script>
 </body>
 </html>
