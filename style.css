@@ -320,3 +320,31 @@ a.crow:hover .c-n { color: var(--accent); }
 .share .btn2 { font: inherit; font-weight: 600; background: none; border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; color: var(--ink); }
 .share .btn2:hover { background: var(--soft); text-decoration: none; }
 .q label { align-content: start; }
+
+/* Где жить */
+.hhead, .hrow > summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px) minmax(0, 260px) 24px; gap: 8px 24px; align-items: center; }
+.hhead { font-size: 13px; color: var(--muted); padding: 10px 8px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.h-term { font-weight: 600; }
+.h-term small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+.h-price { font-weight: 600; font-size: 15px; }
+.h-price.free { justify-self: start; background: var(--yellow); color: #121212; padding: 3px 10px; font-weight: 700; }
+.hbody { padding-left: 8px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px 40px; max-width: none; }
+.h-how { font-size: 17px; margin-top: 4px !important; }
+.h-warn { grid-column: 1 / -1; border-left: 4px solid var(--red); padding: 6px 0 6px 14px; }
+.pc { font-size: 15px; }
+.scam { margin-top: 48px; border: 2px solid var(--ink); padding: 8px 28px 20px; position: relative; }
+.scam h2 { margin-top: 20px; }
+.scam h2::before { content: "!"; display: inline-grid; place-items: center; width: 40px; height: 40px; margin-right: 14px; background: var(--yellow); color: #121212; vertical-align: 4px; font-size: 26px; }
+.scam ul { columns: 2 320px; column-gap: 40px; padding-left: 20px; margin: 0; }
+.scam li { break-inside: avoid; margin-bottom: 10px; }
+@media (max-width: 760px) {
+  .hhead { display: none; }
+  .hrow > summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .hrow .r-t { grid-row: auto; grid-column: 1 / -1; }
+  .h-term { font-size: 15px; }
+  .hrow > summary::after { display: none; }
+  .hbody { grid-template-columns: minmax(0, 1fr); }
+  .scam { padding: 4px 18px 16px; }
+}
+.h-price mark { font: 700 16px var(--head); padding: 2px 8px; }
+.h-price small { display: block; color: var(--muted); font-weight: 400; font-size: 14px; margin-top: 3px; }

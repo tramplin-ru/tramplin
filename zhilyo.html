@@ -19,8 +19,21 @@
 
   <main class="band page">
     <h1>Где жить, когда денег почти нет</h1>
-    <p class="intro">Жильё съедает больше всего денег. Вот способы, при которых оно стоит копейки или вообще ничего, от надёжных к временным. Конкретные сайты по странам — на <a href="strany.html">страницах стран</a>.</p>
+    <p class="intro">Жильё съедает больше всего денег. Вот способы, при которых оно стоит копейки или вообще ничего. Нажмите на строку, чтобы узнать, как это работает и где искать. Сайты по конкретным странам есть на <a href="strany.html">страницах стран</a>.</p>
+    <div class="bar2">
+      <div class="chips" id="hf">
+        <label><input type="radio" name="hf" value="all" checked><span>Все</span></label>
+        <label><input type="radio" name="hf" value="short"><span>На первые недели</span></label>
+        <label><input type="radio" name="hf" value="long"><span>Надолго</span></label>
+        <label><input type="radio" name="hf" value="free"><span>Бесплатно</span></label>
+      </div>
+    </div>
+    <div class="hhead" aria-hidden="true"><span>Способ</span><span>На сколько</span><span>Цена</span><span></span></div>
     <div id="housing" class="board"></div>
+    <section class="scam">
+      <h2>Как не попасть на мошенников</h2>
+      <ul id="scams"></ul>
+    </section>
   </main>
 
   <footer id="foot" class="band foot"></footer>
