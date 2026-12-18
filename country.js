@@ -28,7 +28,7 @@
         <div><dt>Путей в базе</dt><dd>${routes.length}</dd></div>
       </dl>
       ${c.groundNote ? `<p class="note-line"><b>Без самолёта.</b> ${esc(c.groundNote.charAt(0).toUpperCase() + c.groundNote.slice(1))}.</p>` : ""}
-      ${c.workNote ? `<p class="note-line"><b>Подработка студентам.</b> ${esc(c.workNote)} Рассчитывать на неё при переезде рискованно.</p>` : ""}
+      ${c.workNote ? `<p class="note-line"><b>Работа.</b> ${esc(c.workNote)}</p>` : ""}
       ${c.pitfalls ? `<h2>Подводные камни</h2><ul class="pits">${c.pitfalls.map((x) => `<li>${gloss(esc(x))}</li>`).join("")}</ul>` : ""}
       <h2>Пути переезда</h2>
       ${routes.length ? `<div class="board solo">${routes.map((r) => card(d, { r })).join("")}</div>` : `<p class="empty">Путей пока нет.</p>`}

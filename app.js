@@ -94,6 +94,8 @@
     return { ...r, startEUR: Math.max(0, r.startEUR - (c.flightEUR - c.groundEUR)), byLand: true };
   }
 
+  const plural = (n, one, few, many) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? few : many);
+
   // «Почти хватает»: пути, где не хватает только денег, и немного
   function almost(all, groups) {
     const p = readProfile();
@@ -137,7 +139,7 @@
   data().then((d) => {
     cached = d;
     const nc = new Set(d.routes.map((r) => r.cc).filter((c) => c !== "eu")).size;
-    $("stats").innerHTML = !d.routes.length ? ["база обновляется: добавляем только проверенное", `обновлено <b>${date(d.meta.updated)}</b>`, "ничего не сохраняем"].map((x) => `<li>${x}</li>`).join("") : [`<a href="istochniki.html"><b>${d.routes.length}</b> путей с источниками</a>`, `<b>${nc}</b> стран и ЕС`, `проверено <b>${date(d.meta.updated)}</b>`, "ничего не сохраняем"].map((x) => `<li>${x}</li>`).join("");
+    $("stats").innerHTML = !d.routes.length ? ["база обновляется: добавляем только проверенное", `обновлено <b>${date(d.meta.updated)}</b>`, "ничего не сохраняем"].map((x) => `<li>${x}</li>`).join("") : [`<a href="istochniki.html"><b>${d.routes.length}</b> ${plural(d.routes.length, "путь", "пути", "путей")} с источниками</a>`, `<b>${nc}</b> ${plural(nc, "страна", "страны", "стран")}${d.routes.some((r) => r.cc === "eu") ? " и ЕС" : ""}`, "база пополняется: только проверенное", `проверено <b>${date(d.meta.updated)}</b>`, "ничего не сохраняем"].map((x) => `<li>${x}</li>`).join("");
     const upd = () => { render(d); toHash(); links(); };
     const links = () => {
       document.querySelectorAll('a[href^="raschet.html"]').forEach((l) => { l.href = `raschet.html?sav=${encodeURIComponent($("savings").value)}${$("ground").checked ? "&way=ground" : ""}`; });

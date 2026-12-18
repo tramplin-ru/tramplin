@@ -31,6 +31,7 @@
     $("hf").addEventListener("change", draw);
     $("buddy").innerHTML = T.companions("Снимать комнату вдвоём почти в два раза дешевле.") + `<h3>Как проверить соседа или попутчика</h3><ul class="checks">${d.buddyCheck.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
     $("safety").innerHTML = d.safety.map(([t, x]) => `<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("");
+    $("hitch").innerHTML = d.hitchhike.map((x) => `<li>${esc(x)}</li>`).join("");
     $("cheap").innerHTML = d.cheapLife.map(([t, x]) => `<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("");
     $("scams").innerHTML = d.scams.map((s) => `<li>${esc(s)}</li>`).join("");
     draw();
