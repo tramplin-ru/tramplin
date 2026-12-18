@@ -4,7 +4,8 @@
   data().then((d) => {
     const u = d.urgent;
     $("u-intro").textContent = u.intro;
-    $("u-places").innerHTML = u.places.map((p) => {
+    $("u-places").innerHTML = u.places.length ? "" : T.REBUILD;
+    if (u.places.length) $("u-places").innerHTML = u.places.map((p) => {
       const name = `${flag(p.cc)}${esc(p.name)}`;
       return `
       <div class="urow">

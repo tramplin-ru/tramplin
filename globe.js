@@ -32,10 +32,13 @@
     let R = 0, R0 = 0, zoom = 1, cx = 0, cy = 0, dpr = 1;
     function resize() {
       dpr = Math.min(devicePixelRatio || 1, 2);
-      const size = box.clientWidth;
-      canvas.width = canvas.height = Math.round(size * dpr);
-      canvas.style.width = canvas.style.height = size + "px";
-      R0 = size * dpr * 0.46; R = R0 * zoom; cx = cy = size * dpr / 2;
+      // Холст во всю правую часть первого экрана; планета больше холста и обрезана краями
+      const w = box.clientWidth, h = box.clientHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + "px"; canvas.style.height = h + "px";
+      const wide = w > h * 0.9;
+      R0 = (wide ? Math.max(h * 0.8, w * 0.5) : w * 0.62) * dpr; R = R0 * zoom;
+      cx = w * dpr * (wide ? 0.55 : 0.5); cy = h * dpr * (wide ? 0.66 : 0.72);
     }
     resize();
     addEventListener("resize", () => { resize(); draw(); });
@@ -167,8 +170,13 @@
       const mid = [(lon + HOME[0]) / 2, Math.max(15, Math.min(50, (lat + HOME[1]) / 2))];
       return mid;
     }
+    let last = performance.now();
     function frame(now) {
       if (!running) return;
+      if (!ORDER.length) { // стран в базе пока нет: просто медленно крутим планету
+        if (now >= manualUntil) lon0 += (now - last) * 0.006;
+        last = now; draw(); requestAnimationFrame(frame); return;
+      }
       if (now < manualUntil) { requestAnimationFrame(frame); return; }
       if (manualUntil) { manualUntil = 0; phase = "turn"; t0 = now; from = [lon0, lat0]; zFrom = zoom; target = (target + 1) % ORDER.length; label.hidden = true; }
       const cc = ORDER[target];
@@ -190,7 +198,7 @@
       requestAnimationFrame(frame);
     }
     if (still) {
-      lon0 = 40; lat0 = 40; target = 0; arcT = 1; draw(); showLabel(ORDER[0]);
+      lon0 = 40; lat0 = 40; target = 0; arcT = ORDER.length ? 1 : 0; draw(); if (ORDER.length) showLabel(ORDER[0]);
     } else {
       new IntersectionObserver(([e]) => {
         // Вне экрана не рисуем; скрытую вкладку браузер и так притормаживает

@@ -2,7 +2,7 @@
 {
   const { $, esc, data, flag, date } = window.T;
   data().then((d) => {
-    $("src").innerHTML = d.countries.filter((c) => d.routes.some((r) => r.cc === c.cc)).map((c) => `
+    $("src").innerHTML = !d.routes.length ? T.REBUILD : d.countries.filter((c) => d.routes.some((r) => r.cc === c.cc)).map((c) => `
       <section class="src-c">
         <h2>${flag(c.cc)}${esc(c.name)}</h2>
         ${d.routes.filter((r) => r.cc === c.cc).map((r) => `

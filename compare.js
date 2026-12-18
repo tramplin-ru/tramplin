@@ -18,6 +18,7 @@
       ["Самый дешёвый старт", (c) => { const r = d.routes.filter((x) => x.cc === c.cc).sort((a, b) => a.startEUR - b.startEUR)[0]; return r ? `~${eur(r.startEUR)}<small>${esc(r.title)}</small>` : "—"; }],
     ];
     const draw = () => {
+      if (!list.length) { $("cmp").innerHTML = T.REBUILD; $("cmp-pick").innerHTML = ""; return; }
       $("cmp-pick").innerHTML = list.map((c) => `<label><input type="checkbox" value="${esc(c.cc)}"${chosen.includes(c.cc) ? " checked" : ""}${!chosen.includes(c.cc) && chosen.length >= 3 ? " disabled" : ""}><span>${flag(c.cc)}${esc(c.name)}</span></label>`).join("");
       const cs = chosen.map((cc) => list.find((c) => c.cc === cc));
       $("cmp").style.setProperty("--n", cs.length);

@@ -5,7 +5,7 @@
     const cc = new URLSearchParams(location.search).get("c");
     const c = country(d, cc);
     if (!c) {
-      $("country").innerHTML = `<p class="empty">Такой страны в базе нет. <a href="strany.html">Все страны</a></p>`;
+      $("country").innerHTML = d.countries.length ? `<p class="empty">Такой страны в базе нет. <a href="strany.html">Все страны</a></p>` : T.REBUILD;
       return;
     }
     document.title = `${c.name} — Трамплин`;

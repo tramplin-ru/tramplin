@@ -33,6 +33,9 @@ window.T = (() => {
 
   // ---------- Шапка и подвал ----------
   const logo = `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="9"/><path d="M7 23h9l9-12"/></svg>Трамплин`;
+  // Пока база пересобирается и страны вносятся по одной
+  const REBUILD = `<div class="rebuild"><p><b>Базу собираем заново.</b> Мы убрали всё, что не перепроверено, и добавляем страны и программы по одной — только то, что точно известно, с официальным источником.</p><p class="small">А пока полезное без привязки к стране: <a href="podgotovka.html">план подготовки</a>, <a href="zhilyo.html">где жить дёшево</a>, <a href="shablony.html">шаблоны писем</a>.</p></div>`;
+
   // Чат попутчиков. Пока пусто: блоки показываются с пометкой «скоро».
   // Когда появится настоящий чат, впишите ссылку сюда, например "https://t.me/…".
   const COMPANIONS = "";
@@ -243,5 +246,5 @@ window.T = (() => {
 
   chrome();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-  return { $, esc, companions, plan, eur, date, data, country, countryLink, flag, evaluate, card, gloss, STATUS };
+  return { $, esc, companions, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, card, gloss, STATUS };
 })();

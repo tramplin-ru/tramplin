@@ -6,6 +6,10 @@
   data().then((d) => {
     $("saveup").innerHTML = d.saveUp.map(([t, x]) => `<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("");
     const list = d.countries.filter((c) => c.flightEUR);
+    if (!list.length) {
+      document.querySelector(".calc").innerHTML = `<p class="empty">Страны пока не добавлены: мы проверяем цены и правила и вносим страны по одной. Загляните позже — а пока <a href="podgotovka.html">план подготовки</a> и <a href="zhilyo.html">где жить дёшево</a>.</p>`;
+      return;
+    }
     const q = new URLSearchParams(location.search);
     const want = q.get("c");
     const first = list.some((c) => c.cc === want) ? want : "am";

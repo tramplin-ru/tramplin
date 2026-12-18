@@ -581,3 +581,22 @@ ul.facts a { color: inherit; text-decoration: none; } ul.facts a:hover { color: 
 .ground-t { margin: 4px 0 8px; }
 .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .almost li .fl, .almost li img { vertical-align: -3px; margin-right: 6px; }
+
+/* Большой глобус на первом экране */
+.hero { position: relative; overflow: hidden; display: block; min-height: clamp(520px, 62vh, 680px); }
+.hero .hero-text { position: relative; z-index: 2; max-width: min(620px, 52%); padding-bottom: 40px; }
+.hero .globe { position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; left: 44%; width: auto; max-width: none; margin: 0; justify-self: stretch; align-self: stretch; }
+.hero .globe canvas { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%); mask-image: linear-gradient(90deg, transparent 0, #000 18%); }
+.hero .g-zoom { top: 20px; right: max(calc((100vw - 1240px) / 2), 4vw, 16px); z-index: 3; }
+.hero .g-legend { position: absolute; left: 18%; bottom: 14px; margin: 0; z-index: 3; background: var(--bg); padding: 4px 10px; }
+.hero .g-label { bottom: 56px; left: 55%; z-index: 3; }
+@media (max-width: 700px) {
+  .hero { min-height: 0; }
+  .hero .hero-text { max-width: none; padding-bottom: 8px; }
+  .hero .globe { position: relative; left: auto; height: 340px; margin: 0 calc(-1 * max(4vw, 16px)); display: block; }
+  .hero .globe canvas { -webkit-mask-image: none; mask-image: none; }
+  .hero .g-zoom { right: 12px; top: 12px; }
+  .hero .g-legend { left: 12px; }
+  .hero .g-label { left: 50%; }
+}
+.rebuild { border: 2px dashed var(--ink); padding: 18px 20px; max-width: 760px; margin: 12px 0 24px; } .rebuild p { margin: 0 0 8px; } .rebuild .small { margin: 0; }

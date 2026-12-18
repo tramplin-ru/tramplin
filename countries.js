@@ -35,7 +35,7 @@
         : sort === "free" ? b.visaFreeDays - a.visaFreeDays
         : sort === "name" ? a.name.localeCompare(b.name, "ru")
         : routesOf(b.cc).length - routesOf(a.cc).length);
-      $("countries").innerHTML = list.length ? head + list.map(tile).join("")
+      $("countries").innerHTML = !d.countries.length ? T.REBUILD : list.length ? head + list.map(tile).join("")
         : `<p class="empty">Таких стран нет. Снимите одну из кнопок выше.</p>`;
     };
     $("closed").innerHTML = d.countries.filter(shut).map(tile).join("");

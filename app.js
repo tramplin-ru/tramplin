@@ -81,6 +81,7 @@
       `<button type="button" role="tab" data-tab="${id}" aria-selected="${id === tab}">${name}<sup>${list.length}</sup></button>`).join("");
     const list = groups[tab][1];
     const minor = readProfile().age < 18 ? `<p class="warn17"><b>Вам меньше 18.</b> Для выезда без родителей нужно нотариальное согласие одного из них, а снять жильё, открыть счёт или подписать договор за границей без взрослого почти невозможно. Большинство путей откроются с 18 — <a href="podgotovka.html">используйте время на подготовку</a>.</p>` : "";
+    if (!d.routes.length) { $("results").innerHTML = T.REBUILD; return; }
     $("results").innerHTML = minor + (list.length
       ? `<div class="board">${list.map((e) => card(d, e)).join("")}</div>` + (tab === "now" ? almost(all, groups) : "")
       : emptyState(groups, all));
@@ -136,7 +137,7 @@
   data().then((d) => {
     cached = d;
     const nc = new Set(d.routes.map((r) => r.cc).filter((c) => c !== "eu")).size;
-    $("stats").innerHTML = [`<a href="istochniki.html"><b>${d.routes.length}</b> путей с источниками</a>`, `<b>${nc}</b> стран и ЕС`, `проверено <b>${date(d.meta.updated)}</b>`, "ничего не сохраняем"].map((x) => `<li>${x}</li>`).join("");
+    $("stats").innerHTML = !d.routes.length ? ["база обновляется: добавляем только проверенное", `обновлено <b>${date(d.meta.updated)}</b>`, "ничего не сохраняем"].map((x) => `<li>${x}</li>`).join("") : [`<a href="istochniki.html"><b>${d.routes.length}</b> путей с источниками</a>`, `<b>${nc}</b> стран и ЕС`, `проверено <b>${date(d.meta.updated)}</b>`, "ничего не сохраняем"].map((x) => `<li>${x}</li>`).join("");
     const upd = () => { render(d); toHash(); links(); };
     const links = () => {
       document.querySelectorAll('a[href^="raschet.html"]').forEach((l) => { l.href = `raschet.html?sav=${encodeURIComponent($("savings").value)}${$("ground").checked ? "&way=ground" : ""}`; });
