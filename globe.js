@@ -1,6 +1,6 @@
 "use strict";
-// Вращающийся глобус на главной: от Москвы по очереди «прыгаем» к странам из базы.
-// Ортографическая проекция на canvas, без библиотек и внешних запросов.
+// Карта на главной: плоская (Меркатор), Европа, Кавказ и Центральная Азия.
+// Страны из базы подсвечены, от Москвы по очереди «летит» дуга. Без библиотек и внешних запросов.
 {
   const box = document.getElementById("globe");
   if (box) init(box);
@@ -15,7 +15,7 @@
     const HOME = [37.6, 55.75]; // Москва
     const byCc = Object.fromEntries(d.countries.map((c) => [c.cc, c]));
     const withRoutes = new Set(d.routes.map((r) => r.cc));
-    const ORDER = ["am", "ge", "kz", "rs", "tr", "de", "pl", "hu", "it", "es", "kr", "ar", "uy"].filter((cc) => withRoutes.has(cc));
+    const ORDER = d.countries.map((c) => c.cc).filter((cc) => withRoutes.has(cc));
     const shapes = world.map((w) => ({ cc: w.c, rings: w.r }));
 
     // Центр страны: среднее по точкам самого большого кольца
@@ -27,41 +27,32 @@
       for (let i = 0; i < big.length; i += 2) { x += big[i]; y += big[i + 1]; }
       centers[s.cc] = [x / n, y / n];
     }
-    centers.am = [44.8, 40.2]; centers.ge = [43.6, 42.1]; centers.rs = [20.8, 44.1]; centers.kr = [127.8, 36.4];
+    Object.assign(centers, { am: [44.8, 40.2], ge: [43.6, 42.1], rs: [20.8, 44.1], kr: [127.8, 36.4], ru: [37.6, 55.75] });
 
-    let R = 0, R0 = 0, zoom = 1, cx = 0, cy = 0, dpr = 1;
+    // Вид: центр карты (lon0, lat0) и масштаб в пикселях на градус
+    const START = { lon: 42, lat: 48, span: 95 }; // по ширине видно ~95° долготы
+    let lon0 = START.lon, lat0 = START.lat, zoom = 1, K = 1, cx = 0, cy = 0, dpr = 1, W = 0, H = 0;
     function resize() {
       dpr = Math.min(devicePixelRatio || 1, 2);
-      // Холст во всю правую часть первого экрана; планета больше холста и обрезана краями
-      const w = box.clientWidth, h = box.clientHeight;
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      canvas.style.width = w + "px"; canvas.style.height = h + "px";
-      const wide = w > h * 0.9;
-      R0 = (wide ? Math.max(h * 0.8, w * 0.5) : w * 0.62) * dpr; R = R0 * zoom;
-      cx = w * dpr * (wide ? 0.55 : 0.5); cy = h * dpr * (wide ? 0.66 : 0.72);
+      W = box.clientWidth; H = box.clientHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      canvas.style.width = W + "px"; canvas.style.height = H + "px";
+      const wide = W > H * 0.9;
+      cx = W * dpr * (wide ? 0.58 : 0.5); cy = H * dpr * 0.5;
+      setZoom(zoom);
     }
+    function setZoom(z) {
+      zoom = Math.max(1, Math.min(6, z));
+      K = (Math.max(W, 320) * dpr / START.span) * zoom * (W > H * 0.9 ? 1 : 1.6);
+    }
+    const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + (Math.max(-80, Math.min(84, lat)) * rad) / 2)) / rad;
+    const unmerc = (y) => (2 * Math.atan(Math.exp(y * rad)) - Math.PI / 2) / rad;
+    const proj = (lon, lat) => [cx + (lon - lon0) * K, cy - (merc(lat) - merc(lat0)) * K];
+    const invert = (px, py) => [lon0 + (px - cx) / K, unmerc(merc(lat0) - (py - cy) / K)];
+    const clampView = () => { lon0 = Math.max(-150, Math.min(150, lon0)); lat0 = Math.max(-50, Math.min(72, lat0)); };
     resize();
     addEventListener("resize", () => { resize(); draw(); });
 
-    let lon0 = 45, lat0 = 35;
-    // Проекция; точки на обратной стороне прижимаем к краю диска
-    function proj(lon, lat) {
-      const l = (lon - lon0) * rad, p = lat * rad, p0 = lat0 * rad;
-      const cosc = Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l);
-      let x = Math.cos(p) * Math.sin(l);
-      let y = Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l);
-      if (cosc < 0) { const k = Math.hypot(x, y) || 1; x /= k; y /= k; }
-      return [cx + x * R, cy - y * R, cosc >= 0];
-    }
-    function invert(px, py) {
-      const x = (px - cx) / R, y = (cy - py) / R, rho = Math.hypot(x, y);
-      if (rho > 1) return null;
-      const c = Math.asin(rho), p0 = lat0 * rad;
-      if (rho === 0) return [lon0, lat0];
-      const lat = Math.asin(Math.cos(c) * Math.sin(p0) + (y * Math.sin(c) * Math.cos(p0)) / rho);
-      const lon = lon0 * rad + Math.atan2(x * Math.sin(c), rho * Math.cos(p0) * Math.cos(c) - y * Math.sin(p0) * Math.sin(c));
-      return [((lon / rad + 540) % 360) - 180, lat / rad];
-    }
     function inside(lon, lat, flat) {
       let ok = false;
       for (let i = 0, j = flat.length - 2; i < flat.length; j = i, i += 2) {
@@ -72,17 +63,14 @@
     }
 
     const dark = () => document.documentElement.classList.contains("is-dark");
-    function colors() {
-      return dark()
-        ? { sea: "#1b2747", land: "#2b2e3a", edge: "#0f1014", home: "#4a4d5a", go: "#ffd400", now: "#ff7a5c", shut: "#5a2a26", rim: "#efede6" }
-        : { sea: "#bfe3fb", land: "#f4f2ec", edge: "#121212", home: "#d4d0c6", go: "#ffd400", now: "#e5533a", shut: "#f2c1b6", rim: "#121212" };
-    }
+    const colors = () => dark()
+      ? { sea: "#1b2747", land: "#2b2e3a", edge: "#0f1014", home: "#4a4d5a", go: "#ffd400", now: "#ff7a5c", shut: "#5a2a26", ink: "#efede6" }
+      : { sea: "#bfe3fb", land: "#f4f2ec", edge: "#121212", home: "#d4d0c6", go: "#ffd400", now: "#e5533a", shut: "#f2c1b6", ink: "#121212" };
 
     let target = 0, arcT = 0, hover = "";
     function fillOf(cc, k) {
       if (!cc) return k.land;
-      if (cc === ORDER[target] && arcT > 0.95) return k.now;
-      if (cc === hover) return k.now;
+      if ((cc === ORDER[target] && arcT > 0.95) || cc === hover) return k.now;
       if (cc === "ru") return k.home;
       if (byCc[cc]?.status === "closed") return k.shut;
       if (withRoutes.has(cc)) return k.go;
@@ -91,63 +79,49 @@
 
     function draw() {
       const k = colors();
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R0, 0, Math.PI * 2); ctx.clip(); // при приближении глобус остаётся кругом
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = k.sea; ctx.fill();
+      ctx.fillStyle = k.sea; ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.lineJoin = "round";
+      const [wl] = invert(0, 0), [el] = invert(canvas.width, 0);
       for (const s of shapes) {
-        const fill = fillOf(s.cc, k);
         ctx.beginPath();
         let any = false;
         for (const flat of s.rings) {
-          let vis = false;
+          // пропускаем кольца целиком за краем экрана
+          let minX = 999, maxX = -999;
+          for (let i = 0; i < flat.length; i += 2) { if (flat[i] < minX) minX = flat[i]; if (flat[i] > maxX) maxX = flat[i]; }
+          if (maxX < wl - 2 || minX > el + 2) continue;
+          any = true;
           for (let i = 0; i < flat.length; i += 2) {
-            const [x, y, v] = proj(flat[i], flat[i + 1]);
-            if (v) vis = true;
+            const [x, y] = proj(flat[i], flat[i + 1]);
             i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
           }
           ctx.closePath();
-          any = any || vis;
         }
         if (!any) continue;
-        ctx.fillStyle = fill; ctx.fill("evenodd");
+        ctx.fillStyle = fillOf(s.cc, k); ctx.fill("evenodd");
         ctx.strokeStyle = k.edge; ctx.lineWidth = 0.6 * dpr; ctx.stroke();
       }
-      // дуга-прыжок от Москвы
+      // Москва
+      const [hx, hy] = proj(...HOME);
+      ctx.beginPath(); ctx.arc(hx, hy, 4.5 * dpr, 0, Math.PI * 2); ctx.fillStyle = k.ink; ctx.fill();
+      // дуга-перелёт от Москвы: кривая Безье, приподнятая над прямой
       const cc = ORDER[target];
       if (cc && arcT > 0) {
-        const a = vec(HOME), b = vec(centers[cc]);
-        const ang = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
-        ctx.beginPath();
-        let started = false;
-        const steps = 48, end = Math.max(1, Math.round(steps * Math.min(arcT, 1)));
-        let last = null;
-        for (let i = 0; i <= end; i++) {
+        const [bx, by] = proj(...centers[cc]);
+        const mx = (hx + bx) / 2, my = (hy + by) / 2, len = Math.hypot(bx - hx, by - hy);
+        const qx = mx, qy = my - len * 0.35;
+        ctx.beginPath(); ctx.moveTo(hx, hy);
+        const steps = 40, end = Math.round(steps * Math.min(arcT, 1));
+        let px = hx, py = hy;
+        for (let i = 1; i <= end; i++) {
           const t = i / steps;
-          const p = slerp(a, b, ang, t), lift = 1 + 0.12 * Math.sin(Math.PI * t) * Math.min(1, ang * 2);
-          const [x, y, v] = proj(Math.atan2(p[1], p[0]) / rad, Math.asin(p[2]) / rad);
-          const sx = cx + (x - cx) * lift, sy = cy + (y - cy) * lift;
-          if (!v && lift < 1.02) { started = false; continue; }
-          started ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy);
-          started = true; last = [sx, sy];
+          px = (1 - t) ** 2 * hx + 2 * (1 - t) * t * qx + t * t * bx;
+          py = (1 - t) ** 2 * hy + 2 * (1 - t) * t * qy + t * t * by;
+          ctx.lineTo(px, py);
         }
-        ctx.setLineDash([5 * dpr, 5 * dpr]);
-        ctx.strokeStyle = k.rim; ctx.lineWidth = 2 * dpr; ctx.stroke(); ctx.setLineDash([]);
-        const [hx, hy, hv] = proj(...HOME);
-        if (hv) { ctx.beginPath(); ctx.arc(hx, hy, 4 * dpr, 0, Math.PI * 2); ctx.fillStyle = k.rim; ctx.fill(); }
-        if (last && arcT >= 1) { ctx.beginPath(); ctx.arc(last[0], last[1], 5 * dpr, 0, Math.PI * 2); ctx.fillStyle = k.now; ctx.fill(); ctx.strokeStyle = k.rim; ctx.lineWidth = 1.5 * dpr; ctx.stroke(); }
+        ctx.setLineDash([5 * dpr, 5 * dpr]); ctx.strokeStyle = k.ink; ctx.lineWidth = 2 * dpr; ctx.stroke(); ctx.setLineDash([]);
+        if (arcT >= 1) { ctx.beginPath(); ctx.arc(bx, by, 5 * dpr, 0, Math.PI * 2); ctx.fillStyle = k.now; ctx.fill(); ctx.strokeStyle = k.ink; ctx.lineWidth = 1.5 * dpr; ctx.stroke(); }
       }
-      ctx.restore();
-      ctx.beginPath(); ctx.arc(cx, cy, Math.min(R, R0), 0, Math.PI * 2); ctx.strokeStyle = k.rim; ctx.lineWidth = 2.5 * dpr; ctx.stroke();
-    }
-    function vec([lon, lat]) {
-      const l = lon * rad, p = lat * rad;
-      return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)];
-    }
-    function slerp(a, b, ang, t) {
-      if (ang < 1e-6) return a;
-      const s = Math.sin(ang), wa = Math.sin((1 - t) * ang) / s, wb = Math.sin(t * ang) / s;
-      return [a[0] * wa + b[0] * wb, a[1] * wa + b[1] * wb, a[2] * wa + b[2] * wb];
     }
 
     function showLabel(cc) {
@@ -159,76 +133,59 @@
       label.hidden = false;
     }
 
-    // Анимация: поворот к стране → прыжок → пауза → следующая
+    // Автопилот: плавно сдвигаем карту к стране → дуга → пауза → следующая. Без стран карта стоит.
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let phase = "turn", t0 = performance.now(), from = [lon0, lat0], running = true;
-    let manualUntil = 0, zFrom = 1; // пока человек крутит сам, автопилот ждёт
-    const setZoom = (z) => { zoom = Math.max(1, Math.min(5, z)); R = R0 * zoom; };
+    let phase = "move", t0 = performance.now(), from = [lon0, lat0], running = false, manualUntil = 0, zFrom = 1;
     const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
     function aim(cc) {
       const [lon, lat] = centers[cc];
-      const mid = [(lon + HOME[0]) / 2, Math.max(15, Math.min(50, (lat + HOME[1]) / 2))];
-      return mid;
+      return [(lon + HOME[0]) / 2 + 4, Math.max(35, Math.min(58, (lat + HOME[1]) / 2))];
     }
-    let last = performance.now();
     function frame(now) {
       if (!running) return;
-      if (!ORDER.length) { // стран в базе пока нет: просто медленно крутим планету
-        if (now >= manualUntil) lon0 += (now - last) * 0.006;
-        last = now; draw(); requestAnimationFrame(frame); return;
-      }
       if (now < manualUntil) { requestAnimationFrame(frame); return; }
-      if (manualUntil) { manualUntil = 0; phase = "turn"; t0 = now; from = [lon0, lat0]; zFrom = zoom; target = (target + 1) % ORDER.length; label.hidden = true; }
-      const cc = ORDER[target];
-      const to = aim(cc);
-      if (phase === "turn") {
+      if (manualUntil) { manualUntil = 0; phase = "move"; t0 = now; from = [lon0, lat0]; zFrom = zoom; target = (target + 1) % ORDER.length; label.hidden = true; }
+      const cc = ORDER[target], to = aim(cc);
+      if (phase === "move") {
         const t = Math.min(1, (now - t0) / 1400), e = ease(t);
-        let dl = ((to[0] - from[0] + 540) % 360) - 180;
-        lon0 = from[0] + dl * e; lat0 = from[1] + (to[1] - from[1]) * e; arcT = 0;
+        lon0 = from[0] + (to[0] - from[0]) * e; lat0 = from[1] + (to[1] - from[1]) * e; arcT = 0;
         if (zFrom !== 1) setZoom(zFrom + (1 - zFrom) * e);
-        if (t >= 1) zFrom = 1;
-        if (t >= 1) { phase = "jump"; t0 = now; }
+        if (t >= 1) { phase = "jump"; t0 = now; zFrom = 1; }
       } else if (phase === "jump") {
         arcT = Math.min(1, (now - t0) / 1100);
         if (arcT >= 1) { phase = "hold"; t0 = now; if (!hover) showLabel(cc); }
       } else if (now - t0 > 2600) {
-        phase = "turn"; t0 = now; from = [lon0, lat0]; target = (target + 1) % ORDER.length; if (!hover) label.hidden = true;
+        phase = "move"; t0 = now; from = [lon0, lat0]; target = (target + 1) % ORDER.length; if (!hover) label.hidden = true;
       }
       draw();
       requestAnimationFrame(frame);
     }
-    if (still) {
-      lon0 = 40; lat0 = 40; target = 0; arcT = ORDER.length ? 1 : 0; draw(); if (ORDER.length) showLabel(ORDER[0]);
-    } else {
+    draw();
+    if (ORDER.length && still) { target = 0; arcT = 1; draw(); showLabel(ORDER[0]); }
+    else if (ORDER.length) {
       new IntersectionObserver(([e]) => {
-        // Вне экрана не рисуем; скрытую вкладку браузер и так притормаживает
         if (e.isIntersecting && !running) { running = true; t0 = performance.now(); requestAnimationFrame(frame); }
         else if (!e.isIntersecting) running = false;
       }).observe(box);
-      requestAnimationFrame(frame);
     }
 
-    // Наведение и клик по стране
+    // Двигать мышью или пальцем, приближать колёсиком (после клика или с Ctrl), щипком или кнопками
     function pick(ev) {
       const r = canvas.getBoundingClientRect();
-      const ll = invert((ev.clientX - r.left) * dpr, (ev.clientY - r.top) * dpr);
-      if (!ll) return "";
-      for (const s of shapes) if (s.cc && withRoutes.has(s.cc) && s.rings.some((f) => inside(ll[0], ll[1], f))) return s.cc;
+      const [lon, lat] = invert((ev.clientX - r.left) * dpr, (ev.clientY - r.top) * dpr);
+      for (const s of shapes) if (s.cc && withRoutes.has(s.cc) && s.rings.some((f) => inside(lon, lat, f))) return s.cc;
       return "";
     }
-    canvas.addEventListener("mousemove", (ev) => {
-      const cc = pick(ev);
-      if (cc === hover) return;
-      hover = cc; canvas.style.cursor = cc ? "pointer" : "";
-      if (cc) showLabel(cc); else if (phase !== "hold") label.hidden = true; else showLabel(ORDER[target]);
-      if (still) draw();
-    });
-    canvas.addEventListener("mouseleave", () => { hover = ""; canvas.style.cursor = ""; if (still) draw(); });
-    // Крутить мышью или пальцем, приближать колёсиком, щипком или кнопками
     const pts = new Map();
     let moved = 0, pinch = 0;
-    function touched() { manualUntil = performance.now() + 7000; arcT = 0; }
-    function redraw() { if (still || manualUntil) draw(); }
+    const touched = () => { if (ORDER.length) { manualUntil = performance.now() + 7000; arcT = 0; } };
+    const zoomAt = (z, px = cx, py = cy) => { // приближаем к точке под курсором
+      const [lon, lat] = invert(px, py);
+      setZoom(z);
+      const [nx, ny] = proj(lon, lat);
+      lon0 += (nx - px) / K; lat0 = unmerc(merc(lat0) - (ny - py) / K);
+      clampView();
+    };
     canvas.addEventListener("pointerdown", (ev) => {
       pts.set(ev.pointerId, [ev.clientX, ev.clientY]); moved = 0;
       if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
@@ -236,38 +193,44 @@
     });
     canvas.addEventListener("pointermove", (ev) => {
       const p = pts.get(ev.pointerId);
-      if (!p) return;
+      if (!p) {
+        const cc = pick(ev);
+        if (cc !== hover) { hover = cc; canvas.style.cursor = cc ? "pointer" : ""; cc ? showLabel(cc) : (phase === "hold" && ORDER.length ? showLabel(ORDER[target]) : (label.hidden = true)); draw(); }
+        return;
+      }
       const dx = ev.clientX - p[0], dy = ev.clientY - p[1];
       pts.set(ev.pointerId, [ev.clientX, ev.clientY]);
       if (pts.size === 2) {
         const [a, b] = [...pts.values()], dist = Math.hypot(a[0] - b[0], a[1] - b[1]);
-        if (pinch) setZoom(zoom * dist / pinch);
-        pinch = dist; touched(); redraw(); return;
+        if (pinch) zoomAt(zoom * dist / pinch);
+        pinch = dist; touched(); draw(); return;
       }
       moved += Math.abs(dx) + Math.abs(dy);
       if (moved < 4) return;
-      const k = (dpr / R) * (180 / Math.PI);
-      lon0 -= dx * k; lat0 = Math.max(-80, Math.min(80, lat0 + dy * k));
-      touched(); label.hidden = true; canvas.style.cursor = "grabbing"; redraw();
+      lon0 -= (dx * dpr) / K; lat0 = unmerc(merc(lat0) + (dy * dpr) / K); clampView();
+      touched(); label.hidden = true; canvas.style.cursor = "grabbing"; draw();
     });
     const up = (ev) => { pts.delete(ev.pointerId); pinch = 0; canvas.style.cursor = ""; };
     canvas.addEventListener("pointerup", up);
     canvas.addEventListener("pointercancel", up);
+    canvas.addEventListener("mouseleave", () => { if (hover) { hover = ""; draw(); } });
     canvas.addEventListener("wheel", (ev) => {
       if (!ev.ctrlKey && document.activeElement !== canvas) return; // не мешаем прокрутке страницы
       ev.preventDefault();
-      setZoom(zoom * Math.exp(-ev.deltaY * 0.0015)); touched(); redraw();
+      const r = canvas.getBoundingClientRect();
+      zoomAt(zoom * Math.exp(-ev.deltaY * 0.0015), (ev.clientX - r.left) * dpr, (ev.clientY - r.top) * dpr); touched(); draw();
     }, { passive: false });
     box.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => {
-      setZoom(b.dataset.zoom === "0" ? 1 : zoom * (+b.dataset.zoom)); touched(); redraw();
+      if (b.dataset.zoom === "0") { lon0 = START.lon; lat0 = START.lat; setZoom(1); } else zoomAt(zoom * +b.dataset.zoom);
+      touched(); draw();
     }));
     canvas.addEventListener("keydown", (ev) => {
-      const step = 8 / zoom, keys = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
-      if (keys[ev.key]) { lon0 += keys[ev.key][0]; lat0 = Math.max(-80, Math.min(80, lat0 + keys[ev.key][1])); }
-      else if (ev.key === "+" || ev.key === "=") setZoom(zoom * 1.4);
-      else if (ev.key === "-") setZoom(zoom / 1.4);
+      const step = 60 / K, keys = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+      if (keys[ev.key]) { lon0 += keys[ev.key][0] * dpr; lat0 += keys[ev.key][1] * dpr; clampView(); }
+      else if (ev.key === "+" || ev.key === "=") zoomAt(zoom * 1.4);
+      else if (ev.key === "-") zoomAt(zoom / 1.4);
       else return;
-      ev.preventDefault(); touched(); redraw();
+      ev.preventDefault(); touched(); draw();
     });
     canvas.addEventListener("click", (ev) => { if (moved >= 4) return; const cc = pick(ev); if (cc) location.href = `strana.html?c=${cc}`; });
     new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
