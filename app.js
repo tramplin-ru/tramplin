@@ -29,7 +29,10 @@ function readProfile() {
   const langs = { en: $("en").value };
   if ($("ru").checked) langs.ru = "C2";
   for (const l of other) langs[l] = "B2";
+  const types = [...document.querySelectorAll(".types input:checked")].map((i) => i.value);
   return {
+    types,
+    onlyEnRu: $("onlyEnRu").checked,
     age: Number($("age").value) || 0,
     savings: Number($("savings").value) || 0,
     save: Number($("save").value) || 0,
@@ -74,7 +77,11 @@ function gaps(route, p) {
 }
 
 function evaluate(p) {
-  return DATA.routes.map((r) => {
+  const teachLang = (r) => r.languages.every((l) => l.lang === "en" || l.lang === "ru");
+  return DATA.routes
+    .filter((r) => p.types.includes(r.type))
+    .filter((r) => !p.onlyEnRu || teachLang(r))
+    .map((r) => {
     const g = gaps(r, p);
     const hard = g.filter((x) => !x.soft);
     const fatal = g.some((x) => x.fatal);
@@ -83,10 +90,19 @@ function evaluate(p) {
   });
 }
 
+function etaText(e) {
+  if (e.ready) return "можно сейчас";
+  if (!isFinite(e.months)) return "нужны накопления";
+  if (e.months <= 12) return `через ~${e.months} мес.`;
+  const y = Math.round(e.months / 12 * 10) / 10;
+  return `через ~${String(y).replace(".", ",")} г.`;
+}
+
 function card(e) {
   const { r, g } = e;
   const [visaText, visaCls] = VISA_BADGE[r.visa] || VISA_BADGE.unknown;
   const langs = r.languages.map((l) => `${LANG_NAMES[l.lang]} ${lvl(l.level) <= 0 ? "(учат на месте)" : l.level}`).join(", ");
+  const cls = e.ready ? "ready" : e.months > 12 ? "far" : "";
   const gapList = g.length
     ? `<ul class="gaps">${g.map((x) => `<li class="${x.soft ? "soft" : ""}">${esc(x.text)}</li>`).join("")}</ul>`
     : "";
@@ -94,17 +110,24 @@ function card(e) {
     ? `<p class="src">Источники: ${r.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(s.title)}</a>`).join(" · ")}</p>`
     : `<p class="src">Источник ещё не добавлен.</p>`;
   return `
-  <article class="card">
-    <h3>${esc(r.flag)} ${esc(r.title)}</h3>
+  <article class="card ${cls}">
+    <div class="card-head">
+      <h3>${esc(r.flag)} ${esc(r.title)}</h3>
+      <span class="eta">${etaText(e)}</span>
+    </div>
     <p class="tags">
       <span class="tag">${esc(r.country)}</span>
       <span class="tag">${esc(TYPE_NAMES[r.type] || r.type)}</span>
       <span class="tag ${visaCls}">${visaText}</span>
     </p>
-    <p><b>Язык:</b> ${esc(langs)} · <b>На старт:</b> ~${eur(r.startEUR)} · <b>Жизнь:</b> ${r.monthlyEUR ? "~" + eur(r.monthlyEUR) + "/мес." : "покрывается"}</p>
+    <p class="facts-row">
+      <span>Язык: <b>${esc(langs)}</b></span>
+      <span>На старт: <b>~${eur(r.startEUR)}</b></span>
+      <span>Жизнь: <b>${r.monthlyEUR ? "~" + eur(r.monthlyEUR) + "/мес." : "покрывается"}</b></span>
+    </p>
     ${gapList}
     <details>
-      <summary>Подробнее</summary>
+      <summary>Подробнее, шаги и источники</summary>
       <p class="visa">${esc(r.visaNote)}</p>
       <ul>${r.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
       <p><b>Сроки:</b> ${esc(r.deadlines)}</p>
@@ -122,19 +145,28 @@ function render() {
   const ready = all.filter((e) => e.ready).sort((a, b) => a.r.startEUR - b.r.startEUR);
   const later = all.filter((e) => !e.ready && !e.fatal).sort((a, b) => a.months - b.months);
   const out = all.filter((e) => e.fatal);
+  const inYear = later.filter((e) => e.months <= 12).length;
+
+  $("summary").innerHTML = `
+    <div class="now"><b>${ready.length}</b><span>пути доступны сейчас</span></div>
+    <div class="year"><b>${inYear}</b><span>откроются в течение года</span></div>
+    <div><b>${later.length - inYear}</b><span>на горизонте 1–3 лет</span></div>`;
 
   let html = "";
-  html += `<h2>Доступно сейчас <small>${ready.length}</small></h2>`;
-  html += ready.length
-    ? ready.map(card).join("")
-    : `<p class="empty">Прямо сейчас ни один путь не сходится полностью — но ниже видно, чего не хватает и сколько это займёт.</p>`;
-  if (later.length) {
-    html += `<h2>Откроется, если… <small>${later.length}</small></h2>`;
-    html += `<p class="hint">Отсортировано по тому, что ближе. Месяцы — грубая оценка.</p>`;
-    html += later.map(card).join("");
-  }
-  if (out.length) {
-    html += `<details class="out"><summary>Не подходит по возрасту (${out.length})</summary>${out.map(card).join("")}</details>`;
+  if (!all.length) {
+    html = `<p class="empty">Отметьте хотя бы один тип путей выше.</p>`;
+  } else {
+    html += `<h3 class="group-title">Доступно сейчас <small>${ready.length}</small></h3>`;
+    html += ready.length
+      ? ready.map(card).join("")
+      : `<p class="empty">Прямо сейчас ни один путь не сходится полностью. Ниже видно, чего не хватает и сколько это займёт.</p>`;
+    if (later.length) {
+      html += `<h3 class="group-title">Откроется, если… <small>${later.length}</small></h3>`;
+      html += later.map(card).join("");
+    }
+    if (out.length) {
+      html += `<details class="out"><summary>Не подходит по возрасту (${out.length})</summary>${out.map(card).join("")}</details>`;
+    }
   }
   $("results").innerHTML = html;
 }
@@ -142,8 +174,11 @@ function render() {
 async function init() {
   const res = await fetch("data/routes.json", { cache: "no-store" });
   DATA = await res.json();
-  $("updated").textContent = DATA.meta.updated;
-  $("closed").innerHTML = DATA.closed.map((c) => `<li>${esc(c.flag)} <b>${esc(c.country)}</b> — ${esc(c.why)}</li>`).join("");
+  const d = DATA.meta.updated.split("-").reverse().join(".");
+  $("updated").textContent = d;
+  $("stat-updated").textContent = d;
+  $("stat-routes").textContent = DATA.routes.length;
+  $("closed-list").innerHTML = DATA.closed.map((c) => `<li>${esc(c.flag)} <b>${esc(c.country)}</b> — ${esc(c.why)}</li>`).join("");
   $("form").addEventListener("input", render);
   render();
 }

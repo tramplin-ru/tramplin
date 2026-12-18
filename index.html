@@ -3,59 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Маршрут — куда уехать учиться без денег и связей</title>
-  <meta name="description" content="Реальные пути переезда для молодых: учёба, стипендии, волонтёрство. Под ваш возраст, бюджет и языки.">
+  <title>Трамплин — пути переезда для молодых без денег и связей</title>
+  <meta name="description" content="Куда реально уехать учиться в 17–25 без денег и поддержки: учёба, стипендии, волонтёрство. Подбор под ваш возраст, бюджет и языки.">
   <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#4c6ef5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c6ef5'/%3E%3Cpath d='M7 23h9l9-13' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Маршрут</h1>
-    <p class="lead">Куда реально уехать учиться, если вам 17–25, денег мало и помочь некому. Не страны, а <b>пути</b>. И никогда не «ничего не нашлось».</p>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="#top" aria-label="Трамплин — на главную">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7 23h9l9-13"/></svg>
+        <span>Трамплин</span>
+      </a>
+      <nav>
+        <a href="#match">Подбор</a>
+        <a href="#how">Как это работает</a>
+        <a href="#closed">Куда закрыто</a>
+        <a href="#about">О проекте</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <form id="form" autocomplete="off">
-      <fieldset>
-        <legend>О вас</legend>
-        <label>Возраст <input type="number" id="age" min="14" max="60" value="19"></label>
-        <label>Накопления, € <input type="number" id="savings" min="0" step="100" value="4000"></label>
-        <label>Можете откладывать в месяц, € <input type="number" id="save" min="0" step="50" value="300"></label>
-        <label>Доход в месяц на жизнь, € <input type="number" id="income" min="0" step="50" value="900"></label>
-      </fieldset>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow">Для тех, кому 17–25 и помочь некому</p>
+      <h1>Уехать учиться можно<br>даже без денег и связей</h1>
+      <p class="lead">Мы показываем не страны, а <b>пути</b>: учёба, стипендии, волонтёрство. И честно считаем, чего не хватает и сколько месяцев до цели.</p>
+      <ul class="stats">
+        <li><b id="stat-routes">—</b><span>путей в базе</span></li>
+        <li><b id="stat-updated">—</b><span>последняя проверка</span></li>
+        <li><b>0</b><span>данных о вас сохраняем</span></li>
+      </ul>
+      <a class="btn" href="#match">Подобрать путь ↓</a>
+    </div>
+  </section>
 
-      <fieldset>
-        <legend>Языки</legend>
-        <label>Английский
-          <select id="en">
-            <option value="A0">нет</option><option value="A1">A1</option>
-            <option value="A2" selected>A2</option><option value="B1">B1</option>
-            <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
-          </select>
-        </label>
-        <label class="check"><input type="checkbox" id="ru" checked> Русский свободно</label>
-        <p class="hint">Другие языки на уровне B2 и выше:</p>
-        <div class="langs">
-          <label class="check"><input type="checkbox" value="es"> испанский</label>
-          <label class="check"><input type="checkbox" value="de"> немецкий</label>
-          <label class="check"><input type="checkbox" value="tr"> турецкий</label>
-          <label class="check"><input type="checkbox" value="sr"> сербский</label>
-          <label class="check"><input type="checkbox" value="ko"> корейский</label>
-        </div>
-      </fieldset>
-    </form>
+  <main class="wrap">
+    <section id="match">
+      <h2 class="section-title">Ваша ситуация</h2>
+      <form id="form" autocomplete="off">
+        <fieldset>
+          <legend>Деньги и возраст</legend>
+          <label>Возраст <input type="number" id="age" min="14" max="60" value="19"></label>
+          <label>Накопления, € <input type="number" id="savings" min="0" step="100" value="4000"></label>
+          <label>Откладываю в месяц, € <input type="number" id="save" min="0" step="50" value="300"></label>
+          <label>Доход на жизнь в месяц, € <input type="number" id="income" min="0" step="50" value="900"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Языки</legend>
+          <label>Английский
+            <select id="en">
+              <option value="A0">нет</option><option value="A1">A1</option>
+              <option value="A2" selected>A2</option><option value="B1">B1</option>
+              <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="ru" checked> Русский свободно</label>
+          <p class="hint">Другие языки на уровне B2+</p>
+          <div class="chips langs">
+            <label class="chip"><input type="checkbox" value="es"><span>испанский</span></label>
+            <label class="chip"><input type="checkbox" value="de"><span>немецкий</span></label>
+            <label class="chip"><input type="checkbox" value="tr"><span>турецкий</span></label>
+            <label class="chip"><input type="checkbox" value="sr"><span>сербский</span></label>
+            <label class="chip"><input type="checkbox" value="ko"><span>корейский</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wide">
+          <legend>Что рассматриваю</legend>
+          <div class="chips types">
+            <label class="chip"><input type="checkbox" value="study" checked><span>🎓 учёба</span></label>
+            <label class="chip"><input type="checkbox" value="scholarship" checked><span>🏅 стипендии</span></label>
+            <label class="chip"><input type="checkbox" value="volunteer" checked><span>🤝 волонтёрство</span></label>
+            <label class="chip"><input type="checkbox" value="work" checked><span>🧳 работа</span></label>
+          </div>
+          <label class="check"><input type="checkbox" id="onlyEnRu"> Только обучение на английском или русском</label>
+        </fieldset>
+      </form>
 
-    <section id="results" aria-live="polite"></section>
+      <div id="summary" class="summary" aria-live="polite"></div>
+      <section id="results"></section>
+    </section>
 
-    <details class="closed">
-      <summary>Куда сейчас закрыто для граждан РФ</summary>
-      <ul id="closed"></ul>
-    </details>
+    <section id="how">
+      <h2 class="section-title">Как это работает</h2>
+      <ol class="steps">
+        <li><b>Вы вводите</b> возраст, деньги и языки. Всё считается в браузере и никуда не отправляется.</li>
+        <li><b>Мы сравниваем</b> с требованиями каждого пути: язык, сумма на старте, возраст, визовая ситуация для граждан РФ.</li>
+        <li><b>Вы видите разрыв:</b> «+1 500 € — это 5 месяцев накоплений», «английский до B2 — около 8 месяцев». План, а не отказ.</li>
+      </ol>
+      <div class="note">
+        <b>Совет:</b> часто путь — это два шага. Сначала безвизовая страна рядом, где можно жить, работать и учить язык, потом дальше.
+      </div>
+    </section>
+
+    <section id="closed">
+      <h2 class="section-title">Куда сейчас закрыто для граждан РФ</h2>
+      <ul id="closed-list" class="closed-list"></ul>
+    </section>
   </main>
 
-  <footer>
-    <p>Это информация, а не консультация и не гарантия визы. Правила меняются — проверяйте по ссылкам на источники. Данные обновлены: <span id="updated"></span>.</p>
-    <p>Сайт ничего о вас не сохраняет и не отправляет: всё считается в вашем браузере.</p>
+  <footer class="site-footer" id="about">
+    <div class="wrap cols">
+      <div>
+        <a class="logo" href="#top">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7 23h9l9-13"/></svg>
+          <span>Трамплин</span>
+        </a>
+        <p>Независимый некоммерческий проект. Собираем проверенные пути переезда для молодых людей без денег и поддержки.</p>
+      </div>
+      <div>
+        <h4>Важно</h4>
+        <p>Это информация, а не консультация и не гарантия визы. Правила меняются — сверяйтесь с источниками в каждой карточке.</p>
+      </div>
+      <div>
+        <h4>Приватность</h4>
+        <p>Без cookies, аналитики и внешних скриптов. Ваши ответы не покидают браузер.</p>
+        <p class="muted">Данные обновлены: <span id="updated"></span></p>
+      </div>
+    </div>
   </footer>
 
   <script src="app.js"></script>
