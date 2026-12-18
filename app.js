@@ -77,9 +77,10 @@
     $("tabs").innerHTML = Object.entries(groups).map(([id, [name, list]]) =>
       `<button type="button" role="tab" data-tab="${id}" aria-selected="${id === tab}">${name}<sup>${list.length}</sup></button>`).join("");
     const list = groups[tab][1];
-    $("results").innerHTML = list.length
+    const minor = readProfile().age < 18 ? `<p class="warn17"><b>Вам меньше 18.</b> Для выезда без родителей нужно нотариальное согласие одного из них, а снять жильё, открыть счёт или подписать договор за границей без взрослого почти невозможно. Большинство путей откроются с 18 — <a href="podgotovka.html">используйте время на подготовку</a>.</p>` : "";
+    $("results").innerHTML = minor + (list.length
       ? `<div class="board">${list.map((e) => card(d, e)).join("")}</div>` + (tab === "now" ? almost(all, groups) : "")
-      : emptyState(groups, all);
+      : emptyState(groups, all));
   }
 
   // «Почти хватает»: пути, где не хватает только денег, и немного
