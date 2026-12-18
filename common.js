@@ -40,12 +40,14 @@ window.T = (() => {
 
   // Чат попутчиков. Пока пусто: блоки показываются с пометкой «скоро».
   // Когда появится настоящий чат, впишите ссылку сюда, например "https://t.me/…".
-  const COMPANIONS = "";
+  const COMPANIONS = "https://t.me/+iPWxVHC1Uuw4MzM6";
+  const CHANNEL = "https://t.me/tramplin_ru";
+  const TG_ICO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 7 3-4 5 4z M9 13l8-6"/></svg>`;
   function companions(where) {
     const live = !!COMPANIONS;
     return `<div class="buddy${live ? "" : " soon"}">
       <p><b>Вдвоём дешевле и спокойнее.</b> ${esc(where)} В чате попутчиков ищут, с кем поехать, снять комнату на двоих или вместе податься на программу.</p>
-      ${live ? `<a class="btn2 main" href="${esc(COMPANIONS)}" rel="noopener noreferrer" target="_blank">Чат попутчиков в Telegram →</a>` : `<span class="btn2 off" aria-disabled="true">Чат попутчиков · скоро</span>`}
+      ${live ? `<p class="buddy-a"><a class="btn2 main" href="${esc(COMPANIONS)}" rel="noopener noreferrer" target="_blank">Чат попутчиков в Telegram →</a> <a class="btn2" href="${CHANNEL}" rel="noopener noreferrer" target="_blank">Канал с обновлениями</a></p>` : `<span class="btn2 off" aria-disabled="true">Чат попутчиков · скоро</span>`}
       <p class="small">Только быт: дорога, жильё, документы. Никому не отдавайте паспорт и деньги вперёд, встречайтесь в людных местах.</p>
     </div>`;
   }
@@ -68,6 +70,7 @@ window.T = (() => {
     $("bar").innerHTML = `
       <a class="logo" href="./" aria-label="Трамплин, на главную">${logo}</a>
       <nav>${PAGES.map(([id, href, name]) => `<a href="${href}"${id === page ? ' aria-current="page"' : ""}>${name}</a>`).join("")}</nav>
+      <a class="tg-top" href="${CHANNEL}" rel="noopener noreferrer" target="_blank" aria-label="Канал Трамплина в Telegram">${TG_ICO}<span>Канал</span></a>
       <button id="theme" class="theme" type="button" aria-label="Переключить тему">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -77,7 +80,7 @@ window.T = (() => {
       <div class="f-cols">
         <div><a class="logo" href="./">${logo}</a>
           <p>Некоммерческий гайд для граждан России. Собираем пути переезда, которые реально открыты россиянам, — для тех, кому помочь некому.</p>
-          <p>${COMPANIONS ? `<a href="${esc(COMPANIONS)}" rel="noopener noreferrer" target="_blank">Чат попутчиков →</a>` : `Чат попутчиков <span class="soon-tag">скоро</span>`}</p></div>
+          <p class="f-tg"><a href="${CHANNEL}" rel="noopener noreferrer" target="_blank">Канал в Telegram: обновления правил →</a><br>${COMPANIONS ? `<a href="${esc(COMPANIONS)}" rel="noopener noreferrer" target="_blank">Чат попутчиков →</a>` : `Чат попутчиков <span class="soon-tag">скоро</span>`}</p></div>
         <nav class="f-nav" aria-label="Разделы"><h3>Разделы</h3>${FOOT_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
         <div><h3>Важно</h3><p>Только законные способы учиться, работать и жить за границей. Соблюдайте законы России и страны пребывания. Это информация, а не консультация и не гарантия визы.</p></div>
         <div><h3>Приватность</h3><p>Без cookies, аналитики и внешних запросов. Сайт помнит только выбранную тему, а копию страниц хранит для работы без интернета.</p>
@@ -86,6 +89,7 @@ window.T = (() => {
       <div class="f-sub">
         <span>2026 · Трамплин · гайд для граждан России</span>
         <a href="https://github.com/tramplin-ru/tramplin/issues/new" rel="noopener noreferrer" target="_blank">Сообщить об ошибке или предложить путь</a>
+        <a href="${COMPANIONS}" rel="noopener noreferrer" target="_blank">Спросить в чате</a>
       </div>`;
 
     const file = location.pathname.split("/").pop() || "index.html";
@@ -282,5 +286,5 @@ window.T = (() => {
 
   chrome();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-  return { $, esc, companions, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, card, board, gloss, STATUS };
+  return { $, esc, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, card, board, gloss, STATUS };
 })();

@@ -16,5 +16,6 @@
     }).join("");
     $("u-check").innerHTML = plan("u", u.checklist, "Чек-лист");
     $("u-fail").innerHTML = u.ifFail.map(([t, x]) => `<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("");
-  });
+    $("buddy").innerHTML = T.companions("Если всё срочно, быстрее спросить у тех, кто недавно ехал тем же путём.");
+});
 }

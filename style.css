@@ -653,3 +653,11 @@ ul.facts a { color: inherit; text-decoration: none; } ul.facts a:hover { color: 
 .multi .r-c .fl + .fl { margin-left: -4px; }
 .multi .r-body > .board { grid-template-columns: minmax(0, 1fr); }
 .zero .plan { max-width: 760px; }
+.tg-top { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.tg-top:hover { background: var(--yellow); color: #121212; }
+.tg-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+@media (max-width: 720px) { .tg-top span { display: none; } .tg-top { width: 44px; padding: 0; justify-content: center; } }
+.f-tg a { color: var(--accent); line-height: 2; }
+.f-sub a + a { margin-left: 16px; }
+.buddy-a { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
+@media (max-width: 720px) { .tg-top { margin-left: auto; } }

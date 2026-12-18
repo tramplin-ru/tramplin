@@ -13,6 +13,7 @@
     $("n-budget-note").textContent = n.budgetNote;
     $("n-pack").innerHTML = ul(n.pack);
     $("n-planb").innerHTML = n.planB.map((x) => `<li>${esc(x)}</li>`).join("");
+    $("buddy").innerHTML = T.companions("В пути проще с теми, кто едет туда же: делить хостел, дорогу и советы по хостам.");
     $("n-wrong").innerHTML = li(d.ifWrong);
   });
 }
