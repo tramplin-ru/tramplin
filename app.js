@@ -143,7 +143,7 @@
   data().then((d) => {
     cached = d;
     const nc = new Set(d.routes.map((r) => r.cc).filter((c) => c !== "eu")).size;
-    $("stats").innerHTML = !d.routes.length ? ["база обновляется: добавляем только проверенное", `обновлено <b>${date(d.meta.updated)}</b>`, "ничего не сохраняем"].map((x) => `<li>${x}</li>`).join("") : [`<a href="istochniki.html"><b>${d.routes.length}</b> ${plural(d.routes.length, "путь", "пути", "путей")} с источниками</a>`, `<b>${nc}</b> ${plural(nc, "страна", "страны", "стран")}${d.routes.some((r) => r.cc === "eu") ? " и ЕС" : ""}`, "база пополняется: только проверенное", `проверено <b>${date(d.meta.updated)}</b>`, "ничего не сохраняем"].map((x) => `<li>${x}</li>`).join("");
+    $("stats").innerHTML = !d.routes.length ? ["база обновляется: добавляем только проверенное", `обновлено <b>${date(d.meta.updated)}</b>`].map((x) => `<li>${x}</li>`).join("") : [`<a href="istochniki.html"><b>${d.routes.length}</b> ${plural(d.routes.length, "путь", "пути", "путей")} с источниками</a>`, `<b>${nc}</b> ${plural(nc, "страна", "страны", "стран")}${d.routes.some((r) => r.cc === "eu") ? " и ЕС" : ""}`, "база пополняется: только проверенное", `проверено <b>${date(d.meta.updated)}</b>`].map((x) => `<li>${x}</li>`).join("");
     const upd = () => { render(d); toHash(); links(); };
     const links = () => {
       document.querySelectorAll('a[href^="raschet.html"]').forEach((l) => { l.href = `raschet.html?sav=${encodeURIComponent($("savings").value)}${$("ground").checked ? "&way=ground" : ""}`; });

@@ -16,7 +16,20 @@
     const byCc = Object.fromEntries(d.countries.map((c) => [c.cc, c]));
     const withRoutes = new Set(d.routes.map((r) => r.cc));
     const ORDER = d.countries.map((c) => c.cc).filter((cc) => withRoutes.has(cc));
-    const shapes = world.map((w) => ({ cc: w.c, rings: w.r }));
+    // Контуры, которые пересекают 180-й меридиан (Чукотка, Фиджи), «разворачиваем»:
+    // вместо прыжка 180 → −180 продолжаем 181, 182… Иначе через всю карту тянутся полосы.
+    const unwrap = (flat) => {
+      const out = flat.slice();
+      let off = 0;
+      for (let i = 2; i < flat.length; i += 2) {
+        const dx = flat[i] - flat[i - 2];
+        if (dx > 180) off -= 360; else if (dx < -180) off += 360;
+        out[i] = flat[i] + off;
+      }
+      return off === 0 ? out : flat; // не замкнулось (Антарктида) — оставляем как есть
+    };
+    const south = (flat) => { for (let i = 1; i < flat.length; i += 2) if (flat[i] > -55) return false; return true; };
+    const shapes = world.map((w) => ({ cc: w.c, rings: w.r.filter((f) => !south(f)).map(unwrap) })).filter((s) => s.rings.length);
 
     // Центр страны: среднее по точкам самого большого кольца
     const centers = {};
