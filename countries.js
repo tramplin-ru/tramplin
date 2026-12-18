@@ -6,6 +6,11 @@
   data().then((d) => {
     const routesOf = (cc) => d.routes.filter((r) => r.cc === cc);
     const shut = (c) => c.status === "closed" || (c.status === "restricted" && !routesOf(c.cc).length);
+    const shutTile = (c) => `
+        <a class="crow closed" href="strana.html?c=${esc(c.cc)}">
+          <span class="c-n">${flag(c.cc)}${esc(c.name)}</span>
+          <span class="c-e">${esc(c.entry)}</span>
+        </a>`;
     const tile = (c) => {
       const n = routesOf(c.cc).length;
       const free = c.visaFreeDays >= 365 ? "год без визы" : c.visaFreeDays ? `${c.visaFreeDays} ${plural(c.visaFreeDays, "день", "дня", "дней")} без визы` : "нужна виза";
@@ -38,7 +43,7 @@
       $("countries").innerHTML = !d.countries.length ? T.REBUILD : list.length ? head + list.map(tile).join("")
         : `<p class="empty">Таких стран нет. Снимите одну из кнопок выше.</p>`;
     };
-    $("closed").innerHTML = d.countries.filter(shut).map(tile).join("");
+    $("closed").innerHTML = d.countries.filter(shut).map(shutTile).join("");
     $("refusals").innerHTML = d.visaRefusals.map((x) => `<li>${esc(x)}</li>`).join("");
     $("cf").addEventListener("change", draw);
     $("sort").addEventListener("change", draw);

@@ -30,11 +30,13 @@
       ${c.groundNote ? `<p class="note-line"><b>Без самолёта.</b> ${esc(c.groundNote.charAt(0).toUpperCase() + c.groundNote.slice(1))}.</p>` : ""}
       ${c.workNote ? `<p class="note-line"><b>Работа.</b> ${esc(c.workNote)}</p>` : ""}
       ${c.pitfalls ? `<h2>Подводные камни</h2><ul class="pits">${c.pitfalls.map((x) => `<li>${gloss(esc(x))}</li>`).join("")}</ul>` : ""}
-      <h2>Пути переезда</h2>
+      ${c.except ? `<h2>Кого всё-таки пускают</h2><ul class="pits ok">${c.except.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p class="small">Правила могут поменяться в любой момент. Перед поездкой проверьте на официальном сайте страны.</p>` : ""}
+      ${c.sources ? `<h2>Источники</h2><ul class="src">${c.sources.map((x) => `<li><a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">${esc(x.title)}</a></li>`).join("")}</ul>` : ""}
+      ${c.status === "closed" ? "" : `<h2>Пути переезда</h2>
       ${routes.length ? `<div class="board solo">${routes.map((r) => card(d, { r })).join("")}</div>` : `<p class="empty">Путей пока нет.</p>`}
       <h2>Где жить</h2>
       ${c.housing.length ? `<div class="list">${c.housing.map((h) => `
-        <div class="li"><b>${esc(h.title)}</b><span class="price">${esc(h.price)}</span><p>${esc(h.how)}</p></div>`).join("")}</div>` : `<p class="empty">Пока не собрали. Общие способы — на странице <a href="zhilyo.html">«Где жить»</a>.</p>`}
+        <div class="li"><b>${esc(h.title)}</b><span class="price">${esc(h.price)}</span><p>${esc(h.how)}</p></div>`).join("")}</div>` : `<p class="empty">Пока не собрали. Общие способы — на странице <a href="zhilyo.html">«Где жить»</a>.</p>`}`}
       ${c.firstWeek ? `<h2>Первая неделя на месте</h2><ol class="nums-list small-nums">${c.firstWeek.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><p class="small">Собрано из опыта приезжих. Условия меняются, проверяйте на месте.</p>` : ""}
       ${c.chats.length ? `<h2>Чаты и сообщества</h2>
       <div class="list">${c.chats.map((x) => `

@@ -222,17 +222,23 @@ window.T = (() => {
     const src = r.sources.length
       ? r.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(s.title)}</a>`).join(", ")
       : "пока не добавлены";
-    const status = "ready" in e
-      ? `<span class="st ${e.ready ? "go" : e.months > 12 ? "far" : "wait"}">${sticker(e)}</span>`
-      : `<span class="st plain">~${eur(r.startEUR)}<small>нужно на старт</small></span>`;
+    const tag = !("ready" in e) || e.ready
+      ? `<span class="r-tag">от ${eur(r.startEUR)}</span>`
+      : `<span class="r-tag ${e.months > 12 ? "far" : "wait"}">${sticker(e)}</span>`;
+    // В закрытой карточке приём показываем, только если он не круглый год
+    const urgent = r.window && !/круглый год|в любой/i.test(r.window);
+    const brief = [`на старт ~${eur(r.startEUR)} (${r.byLand ? "дорога по земле" : "дорога"}, первые взносы и месяцы)`, `язык: ${lang}`, r.difficulty ? DIFF[r.difficulty] : "", r.window ? `${r.type === "live" ? "" : "приём: "}${r.window}` : ""].filter(Boolean).join(" · ");
     return `
     <details class="row">
       <summary>
         <span class="r-c">${flag(r.cc)}<span>${c ? esc(c.name) : ""}</span></span>
-        <span class="r-t"><b>${esc(r.title)}</b><small><span class="win">${r.type === "live" ? "" : "приём: "}${esc(r.window)}</span>${r.difficulty ? `<span class="diff ${r.difficulty}">${DIFF[r.difficulty]}</span>` : ""}${r.support ? `<span class="diff sup">есть куратор</span>` : ""} ${esc(TYPE[r.type] || r.type)} · на старт ~${eur(r.startEUR)} (${r.byLand ? "дорога по земле" : "дорога"}, первые взносы и месяцы) · ${esc(lang)}</small></span>
-        ${status}
+        ${tag}
+        <b class="r-tt">${esc(r.title)}</b>
+        <small class="r-m">${esc(TYPE[r.type] || r.type)}${urgent ? ` · <span class="win">приём ${esc(r.window)}</span>` : ""}${r.support ? ` · <span class="sup-t">есть куратор</span>` : ""}</small>
       </summary>
       <div class="r-body">
+        <p class="brief">${esc(brief)}</p>
+        ${r.type === "scholarship" ? `<p class="tip-in"><b>Когда начинать.</b> На стипендии подаются за 8–10 месяцев до учёбы, апостиль на аттестат в России делают до 45 рабочих дней. <a href="podgotovka.html">План подготовки по месяцам →</a></p>` : ""}
         ${hard.length ? `<p class="gap"><b>Не хватает:</b> ${hard.map((x) => esc(x.text.charAt(0).toLowerCase() + x.text.slice(1))).join("; ")}</p>` : ""}
         ${r.selection ? `<p><b>Что смотрят при отборе.</b> ${gloss(esc(r.selection))}</p>` : ""}
         <ul>${r.facts.map((f) => `<li>${gloss(esc(f))}</li>`).join("")}</ul>

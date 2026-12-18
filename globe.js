@@ -64,8 +64,8 @@
 
     const dark = () => document.documentElement.classList.contains("is-dark");
     const colors = () => dark()
-      ? { sea: "#1b2747", land: "#2b2e3a", edge: "#0f1014", home: "#4a4d5a", go: "#ffd400", now: "#ff7a5c", shut: "#5a2a26", ink: "#efede6" }
-      : { sea: "#bfe3fb", land: "#f4f2ec", edge: "#121212", home: "#d4d0c6", go: "#ffd400", now: "#e5533a", shut: "#f2c1b6", ink: "#121212" };
+      ? { sea: "#1b2747", land: "#2b2e3a", edge: "#0f1014", home: "#4a4d5a", go: "#ffd400", now: "#ff7a5c", shut: "#8a2440", ink: "#efede6" }
+      : { sea: "#bfe3fb", land: "#f4f2ec", edge: "#121212", home: "#d4d0c6", go: "#ffd400", now: "#e5533a", shut: "#7d1f3a", ink: "#121212" };
 
     let target = 0, arcT = 0, hover = "";
     function fillOf(cc, k) {

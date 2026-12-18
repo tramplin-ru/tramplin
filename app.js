@@ -72,6 +72,8 @@
     $("goal-hint").textContent = GOAL_HINT[$("goal").value] || "";
     const enRu = (r) => r.languages.every((l) => l.lang === "en" || l.lang === "ru");
     const all = d.routes.filter((r) => p.types.includes(r.type) && (!p.onlyEnRu || enRu(r))).map((r) => evaluate(byLand(d, r, p), p));
+    const save = d.countries.filter((c) => c.groundEUR && c.flightEUR).map((c) => c.flightEUR - c.groundEUR);
+    if (save.length) $("ground-txt").textContent = `Еду по земле (дешевле на ${Math.min(...save) === Math.max(...save) ? "" : Math.min(...save) + "–"}${Math.max(...save)} €)`;
     const groups = {
       now: ["Можно сейчас", all.filter((e) => e.ready).sort((a, b) => a.r.startEUR - b.r.startEUR)],
       soon: ["Через год", all.filter((e) => !e.ready && !e.fatal && e.months <= 12).sort((a, b) => a.months - b.months)],
@@ -84,7 +86,7 @@
     if (!d.routes.length) { $("results").innerHTML = T.REBUILD; return; }
     $("results").innerHTML = minor + (list.length
       ? `<div class="board">${list.map((e) => card(d, e)).join("")}</div>` + (tab === "now" ? almost(all, groups) : "")
-      : emptyState(groups, all));
+      : emptyState(d, groups, all));
   }
 
   // Дорога по земле: вместо авиабилета считаем поезд или автобус (кроме стипендий, где билет оплачивают)
@@ -111,12 +113,14 @@
   }
 
   // Пустая вкладка: показываем ближайшие пути и чего им не хватает
-  function emptyState(groups, all) {
-    const near = all.filter((e) => !e.ready && !e.fatal).sort((a, b) => a.months - b.months).slice(0, 3);
+  function emptyState(d, groups, all) {
+    const p = readProfile();
+    const near = all.filter((e) => !e.ready && !e.fatal).sort((a, b) => a.months - b.months || a.r.startEUR - b.r.startEUR).slice(0, 4);
     if (!near.length) return `<div class="empty"><p>По этим ответам совпадений нет. Попробуйте выбрать «всё подряд» в поле «Что ищу» или проверьте возраст.</p><p><button type="button" class="btn2" id="reset">Сбросить ответы</button></p></div>`;
-    return `<div class="empty"><p><b>Прямо сейчас точных совпадений нет, но вот что ближе всего:</b></p>
-      <ul>${near.map((e) => `<li>${esc(e.r.title)} — ${esc(e.g.filter((x) => !x.soft && !x.fatal).map((x) => x.text.charAt(0).toLowerCase() + x.text.slice(1)).join("; "))}</li>`).join("")}</ul>
-      <p><button type="button" class="btn2" data-go="${groups.soon[1].length ? "soon" : "far"}">Показать всё, что откроется позже</button> <button type="button" class="btn2" id="reset">Сбросить ответы</button></p></div>`;
+    const landHelps = !p.ground && d.countries.some((c) => c.groundEUR);
+    return `<p class="near-h"><b>Прямо сейчас чуть-чуть не хватает. Ближе всего:</b>${landHelps ? ` <button type="button" class="linkish" data-ground>посчитать дорогу по земле</button>` : ""}</p>
+      <div class="board">${near.map((e) => card(d, e)).join("")}</div>
+      <p><button type="button" class="btn2" data-go="${groups.soon[1].length ? "soon" : "far"}">Все пути на потом</button> <button type="button" class="btn2 quiet" id="reset">Сбросить ответы</button></p>`;
   }
   $("results").addEventListener("click", (ev) => {
     if (ev.target.id === "reset") { $("form").reset(); history.replaceState(null, "", location.pathname); render(cached); }
