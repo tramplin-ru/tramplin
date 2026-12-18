@@ -14,6 +14,7 @@ window.T = (() => {
   const PAGES = [
     ["index", "index.html", "Подбор"],
     ["countries", "strany.html", "Страны"],
+    ["urgent", "srochno.html", "Срочно"],
     ["housing", "zhilyo.html", "Где жить"],
     ["about", "o-proekte.html", "О проекте"],
   ];
@@ -122,35 +123,25 @@ window.T = (() => {
   // e: результат evaluate или { r } без расчёта (на странице страны)
   function card(d, e) {
     const { r, g = [] } = e;
-    const [visaText, visaCls] = VISA[r.visa] || VISA.unknown;
-    const langs = r.languages.map((l) => lvl(l.level) <= 0 ? `${LANG[l.lang]}, учат на месте` : `${LANG[l.lang]} ${l.level}`).join(", ");
-    const need = g.length ? `<ul class="need">${g.map((x) => `
-      <li class="${x.soft ? "soft" : ""}">${esc(x.text)}${x.pct !== undefined ? `<div class="meter"><i style="width:${Math.round(Math.min(x.pct, 1) * 100)}%"></i></div>` : ""}</li>`).join("")}</ul>` : "";
+    const lang = r.languages.map((l) => lvl(l.level) <= 0 ? `${LANG[l.lang]} (учат на месте)` : `${LANG[l.lang]} ${l.level}`).join(", ");
+    const hard = g.filter((x) => !x.fatal);
     const src = r.sources.length
       ? r.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(s.title)}</a>`).join(", ")
       : "пока не добавлены";
-    const cls = "ready" in e ? (e.ready ? "ready" : e.months > 12 ? "far" : "") : "";
     return `
-    <article class="card ${cls}">
-      <div class="head">
-        <p class="where">${countryLink(d, r.cc)} · ${esc(TYPE[r.type] || r.type)}<span class="visa ${visaCls}">${visaText}</span></p>
-        ${"ready" in e ? `<span class="sticker">${sticker(e)}</span>` : ""}
-      </div>
+    <article class="card${e.ready ? " ready" : ""}">
+      <div class="head">${countryLink(d, r.cc)}${"ready" in e ? `<span class="sticker">${sticker(e)}</span>` : ""}</div>
       <h3>${esc(r.title)}</h3>
-      <dl class="facts">
-        <div><dt>Язык</dt><dd>${esc(langs)}</dd></div>
-        <div><dt>На старт</dt><dd>~${eur(r.startEUR)}</dd></div>
-        <div><dt>Жизнь</dt><dd>${r.monthlyEUR ? "~" + eur(r.monthlyEUR) + "/мес." : "покрывается"}</dd></div>
-      </dl>
-      ${need}
+      <p class="line">На старт ~${eur(r.startEUR)} · ${esc(lang)}</p>
+      ${hard.length ? `<p class="gap">Не хватает: ${hard.map((x) => esc(x.text.charAt(0).toLowerCase() + x.text.slice(1))).join("; ")}</p>` : ""}
       <details>
-        <summary>Шаги, сроки и источники</summary>
-        <p>${esc(r.visaNote)}</p>
+        <summary>Подробнее</summary>
         <ul>${r.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+        <p><b>Виза.</b> ${esc(r.visaNote)}</p>
         <p><b>Сроки.</b> ${esc(r.deadlines)}</p>
+        <p><b>Что сделать:</b></p>
         <ol>${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
-        <p class="src"><b>Источники:</b> ${src}</p>
-        <p class="small">Проверено ${esc(date(r.checked))}, ${esc(CONF[r.confidence] || "")}</p>
+        <p class="small">Источники: ${src}. Проверено ${esc(date(r.checked))}, ${esc(CONF[r.confidence] || "")}.</p>
       </details>
     </article>`;
   }

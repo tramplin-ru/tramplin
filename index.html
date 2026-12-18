@@ -19,9 +19,10 @@
 
   <section class="hero band" id="top">
     <div class="hero-text">
-      <h1>Ни денег, ни связей? Прыгаем.</h1>
-      <p class="lead">Куда реально уехать учиться в 17–25 лет, когда помочь некому. Не страны, а пути: учёба, стипендии, волонтёрство. С честным расчётом, сколько месяцев до каждого.</p>
+      <h1>Ни денег, ни связей? Не проблема.</h1>
+      <p class="lead">Ответьте на три вопроса, и мы покажем, куда реально уехать учиться в 17–25 лет без денег и поддержки.</p>
       <p class="small">Ничего не сохраняем и никуда не отправляем: всё считается у вас в браузере.</p>
+      <div class="cta"><a class="btn2 hot" href="srochno.html">Нужно уехать срочно →</a><a class="btn2" href="strany.html">Все страны</a></div>
     </div>
     <svg class="scene" viewBox="0 0 600 440" role="img" aria-label="Человечек с рюкзаком прыгает с трамплина через море к городу на холме">
       <defs>
@@ -79,26 +80,26 @@
   </section>
 
   <main>
-    <section id="match" class="band match">
-      <aside class="side">
-        <form id="form" autocomplete="off">
-          <h2>О вас</h2>
-          <div class="nums">
-            <label>Возраст<input id="age" type="number" inputmode="numeric" min="14" max="60" value="19"></label>
-            <label>Накоплено, €<input id="savings" type="number" inputmode="numeric" min="0" step="100" value="4000"></label>
+    <section id="match" class="band quiz">
+      <form id="form" autocomplete="off">
+        <div class="q">
+          <label>Мне лет<input id="age" type="number" inputmode="numeric" min="14" max="60" value="19"></label>
+          <label>Накоплено, €<input id="savings" type="number" inputmode="numeric" min="0" step="100" value="4000"></label>
+          <label>Английский
+            <select id="en">
+              <option value="A0">не знаю</option><option value="A1">A1, начальный</option>
+              <option value="A2" selected>A2, базовый</option><option value="B1">B1, средний</option>
+              <option value="B2">B2, хороший</option><option value="C1">C1, свободный</option>
+            </select>
+          </label>
+        </div>
+        <details class="more">
+          <summary>Уточнить: доход, другие языки, что рассматриваю</summary>
+          <div class="q">
             <label>Откладываю в месяц, €<input id="save" type="number" inputmode="numeric" min="0" step="50" value="300"></label>
             <label>На жизнь в месяц, €<input id="income" type="number" inputmode="numeric" min="0" step="50" value="900"></label>
           </div>
-          <p class="label">Английский</p>
-          <div class="seg" role="radiogroup" aria-label="Уровень английского" id="en">
-            <label><input type="radio" name="en" value="A0"><span>нет</span></label>
-            <label><input type="radio" name="en" value="A1"><span>A1</span></label>
-            <label><input type="radio" name="en" value="A2" checked><span>A2</span></label>
-            <label><input type="radio" name="en" value="B1"><span>B1</span></label>
-            <label><input type="radio" name="en" value="B2"><span>B2</span></label>
-            <label><input type="radio" name="en" value="C1"><span>C1+</span></label>
-          </div>
-          <p class="label">Свободно говорю</p>
+          <p class="label">Ещё свободно говорю</p>
           <div class="chips langs">
             <label><input type="checkbox" id="ru" value="ru" checked><span>русский</span></label>
             <label><input type="checkbox" value="es"><span>испанский</span></label>
@@ -115,14 +116,14 @@
             <label><input type="checkbox" value="work" checked><span>работу</span></label>
           </div>
           <label class="toggle"><input type="checkbox" id="onlyEnRu"><span></span>Учиться только на английском или русском</label>
-        </form>
-      </aside>
-      <div class="res">
-        <div id="summary" class="summary" aria-live="polite"></div>
-        <div id="results"></div>
-      </div>
+        </details>
+      </form>
     </section>
 
+    <section class="band results">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div id="results"></div>
+    </section>
   </main>
 
   <footer id="foot" class="band foot"></footer>

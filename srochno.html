@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Уехать срочно — Трамплин</title>
+  <meta name="description" content="Куда можно уехать завтра или сегодня ночью без визы и что взять с собой.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffd43b' stroke='%23161616' stroke-width='3'/%3E%3Cpath d='M7 23h9l9-12' stroke='%23161616' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    { const d = document.documentElement, t = localStorage.getItem("theme");
+      if (t) d.dataset.theme = t;
+      if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) d.classList.add("is-dark"); }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="urgent">
+  <header id="bar" class="top band"></header>
+
+  <main class="band page">
+    <h1>Нужно уехать срочно</h1>
+    <p class="intro" id="u-intro"></p>
+    <div id="u-places" class="cards"></div>
+    <h2>Что взять и проверить перед выездом</h2>
+    <ol id="u-check" class="path"></ol>
+    <p class="small note">Правила въезда меняются. Перед покупкой билета проверьте их на сайте посольства или авиакомпании.</p>
+  </main>
+
+  <footer id="foot" class="band foot"></footer>
+
+  <script src="common.js"></script>
+  <script src="urgent.js"></script>
+</body>
+</html>

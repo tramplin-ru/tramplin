@@ -4,7 +4,7 @@
   const { $, data, evaluate, card } = window.T;
 
   function readProfile() {
-    const langs = { en: document.querySelector("input[name=en]:checked").value };
+    const langs = { en: $("en").value };
     for (const i of document.querySelectorAll(".langs input:checked")) langs[i.value] = i.value === "ru" ? "C2" : "B2";
     return {
       types: [...document.querySelectorAll(".types input:checked")].map((i) => i.value),
@@ -17,35 +17,32 @@
     };
   }
 
+  let tab = "now";
   function render(d) {
     const p = readProfile();
     const enRu = (r) => r.languages.every((l) => l.lang === "en" || l.lang === "ru");
     const all = d.routes.filter((r) => p.types.includes(r.type) && (!p.onlyEnRu || enRu(r))).map((r) => evaluate(r, p));
-    const ready = all.filter((e) => e.ready).sort((a, b) => a.r.startEUR - b.r.startEUR);
-    const later = all.filter((e) => !e.ready && !e.fatal).sort((a, b) => a.months - b.months);
-    const soon = later.filter((e) => e.months <= 12);
-    const far = later.filter((e) => e.months > 12);
-    const out = all.filter((e) => e.fatal);
-
-    $("summary").innerHTML = `
-      <a class="now" href="#g-now"><b>${ready.length}</b>можно сейчас</a>
-      <a class="year" href="#g-soon"><b>${soon.length}</b>откроются за год</a>
-      <a href="#g-far"><b>${far.length}</b>на горизонте 1–3 лет</a>`;
-    if (!all.length) {
-      $("results").innerHTML = `<p class="empty">Отметьте хотя бы что-то в «Рассматриваю», и мы покажем пути.</p>`;
-      return;
-    }
-    const group = (id, title, hint, list) => `
-      <h3 class="group" id="${id}">${title} <small>${hint}</small></h3>
-      ${list.length ? `<div class="cards">${list.map((e) => card(d, e)).join("")}</div>` : `<p class="empty">Здесь пока пусто. Смотрите ниже, чего не хватает до остальных путей.</p>`}`;
-    $("results").innerHTML =
-      group("g-now", "Можно прямо сейчас", "всё сходится", ready) +
-      group("g-soon", "Откроются за год", "если подкопить или подтянуть язык", soon) +
-      group("g-far", "На горизонте", "1–3 года подготовки", far) +
-      (out.length ? `<details class="out"><summary>Не подходят по возрасту (${out.length})</summary><div class="cards">${out.map((e) => card(d, e)).join("")}</div></details>` : "");
+    const groups = {
+      now: ["Можно сейчас", all.filter((e) => e.ready).sort((a, b) => a.r.startEUR - b.r.startEUR)],
+      soon: ["Через год", all.filter((e) => !e.ready && !e.fatal && e.months <= 12).sort((a, b) => a.months - b.months)],
+      far: ["Позже", all.filter((e) => !e.ready && !e.fatal && e.months > 12).sort((a, b) => a.months - b.months)],
+    };
+    $("tabs").innerHTML = Object.entries(groups).map(([id, [name, list]]) =>
+      `<button type="button" role="tab" data-tab="${id}" aria-selected="${id === tab}">${name} <b>${list.length}</b></button>`).join("");
+    const list = groups[tab][1];
+    $("results").innerHTML = list.length
+      ? `<div class="cards">${list.map((e) => card(d, e)).join("")}</div>`
+      : `<p class="empty">${tab === "now" ? "Прямо сейчас ничего не сходится полностью. Загляните во вкладку «Через год»: там видно, чего не хватает." : "Здесь пусто."}</p>`;
   }
 
+  $("tabs").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-tab]");
+    if (b) { tab = b.dataset.tab; render(cached); }
+  });
+  let cached = null;
+
   data().then((d) => {
+    cached = d;
     $("form").addEventListener("input", () => render(d));
     $("form").addEventListener("change", () => render(d));
     render(d);
