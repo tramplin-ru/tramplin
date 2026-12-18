@@ -7,7 +7,7 @@ window.T = (() => {
     ru: "русский", en: "английский", es: "испанский", de: "немецкий",
     tr: "турецкий", sr: "сербский", ko: "корейский", local: "язык страны",
   };
-  const TYPE = { study: "учёба", scholarship: "стипендия", volunteer: "волонтёрство", work: "работа" };
+  const TYPE = { live: "жить без визы", study: "учёба", scholarship: "стипендия", volunteer: "волонтёрство", work: "работа" };
   const VISA = { open: ["визы дают", "ok"], restricted: ["виза с условиями", "warn"], unknown: ["визу проверить", "warn"], closed: ["закрыто", "warn"] };
   const STATUS = { open: "открыто", restricted: "с условиями", unknown: "проверить", closed: "закрыто" };
   const CONF = { high: "проверено по официальным источникам", medium: "частично проверено", low: "ориентир, нужна проверка" };
@@ -165,7 +165,7 @@ window.T = (() => {
     <details class="row">
       <summary>
         <span class="r-c">${flag(r.cc)}<span>${c ? esc(c.name) : ""}</span></span>
-        <span class="r-t"><b>${esc(r.title)}</b><small><span class="win">приём: ${esc(r.window)}</span>${r.difficulty ? `<span class="diff ${r.difficulty}">${DIFF[r.difficulty]}</span>` : ""} ${esc(TYPE[r.type] || r.type)} · на старт ~${eur(r.startEUR)} (дорога, первые взносы и месяцы) · ${esc(lang)}</small></span>
+        <span class="r-t"><b>${esc(r.title)}</b><small><span class="win">${r.type === "live" ? "" : "приём: "}${esc(r.window)}</span>${r.difficulty ? `<span class="diff ${r.difficulty}">${DIFF[r.difficulty]}</span>` : ""} ${esc(TYPE[r.type] || r.type)} · на старт ~${eur(r.startEUR)} (дорога, первые взносы и месяцы) · ${esc(lang)}</small></span>
         ${status}
       </summary>
       <div class="r-body">

@@ -7,7 +7,7 @@
     const langs = { en: $("en").value };
     for (const i of document.querySelectorAll(".langs input:checked")) langs[i.value] = i.value === "ru" ? "C2" : "B2";
     return {
-      types: $("goal").value === "all" ? ["study", "scholarship", "volunteer", "work"] : [$("goal").value],
+      types: $("goal").value === "all" ? ["live", "study", "scholarship", "volunteer", "work"] : [$("goal").value],
       onlyEnRu: $("onlyEnRu").checked,
       age: Number($("age").value) || 0,
       savings: Number($("savings").value) || 0,
@@ -28,6 +28,7 @@
   };
   const GOAL_HINT = {
     all: "Покажем все варианты.",
+    live: "Переехать туда, где можно жить без визы, и работать удалённо.",
     study: "Поступление в вуз, платно или бесплатно.",
     scholarship: "Учёба, жильё и перелёт за счёт программы.",
     volunteer: "Проект на 2–12 месяцев с жильём и карманными.",
