@@ -25,7 +25,7 @@
       if (t) d.dataset.theme = t;
       if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) d.classList.add("is-dark"); }
   </script>
-  <link rel="stylesheet" href="style.css?v=202612182018">
+  <link rel="stylesheet" href="style.css?v=202612182021">
 </head>
 <body data-page="index">
   <header id="bar" class="top band"></header>
@@ -115,10 +115,16 @@
           </label>
         </div>
         <details class="more">
-          <summary>Уточнить: доход и другие языки</summary>
+          <summary>Уточнить: доход, образование, другие языки</summary>
           <div class="q">
             <label>Откладываю в месяц, €<input id="save" type="number" inputmode="numeric" min="0" step="50" value="300"></label>
             <label>На жизнь в месяц, €<input id="income" type="number" inputmode="numeric" min="0" step="50" value="900"></label>
+            <label>Образование к отъезду
+              <select id="edu">
+                <option value="school">школа, 11 классов</option><option value="college" selected>колледж</option>
+                <option value="uni">1–2 курса вуза</option><option value="bachelor">бакалавриат</option>
+              </select>
+            </label>
           </div>
           <p class="label">Ещё свободно говорю</p>
           <div class="chips langs">
@@ -143,7 +149,7 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612182018"></script>
-  <script src="app.js?v=202612182018"></script>
+  <script src="common.js?v=202612182021"></script>
+  <script src="app.js?v=202612182021"></script>
 </body>
 </html>

@@ -41,7 +41,7 @@ window.T = (() => {
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       </button>`;
-    const FOOT_NAV = [["./", "Подбор путей"], ["strany.html", "Все страны"], ["raschet.html", "Калькулятор переезда"], ["srochno.html", "Уехать срочно"], ["zhilyo.html", "Где жить дёшево"], ["o-proekte.html", "О проекте"]];
+    const FOOT_NAV = [["./", "Подбор путей"], ["strany.html", "Все страны"], ["raschet.html", "Калькулятор переезда"], ["srochno.html", "Уехать срочно"], ["zhilyo.html", "Где жить дёшево"], ["sravnit.html", "Сравнить страны"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]];
     $("foot").innerHTML = `
       <div class="f-cols">
         <div><a class="logo" href="./">${logo}</a>
@@ -105,6 +105,8 @@ window.T = (() => {
         out.push({ months: m, pct: have / need, text: `${n[0].toUpperCase() + n.slice(1)} до ${req.level}: около ${months(m)}` });
       }
     }
+    const EDU = { school: 0, college: 0, uni: 1, bachelor: 2 };
+    if (r.edu && (EDU[p.edu] ?? 0) < EDU[r.edu]) out.push({ months: 12, text: r.eduNote });
     const gap = r.startEUR - p.savings;
     if (gap > 0) {
       const m = p.save > 0 ? Math.ceil(gap / p.save) : Infinity;
@@ -145,7 +147,7 @@ window.T = (() => {
     <details class="row">
       <summary>
         <span class="r-c">${flag(r.cc)}<span>${c ? esc(c.name) : ""}</span></span>
-        <span class="r-t"><b>${esc(r.title)}</b><small>${esc(TYPE[r.type] || r.type)} · на старт ~${eur(r.startEUR)} (дорога, первые взносы и месяцы) · ${esc(lang)}</small></span>
+        <span class="r-t"><b>${esc(r.title)}</b><small><span class="win">приём: ${esc(r.window)}</span> ${esc(TYPE[r.type] || r.type)} · на старт ~${eur(r.startEUR)} (дорога, первые взносы и месяцы) · ${esc(lang)}</small></span>
         ${status}
       </summary>
       <div class="r-body">

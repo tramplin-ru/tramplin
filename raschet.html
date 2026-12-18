@@ -25,7 +25,7 @@
       if (t) d.dataset.theme = t;
       if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) d.classList.add("is-dark"); }
   </script>
-  <link rel="stylesheet" href="style.css?v=202612182018">
+  <link rel="stylesheet" href="style.css?v=202612182021">
 </head>
 <body data-page="calc">
   <header id="bar" class="top band"></header>
@@ -43,6 +43,12 @@
           <label><input type="radio" name="home" value="room" checked><span>Комната</span></label>
           <label><input type="radio" name="home" value="flat"><span>Своя студия</span></label>
         </div>
+        <p class="label">Учёба</p>
+        <div class="chips" id="c-study">
+          <label><input type="radio" name="study" value="none" checked><span>Без учёбы или стипендия</span></label>
+          <label><input type="radio" name="study" value="paid"><span>Платная учёба</span></label>
+        </div>
+        <small class="hint" id="c-study-hint"></small>
         <p class="label">Сколько месяцев жизни заложить</p>
         <div class="chips" id="c-months">
           <label><input type="radio" name="m" value="1"><span>1</span></label>
@@ -51,13 +57,14 @@
           <label><input type="radio" name="m" value="6"><span>6</span></label>
         </div>
         <div class="q two">
-          <label>Накоплено, €<input id="c-save" type="number" inputmode="numeric" min="0" step="100" value="4000"></label>
+          <label>Накоплено, €<input id="c-save" type="number" inputmode="numeric" min="0" step="100" value="300"></label>
           <label>Доход в месяц, €<input id="c-inc" type="number" inputmode="numeric" min="0" step="50" value="0"><small class="hint">Только если он будет с первого месяца: удалёнка или стипендия. Иначе оставьте 0.</small></label>
         </div>
       </form>
       <section class="c-out" aria-live="polite">
         <p class="c-where" id="c-where"></p>
         <p class="c-total" id="c-total"></p>
+        <p class="c-rub"><span id="c-rub"></span> · <label>курс: <input id="c-rate" type="number" inputmode="numeric" min="1" step="1" form="cform"> ₽</label></p>
         <p class="c-verdict" id="c-verdict"></p>
         <p class="c-warn" id="c-warn" hidden></p>
         <div class="c-bar" id="c-bar" aria-hidden="true"></div>
@@ -70,7 +77,7 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612182018"></script>
-  <script src="calc.js?v=202612182018"></script>
+  <script src="common.js?v=202612182021"></script>
+  <script src="calc.js?v=202612182021"></script>
 </body>
 </html>

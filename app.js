@@ -13,6 +13,7 @@
       savings: Number($("savings").value) || 0,
       save: Number($("save").value) || 0,
       income: Number($("income").value) || 0,
+      edu: $("edu").value,
       langs,
     };
   }
@@ -33,7 +34,7 @@
     work: "Работа с жильём, например au pair.",
   };
   // Ответы хранятся только в адресе после #: браузер не отправляет эту часть на сервер
-  const FIELDS = ["age", "savings", "en", "goal", "save", "income"];
+  const FIELDS = ["age", "savings", "en", "goal", "save", "income", "edu"];
   function toHash() {
     const q = new URLSearchParams();
     for (const f of FIELDS) q.set(f, $(f).value);
@@ -87,7 +88,7 @@
   data().then((d) => {
     cached = d;
     const nc = new Set(d.routes.map((r) => r.cc).filter((c) => c !== "eu")).size;
-    $("stats").innerHTML = [`<b>${d.routes.length}</b> путей с источниками`, `<b>${nc}</b> стран и ЕС`, `проверено <b>${date(d.meta.updated)}</b>`, "ничего не сохраняем"].map((x) => `<li>${x}</li>`).join("");
+    $("stats").innerHTML = [`<a href="istochniki.html"><b>${d.routes.length}</b> путей с источниками</a>`, `<b>${nc}</b> стран и ЕС`, `проверено <b>${date(d.meta.updated)}</b>`, "ничего не сохраняем"].map((x) => `<li>${x}</li>`).join("");
     const upd = () => { render(d); toHash(); };
     $("form").addEventListener("input", upd);
     $("form").addEventListener("change", upd);

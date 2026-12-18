@@ -1,7 +1,7 @@
 "use strict";
 {
   const { $, esc, eur, data, flag } = window.T;
-  const COLORS = ["#121212", "#ffd400", "#2340f5", "#8fa0ff", "#0b8a47"];
+  const COLORS = ["#121212", "#ffd400", "#2340f5", "#8fa0ff", "#0b8a47", "#e5533a"];
 
   data().then((d) => {
     const list = d.countries.filter((c) => c.flightEUR);
@@ -16,6 +16,8 @@
     if (q.has("m")) pick("m", q.get("m"));
     if (q.has("sav")) $("c-save").value = q.get("sav");
     if (q.has("inc")) $("c-inc").value = q.get("inc");
+    if (q.has("study")) pick("study", q.get("study"));
+    $("c-rate").value = q.get("rate") || d.meta.rubPerEUR;
     $("c-pick").innerHTML = list.map((c) => `<option value="${esc(c.cc)}"${c.cc === first ? " selected" : ""}>${esc(c.name)}</option>`).join("");
     $("c-pick").addEventListener("change", () => { pick("cc", $("c-pick").value); draw(); });
 
@@ -30,31 +32,42 @@
       const inc = Math.max(0, +$("c-inc").value || 0);
       const rent = Math.round(c.rentEUR * (flat ? 1.8 : 1));
       const life = c.livingEUR - c.rentEUR + rent;
+      const study = document.querySelector("input[name=study]:checked").value === "paid";
+      $("c-study-hint").textContent = c.studyNote ? `${c.name}: ${c.studyNote}.` : `${c.name}: стоимость учёбы пока не собрали, смотрите пути на странице страны.`;
+      const lifeRow = c.proofEUR
+        ? ["Блокированный счёт для визы", Math.max(c.proofEUR, life * m), `${c.proofNote}. Это ваши деньги на жизнь, но положить их на счёт нужно до визы`]
+        : [`Жизнь ${m} мес.`, life * m, `${m} × ${eur(life)}: аренда ${eur(rent)}, остальное еда, транспорт и связь`];
       const rows = [
         ["Билет в одну сторону", c.flightEUR, "с багажом, из Москвы"],
         ["Первая неделя", c.hostelEUR * 7 + 15 * 7, `хостел ${eur(c.hostelEUR)} за ночь и еда, пока ищете жильё. Это запас: если найдёте жильё сразу, деньги останутся`],
         ["Документы", c.docsEUR, c.visaFreeDays ? "переводы, апостиль, страховка" : "виза, переводы, апостиль, страховка"],
         ["Залог за жильё", rent, "обычно месяц аренды, его потом возвращают"],
-        [`Жизнь ${m} мес.`, life * m, `${m} × ${eur(life)}: аренда ${eur(rent)}, остальное еда, транспорт и связь`],
+        lifeRow,
       ];
+      if (study && c.studyEUR) rows.push(["Учёба, первый год", c.studyEUR, c.studyNote]);
       const total = rows.reduce((s, r) => s + r[1], 0);
       const have = save + inc * m;
       $("c-where").innerHTML = `${flag(c.cc)}${esc(c.name)} · ${flat ? "студия" : "комната"} · ${m} мес.`;
       $("c-total").textContent = eur(total);
+      const rate = Math.max(1, +$("c-rate").value || d.meta.rubPerEUR);
+      $("c-rub").textContent = `≈ ${Math.round(total * rate / 1000).toLocaleString("ru-RU")} тыс. ₽ по курсу ${rate} ₽ за €`;
       $("c-verdict").innerHTML = have >= total
         ? `<b class="ok">Хватает.</b> В запасе останется около ${eur(have - total)}${inc ? `, если доход ${eur(inc)} будет все ${m} мес` : ""}.`
+        
+        : c.proofEUR ? `<b class="no">Не хватает около ${eur(total - have)}.</b> Для визы в эту страну сумму на счёте уменьшить нельзя.`
         : `<b class="no">Не хватает около ${eur(total - have)}.</b> ${flat ? "Можно взять комнату вместо студии, заложить меньше месяцев" : "Можно заложить меньше месяцев"}${inc ? "" : " или указать доход, если он будет"}.`;
       $("c-bar").innerHTML = rows.map((r, i) => `<span style="flex:${r[1]};background:${COLORS[i]}"></span>`).join("");
       $("c-rows").innerHTML = rows.map((r, i) => `
         <div class="c-row"><i style="background:${COLORS[i]}"></i><span><b>${esc(r[0])}</b><small>${esc(r[2])}</small></span><span class="c-sum">${eur(r[1])}</span></div>`).join("")
         + `<div class="c-row c-tot"><span></span><span><b>Итого</b></span><span class="c-sum">${eur(total)}</span></div>`;
-      history.replaceState(null, "", `?c=${c.cc}&home=${flat ? "flat" : "room"}&m=${m}&sav=${save}&inc=${inc}`);
+      history.replaceState(null, "", `?c=${c.cc}&home=${flat ? "flat" : "room"}&m=${m}&sav=${save}&inc=${inc}&study=${study ? "paid" : "none"}&rate=${rate}`);
     };
     $("c-share").addEventListener("click", () => {
       navigator.clipboard?.writeText(location.href).then(
         () => { $("c-share-note").textContent = "Ссылка скопирована."; },
         () => { $("c-share-note").textContent = "Скопируйте адрес из строки браузера."; });
     });
+    $("c-rate").addEventListener("input", draw);
     $("cform").addEventListener("input", draw);
     $("cform").addEventListener("change", draw);
     draw();

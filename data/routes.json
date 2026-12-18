@@ -6,7 +6,8 @@
     "countryNote": "livingEUR и rentEUR — грубая оценка на одного человека в месяц (комната или студия), не официальные данные.",
     "calcNote": "Билет — в одну сторону из Москвы, документы — переводы, апостиль, страховка и виза, если она нужна. Всё это грубые оценки.",
     "chatsNote": "Чаты ведут другие люди, мы за них не отвечаем. Не переводите деньги незнакомым и не присылайте документы.",
-    "rates": "Суммы в евро пересчитаны по примерному курсу: 1 € ≈ 420 драм ≈ 600 тенге ≈ 1,15 $."
+    "rates": "Суммы в евро пересчитаны по примерному курсу: 1 € ≈ 420 драм ≈ 600 тенге ≈ 1,15 $.",
+    "rubPerEUR": 100
   },
   "routes": [
     {
@@ -64,7 +65,8 @@
       ],
       "checked": "2026-12-18",
       "confidence": "high",
-      "cc": "am"
+      "cc": "am",
+      "window": "май–август"
     },
     {
       "id": "am-aua",
@@ -114,7 +116,8 @@
       ],
       "checked": "2026-12-18",
       "confidence": "medium",
-      "cc": "am"
+      "cc": "am",
+      "window": "январь–июнь"
     },
     {
       "id": "hu-sh",
@@ -162,7 +165,8 @@
       ],
       "checked": "2026-12-18",
       "confidence": "medium",
-      "cc": "hu"
+      "cc": "hu",
+      "window": "до 15 января"
     },
     {
       "id": "tr-burs",
@@ -210,7 +214,8 @@
       ],
       "checked": "2026-12-18",
       "confidence": "medium",
-      "cc": "tr"
+      "cc": "tr",
+      "window": "январь–февраль"
     },
     {
       "id": "kr-gks",
@@ -257,7 +262,8 @@
       ],
       "checked": "2026-12-18",
       "confidence": "medium",
-      "cc": "kr"
+      "cc": "kr",
+      "window": "около октября"
     },
     {
       "id": "pl-ba-en",
@@ -300,7 +306,8 @@
       "sources": [],
       "checked": "2026-12-18",
       "confidence": "low",
-      "cc": "pl"
+      "cc": "pl",
+      "window": "до лета"
     },
     {
       "id": "it-dsu",
@@ -348,7 +355,8 @@
       ],
       "checked": "2026-12-18",
       "confidence": "medium",
-      "cc": "it"
+      "cc": "it",
+      "window": "весна–лето"
     },
     {
       "id": "es-study",
@@ -390,7 +398,8 @@
       "sources": [],
       "checked": "2026-12-18",
       "confidence": "low",
-      "cc": "es"
+      "cc": "es",
+      "window": "сроки вуза"
     },
     {
       "id": "de-study",
@@ -437,7 +446,10 @@
       ],
       "checked": "2026-12-18",
       "confidence": "medium",
-      "cc": "de"
+      "cc": "de",
+      "window": "до 15 июля",
+      "edu": "uni",
+      "eduNote": "После российской школы нужно 1–2 курса вуза в РФ или подготовительный Studienkolleg"
     },
     {
       "id": "ar-uba",
@@ -485,7 +497,8 @@
       ],
       "checked": "2026-12-18",
       "confidence": "medium",
-      "cc": "ar"
+      "cc": "ar",
+      "window": "к марту"
     },
     {
       "id": "uy-udelar",
@@ -532,7 +545,8 @@
       ],
       "checked": "2026-12-18",
       "confidence": "low",
-      "cc": "uy"
+      "cc": "uy",
+      "window": "к марту"
     },
     {
       "id": "kz-kaznu",
@@ -573,7 +587,8 @@
       "sources": [],
       "checked": "2026-12-18",
       "confidence": "low",
-      "cc": "kz"
+      "cc": "kz",
+      "window": "летом"
     },
     {
       "id": "rs-study",
@@ -615,7 +630,8 @@
       "sources": [],
       "checked": "2026-12-18",
       "confidence": "low",
-      "cc": "rs"
+      "cc": "rs",
+      "window": "летом"
     },
     {
       "id": "ge-private",
@@ -656,7 +672,8 @@
       "sources": [],
       "checked": "2026-12-18",
       "confidence": "low",
-      "cc": "ge"
+      "cc": "ge",
+      "window": "летом"
     },
     {
       "id": "eu-esc",
@@ -702,7 +719,8 @@
       ],
       "checked": "2026-12-18",
       "confidence": "low",
-      "cc": "eu"
+      "cc": "eu",
+      "window": "круглый год"
     },
     {
       "id": "eu-aupair",
@@ -744,7 +762,8 @@
       "sources": [],
       "checked": "2026-12-18",
       "confidence": "low",
-      "cc": "eu"
+      "cc": "eu",
+      "window": "круглый год"
     }
   ],
   "housing": [
@@ -1018,7 +1037,11 @@
           "url": "https://t.me/teens_tbilisi",
           "note": "Чат подростков и молодёжи в Тбилиси"
         }
-      ]
+      ],
+      "studyEUR": 2500,
+      "studyNote": "частные вузы на английском, примерно от 2 500 € в год",
+      "proofEUR": 0,
+      "proofNote": ""
     },
     {
       "cc": "am",
@@ -1047,7 +1070,11 @@
       "flightEUR": 200,
       "hostelEUR": 12,
       "docsEUR": 100,
-      "chats": []
+      "chats": [],
+      "studyEUR": 1670,
+      "studyNote": "РАУ: от ≈ 1 190 € (филология) до ≈ 2 260 € (МО) в год",
+      "proofEUR": 0,
+      "proofNote": ""
     },
     {
       "cc": "kz",
@@ -1076,7 +1103,11 @@
       "flightEUR": 200,
       "hostelEUR": 12,
       "docsEUR": 100,
-      "chats": []
+      "chats": [],
+      "studyEUR": 2000,
+      "studyNote": "КазНУ ≈ 2 000 € в год",
+      "proofEUR": 0,
+      "proofNote": ""
     },
     {
       "cc": "rs",
@@ -1129,7 +1160,11 @@
       "flightEUR": 200,
       "hostelEUR": 15,
       "docsEUR": 150,
-      "chats": []
+      "chats": [],
+      "studyEUR": 0,
+      "studyNote": "полная стипендия Türkiye Bursları",
+      "proofEUR": 0,
+      "proofNote": ""
     },
     {
       "cc": "pl",
@@ -1158,7 +1193,11 @@
       "flightEUR": 350,
       "hostelEUR": 18,
       "docsEUR": 450,
-      "chats": []
+      "chats": [],
+      "studyEUR": 1900,
+      "studyNote": "программы на английском от ≈ 1 900 € в год",
+      "proofEUR": 0,
+      "proofNote": ""
     },
     {
       "cc": "hu",
@@ -1182,7 +1221,11 @@
       "flightEUR": 350,
       "hostelEUR": 18,
       "docsEUR": 450,
-      "chats": []
+      "chats": [],
+      "studyEUR": 0,
+      "studyNote": "стипендия Stipendium Hungaricum",
+      "proofEUR": 0,
+      "proofNote": ""
     },
     {
       "cc": "it",
@@ -1264,7 +1307,11 @@
       "flightEUR": 400,
       "hostelEUR": 30,
       "docsEUR": 450,
-      "chats": []
+      "chats": [],
+      "studyEUR": 0,
+      "studyNote": "в государственных вузах учёба почти бесплатная",
+      "proofEUR": 11904,
+      "proofNote": "11 904 € на год жизни, банк выдаёт их частями по месяцам"
     },
     {
       "cc": "kr",
@@ -1293,7 +1340,11 @@
       "flightEUR": 700,
       "hostelEUR": 25,
       "docsEUR": 250,
-      "chats": []
+      "chats": [],
+      "studyEUR": 0,
+      "studyNote": "полная стипендия GKS",
+      "proofEUR": 0,
+      "proofNote": ""
     },
     {
       "cc": "ar",
@@ -1317,7 +1368,11 @@
       "flightEUR": 1300,
       "hostelEUR": 15,
       "docsEUR": 250,
-      "chats": []
+      "chats": [],
+      "studyEUR": 0,
+      "studyNote": "государственные вузы бесплатные, но учёба на испанском",
+      "proofEUR": 0,
+      "proofNote": ""
     },
     {
       "cc": "uy",
@@ -1335,7 +1390,11 @@
       "flightEUR": 1400,
       "hostelEUR": 20,
       "docsEUR": 250,
-      "chats": []
+      "chats": [],
+      "studyEUR": 0,
+      "studyNote": "государственный вуз бесплатный, но учёба на испанском",
+      "proofEUR": 0,
+      "proofNote": ""
     },
     {
       "cc": "eu",
@@ -1510,6 +1569,10 @@
       [
         "Регистрация по приезде",
         "В Казахстане, Кыргызстане и Сербии иностранцы встают на учёт по месту жительства. Срок зависит от страны, в Сербии это 24 часа. Без регистрации бывают штрафы и проблемы на выезде."
+      ],
+      [
+        "Воинский учёт",
+        "Если вы состоите на воинском учёте и уезжаете больше чем на 6 месяцев, закон обязывает сообщить об этом в военкомат. Порядок и сроки уточните на Госуслугах."
       ],
       [
         "Первые ночи",

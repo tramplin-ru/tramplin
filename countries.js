@@ -5,7 +5,6 @@
 
   data().then((d) => {
     const routesOf = (cc) => d.routes.filter((r) => r.cc === cc);
-    const enRu = (r) => r.languages.every((l) => l.lang === "en" || l.lang === "ru");
     const shut = (c) => c.status === "closed" || (c.status === "restricted" && !routesOf(c.cc).length);
     const tile = (c) => {
       const n = routesOf(c.cc).length;
@@ -28,7 +27,8 @@
         (!on.has("visafree") || c.visaFreeDays) &&
         (!on.has("internal") || c.doc === "internal") &&
         (!on.has("cheap") || (c.livingEUR && c.livingEUR <= 700)) &&
-        (!on.has("enru") || routesOf(c.cc).some(enRu))
+        (!on.has("ru") || routesOf(c.cc).some((r) => r.languages.some((l) => l.lang === "ru"))) &&
+        (!on.has("free") || routesOf(c.cc).some((r) => r.type === "scholarship"))
       ).sort((a, b) =>
         sort === "cheap" ? (a.livingEUR ?? 1e9) - (b.livingEUR ?? 1e9)
         : sort === "free" ? b.visaFreeDays - a.visaFreeDays
