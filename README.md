@@ -29,3 +29,5 @@ GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
 Перед публикацией запустите `./bump.sh`: он обновит метку версии у стилей и скриптов, и посетители не получат старые файлы из кэша.
 
 Офлайн-режим: `sw.js` (сначала сеть, без неё — сохранённая копия) и `manifest.json`. `./bump.sh` меняет и имя кэша в `sw.js`.
+
+Карта мира для глобуса: Natural Earth (общественное достояние) через world-atlas (ISC), `data/world.json`, лицензия в `data/WORLD-LICENSE.txt`.

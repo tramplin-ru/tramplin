@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ffd400">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612182029">
+  <link rel="stylesheet" href="style.css?v=202612182038">
 </head>
 <body data-page="index">
   <header id="bar" class="top band"></header>
@@ -40,59 +40,11 @@
       <ul class="facts" id="stats"></ul>
       <div class="cta"><a class="btn2 hot" href="srochno.html">Уехать завтра: куда без визы →</a><a class="btn2" href="strany.html">Все страны →</a></div>
     </div>
-    <svg class="scene" viewBox="0 0 600 440" role="img" aria-label="Человечек с рюкзаком прыгает с трамплина через море к городу на холме">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky1"/><stop offset="1" class="sky2"/></linearGradient>
-        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sea1"/><stop offset="1" class="sea2"/></linearGradient>
-        <clipPath id="frame"><path d="M0 440V300a300 300 0 0 1 600 0v140z"/></clipPath>
-      </defs>
-      <g clip-path="url(#frame)">
-        <rect width="600" height="440" fill="url(#sky)"/>
-        <g class="day">
-          <circle cx="500" cy="86" r="40" class="sun-c"/>
-          <path d="M70 92c0-16 22-22 32-12 6-14 32-14 38 2 16-2 22 16 10 22H76c-8 0-6-12-6-12z" class="cloud"/>
-          <path d="M300 58c0-12 16-16 24-8 5-10 24-10 28 2 12-2 16 12 7 16h-54c-6 0-5-10-5-10z" class="cloud"/>
-        </g>
-        <g class="night">
-          <path d="M520 70a34 34 0 1 1-40-30 26 26 0 0 0 40 30z" class="moon-c"/>
-          <g class="stars"><circle cx="90" cy="60" r="2.5"/><circle cx="180" cy="110" r="2"/><circle cx="260" cy="40" r="2.5"/><circle cx="380" cy="90" r="2"/><circle cx="430" cy="150" r="2"/><circle cx="560" cy="160" r="2.5"/><circle cx="40" cy="160" r="2"/></g>
-        </g>
-        <!-- далёкий берег с городом -->
-        <path d="M360 300c40-60 120-80 240-70v80H360z" class="hill-far"/>
-        <g class="city">
-          <rect x="440" y="196" width="26" height="60" rx="3"/>
-          <rect x="470" y="176" width="22" height="80" rx="3"/>
-          <rect x="496" y="206" width="30" height="50" rx="3"/>
-          <rect x="530" y="186" width="20" height="70" rx="3"/>
-          <path d="M481 176v-30" class="pole"/><path d="M481 146l22 7-22 7z" class="flag"/>
-        </g>
-        <g class="windows"><rect x="447" y="206" width="5" height="7"/><rect x="456" y="222" width="5" height="7"/><rect x="476" y="190" width="5" height="7"/><rect x="476" y="212" width="5" height="7"/><rect x="503" y="216" width="5" height="7"/><rect x="514" y="232" width="5" height="7"/><rect x="536" y="198" width="5" height="7"/></g>
-        <!-- море -->
-        <rect x="0" y="300" width="600" height="140" fill="url(#sea)"/>
-        <path d="M60 340q15-8 30 0t30 0M250 372q15-8 30 0t30 0M420 334q15-8 30 0t30 0" class="wave"/>
-        <!-- ближний берег -->
-        <path d="M0 290c60-10 140-6 190 10l14 140H0z" class="ground"/>
-        <path d="M0 290c60-10 140-6 190 10l3 18C130 304 60 302 0 308z" class="ground-light"/>
-        <!-- трамплин -->
-        <path d="M70 292l12-34h12l-8 34z" class="stand"/>
-        <path d="M30 264l170-22" class="board"/>
-        <path d="M30 268l170-22" class="board-shadow"/>
-        <!-- траектория -->
-        <path d="M200 238C260 120 380 110 452 168" class="trail"/>
-        <!-- человечек -->
-        <g class="hero-guy" transform="translate(268 120) rotate(-18)">
-          <rect x="-24" y="2" width="22" height="34" rx="7" class="pack"/>
-          <rect x="-10" y="0" width="26" height="40" rx="12" class="body"/>
-          <circle cx="4" cy="-14" r="15" class="head"/>
-          <path d="M-2 -18c6-10 20-8 22 4" class="hair"/>
-          <circle cx="10" cy="-14" r="2.2" class="eye"/>
-          <path d="M6 -6q5 3 9 -1" class="smile"/>
-          <path d="M14 10l20-14M-6 12l-14 -12" class="limb"/>
-          <path d="M-2 38l-10 22M10 38l16 16" class="limb"/>
-        </g>
-      </g>
-      <rect x="4" y="4" width="592" height="432" rx="34" class="frame"/>
-    </svg>
+    <div class="globe" id="globe" role="img" aria-label="Глобус: от Москвы по очереди подсвечиваются страны, куда можно уехать">
+      <canvas></canvas>
+      <div class="g-label" hidden></div>
+      <p class="g-legend"><span class="lg go"></span>есть пути <span class="lg shut"></span>закрыто <span class="lg home"></span>Россия</p>
+    </div>
   </section>
 
   <main>
@@ -150,16 +102,17 @@
     </section>
 
     <section class="band results" style="padding-top:12px">
-      <p class="tip"><b>Когда начинать:</b> на стипендии подаются за 8–10 месяцев до учёбы, апостиль на аттестат в России делают до 45 рабочих дней. Чтобы уехать в сентябре, документы собирают с декабря–января.</p>
+      <p class="tip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Когда начинать:</b> на стипендии подаются за 8–10 месяцев до учёбы, апостиль на аттестат в России делают до 45 рабочих дней. Чтобы уехать в сентябре, документы собирают с декабря–января.</span></p>
       <div class="tabs" id="tabs" role="tablist"></div>
       <div id="results"></div>
-      <p class="share"><button type="button" id="share" class="btn2">Скопировать ссылку на подборку</button><a class="btn2" id="tg" target="_blank" rel="noopener noreferrer">Отправить в Telegram</a><span class="small" id="share-note">Ваши ответы будут в самой ссылке, на сервер они не уходят.</span></p>
+      <p class="share"><a class="btn2 main" id="tg" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 7 3-4 5 4z M9 13l8-6"/></svg>Отправить в Telegram</a><button type="button" id="share" class="btn2 quiet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Скопировать ссылку</button><span class="small" id="share-note">Ваши ответы будут в самой ссылке, на сервер они не уходят.</span></p>
     </section>
   </main>
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612182029"></script>
-  <script src="app.js?v=202612182029"></script>
+  <script src="common.js?v=202612182038"></script>
+  <script src="globe.js?v=202612182038"></script>
+  <script src="app.js?v=202612182038"></script>
 </body>
 </html>

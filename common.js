@@ -32,6 +32,16 @@ window.T = (() => {
 
   // ---------- Шапка и подвал ----------
   const logo = `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="9"/><path d="M7 23h9l9-12"/></svg>Трамплин`;
+  // Значки разделов в заголовках страниц
+  const ICONS = {
+    "strany.html": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    "raschet.html": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/>',
+    "srochno.html": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12h18"/>',
+    "zhilyo.html": '<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
+    "sravnit.html": '<path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6h6zM18 8l-3 6h6z"/>',
+    "istochniki.html": '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h6"/>',
+    "o-proekte.html": '<path d="M5 18h7l7-10"/><rect x="3" y="3" width="18" height="18" rx="5"/>',
+  };
   function chrome() {
     const page = document.body.dataset.page;
     $("bar").innerHTML = `
@@ -55,6 +65,10 @@ window.T = (() => {
         <span>2026 · Трамплин · некоммерческий справочник</span>
         <a href="https://github.com/tramplin-ru/tramplin/issues/new" rel="noopener noreferrer" target="_blank">Сообщить об ошибке или предложить путь</a>
       </div>`;
+
+    const file = location.pathname.split("/").pop() || "index.html";
+    const h1 = document.querySelector("main.page > h1");
+    if (h1 && ICONS[file]) h1.insertAdjacentHTML("afterbegin", `<span class="h-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[file]}</svg></span>`);
 
     const media = matchMedia("(prefers-color-scheme: dark)");
     const apply = () => {

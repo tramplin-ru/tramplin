@@ -501,3 +501,39 @@ ul.facts a { color: inherit; text-decoration: none; } ul.facts a:hover { color: 
 .from label { display: flex; align-items: baseline; gap: 10px; font-size: 15px; font-weight: 500; }
 .from select { font: 700 18px/1.2 var(--head); color: var(--ink); background: var(--yellow); color: #121212; border: 0; padding: 6px 10px; cursor: pointer; }
 .from .hint { min-height: 0; margin: 0; }
+
+/* Глобус */
+.globe { position: relative; width: 100%; max-width: 440px; justify-self: end; align-self: center; margin: 8px 0 24px; }
+.globe canvas { display: block; touch-action: pan-y; }
+.g-label { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 14px; text-align: center; white-space: nowrap; pointer-events: none; box-shadow: 4px 4px 0 var(--yellow); }
+.g-label b { display: block; font: 700 18px/1.2 var(--head); }
+.g-label span { font-size: 13px; }
+.g-legend { display: flex; justify-content: center; align-items: center; gap: 6px 14px; flex-wrap: wrap; margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.lg { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--ink); margin-right: -8px; vertical-align: -1px; }
+.lg.go { background: var(--yellow); } .lg.shut { background: light-dark(#f2c1b6, #5a2a26); } .lg.home { background: light-dark(#d4d0c6, #4a4d5a); }
+.hero { align-items: center; padding-bottom: 0; }
+@media (max-width: 700px) {
+  .globe { justify-self: center; max-width: 320px; margin: 0 auto 24px; }
+  .hero .globe { display: block; }
+}
+
+/* Значки, кнопки, «почти хватает» */
+.ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.h-ico { display: inline-grid; place-items: center; width: .9em; height: .9em; background: var(--yellow); margin-right: .25em; vertical-align: -.05em; }
+.h-ico svg { width: 62%; height: 62%; fill: none; stroke: #121212; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.share .btn2, .noprint .btn2 { gap: 8px; }
+.share .btn2.main { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.share .btn2.main:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.share .btn2.quiet, .noprint .btn2.quiet { border: 0 !important; background: none; color: var(--accent); padding-inline: 8px; font: inherit; font-weight: 600; cursor: pointer; }
+.share .btn2.quiet:hover, .noprint .btn2.quiet:hover { text-decoration: underline; }
+.tip { display: flex; gap: 12px; align-items: flex-start; border-left-width: 4px; }
+.tip .ico { color: var(--ink); margin-top: 2px; }
+.almost { margin-top: 18px; padding: 14px 18px; border: 2px dashed var(--rule); }
+.almost p { margin: 0 0 6px; }
+.almost ul { margin: 6px 0 10px; padding-left: 20px; }
+.almost a { color: var(--accent); }
+.almost .btn2 { font: inherit; font-weight: 600; background: none; border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; color: var(--ink); }
+.c-rub { font-size: 18px; color: var(--ink); font-weight: 600; }
+.c-rub label { font-weight: 400; color: var(--muted); font-size: 15px; }
+.small, .r-t small, .line, .hint, .u-d small, .u-h small, .c-row small { line-height: 1.55; }
+.toggle { margin-left: 0; padding-left: 0; }

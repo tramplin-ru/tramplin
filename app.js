@@ -70,8 +70,19 @@
       `<button type="button" role="tab" data-tab="${id}" aria-selected="${id === tab}">${name}<sup>${list.length}</sup></button>`).join("");
     const list = groups[tab][1];
     $("results").innerHTML = list.length
-      ? `<div class="board">${list.map((e) => card(d, e)).join("")}</div>`
+      ? `<div class="board">${list.map((e) => card(d, e)).join("")}</div>` + (tab === "now" ? almost(all) : "")
       : emptyState(groups, all);
+  }
+
+  // «Почти хватает»: пути, где не хватает только денег, и немного
+  function almost(all) {
+    const p = readProfile();
+    const near = all.filter((e) => !e.ready && !e.fatal && e.g.filter((x) => !x.soft).length === 1 && e.r.startEUR - p.savings > 0 && e.r.startEUR - p.savings <= 1000)
+      .sort((a, b) => a.r.startEUR - b.r.startEUR).slice(0, 4);
+    if (!near.length) return "";
+    return `<div class="almost"><p><b>Почти хватает.</b> Не хватает только денег, и немного:</p>
+      <ul>${near.map((e) => `<li><a href="strana.html?c=${esc(e.r.cc)}">${esc(e.r.title)}</a> — ещё ${(e.r.startEUR - p.savings).toLocaleString("ru-RU")} €</li>`).join("")}</ul>
+      <p><button type="button" class="btn2" data-go="soon">Все пути на ближайший год</button></p></div>`;
   }
 
   // Пустая вкладка: показываем ближайшие пути и чего им не хватает
