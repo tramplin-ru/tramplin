@@ -2,7 +2,8 @@
   "meta": {
     "updated": "2026-12-18",
     "citizenship": "RU",
-    "note": "Суммы в евро — ориентиры. startEUR = сколько нужно на старте (первая оплата, дорога, первые месяцы или сумма для визы). monthlyEUR = примерная жизнь в месяц. Всё проверяйте по источникам."
+    "note": "Суммы в евро — ориентиры. startEUR = сколько нужно на старте (первая оплата, дорога, первые месяцы или сумма для визы). monthlyEUR = примерная жизнь в месяц. Всё проверяйте по источникам.",
+    "countryNote": "livingEUR и rentEUR — грубая оценка на одного человека в месяц (комната или студия), не официальные данные."
   },
   "routes": [
     {
@@ -904,7 +905,11 @@
           "price": "0–15 € в сутки",
           "how": "Хостелы часто берут волонтёров за койку (Workaway, Worldpackers)."
         }
-      ]
+      ],
+      "doc": "foreign",
+      "visaFreeDays": 365,
+      "livingEUR": 600,
+      "rentEUR": 300
     },
     {
       "cc": "am",
@@ -925,7 +930,11 @@
           "price": "≈ 200–450 € в месяц",
           "how": "Сайт объявлений list.am, чаты приезжих."
         }
-      ]
+      ],
+      "doc": "internal",
+      "visaFreeDays": 180,
+      "livingEUR": 575,
+      "rentEUR": 300
     },
     {
       "cc": "kz",
@@ -946,7 +955,11 @@
           "price": "≈ 150–350 € в месяц",
           "how": "Сайт объявлений krisha.kz."
         }
-      ]
+      ],
+      "doc": "internal",
+      "visaFreeDays": 90,
+      "livingEUR": 475,
+      "rentEUR": 250
     },
     {
       "cc": "rs",
@@ -967,7 +980,11 @@
           "price": "≈ 250–450 € в месяц",
           "how": "Сайт объявлений halooglasi.com."
         }
-      ]
+      ],
+      "doc": "foreign",
+      "visaFreeDays": 30,
+      "livingEUR": 650,
+      "rentEUR": 350
     },
     {
       "cc": "tr",
@@ -983,7 +1000,11 @@
           "price": "входит в стипендию",
           "how": "Для стипендиатов Türkiye Bursları."
         }
-      ]
+      ],
+      "doc": "foreign",
+      "visaFreeDays": 60,
+      "livingEUR": 600,
+      "rentEUR": 300
     },
     {
       "cc": "pl",
@@ -1004,7 +1025,11 @@
           "price": "≈ 300–500 € в месяц",
           "how": "Сайт объявлений olx.pl."
         }
-      ]
+      ],
+      "doc": "foreign",
+      "visaFreeDays": 0,
+      "livingEUR": 775,
+      "rentEUR": 400
     },
     {
       "cc": "hu",
@@ -1020,7 +1045,11 @@
           "price": "входит в стипендию",
           "how": "Для стипендиатов Stipendium Hungaricum."
         }
-      ]
+      ],
+      "doc": "foreign",
+      "visaFreeDays": 0,
+      "livingEUR": 700,
+      "rentEUR": 400
     },
     {
       "cc": "it",
@@ -1041,7 +1070,11 @@
           "price": "≈ 300–600 € в месяц",
           "how": "Сайты объявлений subito.it, idealista.it."
         }
-      ]
+      ],
+      "doc": "foreign",
+      "visaFreeDays": 0,
+      "livingEUR": 875,
+      "rentEUR": 450
     },
     {
       "cc": "es",
@@ -1057,7 +1090,11 @@
           "price": "≈ 300–550 € в месяц",
           "how": "Сайт объявлений idealista.com."
         }
-      ]
+      ],
+      "doc": "foreign",
+      "visaFreeDays": 0,
+      "livingEUR": 875,
+      "rentEUR": 500
     },
     {
       "cc": "de",
@@ -1078,7 +1115,11 @@
           "price": "≈ 350–650 € в месяц",
           "how": "Сайт wg-gesucht.de."
         }
-      ]
+      ],
+      "doc": "foreign",
+      "visaFreeDays": 0,
+      "livingEUR": 1025,
+      "rentEUR": 500
     },
     {
       "cc": "kr",
@@ -1099,7 +1140,11 @@
           "price": "недорого",
           "how": "Распространённое дешёвое жильё для студентов."
         }
-      ]
+      ],
+      "doc": "foreign",
+      "visaFreeDays": 60,
+      "livingEUR": 800,
+      "rentEUR": 350
     },
     {
       "cc": "ar",
@@ -1115,7 +1160,11 @@
           "price": "≈ 300–600 $ в месяц",
           "how": "Сайты zonaprop.com.ar, argenprop.com; для долгой аренды часто нужен местный поручитель."
         }
-      ]
+      ],
+      "doc": "foreign",
+      "visaFreeDays": 90,
+      "livingEUR": 850,
+      "rentEUR": 300
     },
     {
       "cc": "uy",
@@ -1125,7 +1174,11 @@
       "entry": "Условия ВНЖ нужно проверить",
       "living": "≈ 800–1 000 € в месяц",
       "about": "Бесплатный университет Udelar на испанском.",
-      "housing": []
+      "housing": [],
+      "doc": "foreign",
+      "visaFreeDays": 90,
+      "livingEUR": 900,
+      "rentEUR": 450
     },
     {
       "cc": "eu",
@@ -1141,7 +1194,11 @@
           "price": "0 €",
           "how": "Входит в условия ESC и au pair."
         }
-      ]
+      ],
+      "doc": "foreign",
+      "visaFreeDays": 0,
+      "livingEUR": null,
+      "rentEUR": null
     },
     {
       "cc": "cz",
@@ -1151,7 +1208,11 @@
       "entry": "Заявления граждан РФ не принимаются (55/2024 Sb.)",
       "living": "—",
       "about": "Закрыто для граждан РФ, включая учёбу.",
-      "housing": []
+      "housing": [],
+      "doc": "foreign",
+      "visaFreeDays": 0,
+      "livingEUR": null,
+      "rentEUR": null
     },
     {
       "cc": "lt",
@@ -1161,7 +1222,11 @@
       "entry": "Не выдаёт россиянам визы, включая учебные (11.2026)",
       "living": "—",
       "about": "Закрыто для граждан РФ.",
-      "housing": []
+      "housing": [],
+      "doc": "foreign",
+      "visaFreeDays": 0,
+      "livingEUR": null,
+      "rentEUR": null
     },
     {
       "cc": "ee",
@@ -1171,7 +1236,11 @@
       "entry": "Ограничения на визы для граждан РФ",
       "living": "—",
       "about": "Закрыто для граждан РФ.",
-      "housing": []
+      "housing": [],
+      "doc": "foreign",
+      "visaFreeDays": 0,
+      "livingEUR": null,
+      "rentEUR": null
     }
   ]
 }

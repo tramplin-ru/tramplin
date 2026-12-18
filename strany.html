@@ -17,16 +17,58 @@
 <body data-page="countries">
   <header id="bar" class="top band"></header>
 
-  <main class="band page">
-    <h1>Страны</h1>
-    <p class="intro">Нажмите на страну: там все пути переезда, визовая ситуация для граждан РФ и где искать жильё.</p>
-    <div class="filters chips" id="status-filter">
-      <label><input type="radio" name="st" value="all" checked><span>все</span></label>
-      <label><input type="radio" name="st" value="open"><span>открыто</span></label>
-      <label><input type="radio" name="st" value="restricted"><span>с условиями</span></label>
-      <label><input type="radio" name="st" value="closed"><span>закрыто</span></label>
-    </div>
-    <div id="countries" class="tiles"></div>
+  <main class="band page cat">
+    <aside class="side">
+      <form id="cf" class="panel" autocomplete="off">
+        <details open>
+          <summary>Бюджет на жизнь в месяц</summary>
+          <div class="range">
+            <input type="range" id="budget" min="400" max="1200" step="25" value="1200" aria-label="Максимальный бюджет в месяц">
+            <output id="budget-out">до 1 200 €</output>
+          </div>
+        </details>
+        <details open>
+          <summary>Основание для переезда</summary>
+          <div class="checks" id="types">
+            <label><input type="checkbox" value="study"> Поступление в вуз</label>
+            <label><input type="checkbox" value="scholarship"> Стипендия</label>
+            <label><input type="checkbox" value="volunteer"> Волонтёрство</label>
+            <label><input type="checkbox" value="work"> Работа (au pair)</label>
+          </div>
+        </details>
+        <details open>
+          <summary>Документы</summary>
+          <div class="checks">
+            <label><input type="radio" name="doc" value="any" checked> Есть загранпаспорт</label>
+            <label><input type="radio" name="doc" value="internal"> Только внутренний паспорт</label>
+          </div>
+        </details>
+        <details open>
+          <summary>Удобство</summary>
+          <div class="checks">
+            <label><input type="checkbox" id="visafree"> Можно въехать без визы</label>
+            <label><input type="checkbox" id="enru"> Учёба на английском или русском</label>
+            <label><input type="checkbox" id="showclosed"> Показать закрытые страны</label>
+          </div>
+        </details>
+        <button type="reset" class="reset">Сбросить фильтры</button>
+      </form>
+    </aside>
+    <section class="res">
+      <div class="cat-head">
+        <h1>Подходящих стран: <span id="count">…</span></h1>
+        <label class="sort">Сортировка
+          <select id="sort">
+            <option value="routes">Больше путей</option>
+            <option value="cheap">Дешевле жизнь</option>
+            <option value="free">Дольше без визы</option>
+            <option value="name">По алфавиту</option>
+          </select>
+        </label>
+      </div>
+      <div id="countries" class="ccards"></div>
+      <p class="small note">Стоимость жизни и аренды — грубая оценка на одного человека в месяц. Подробнее — на странице страны.</p>
+    </section>
   </main>
 
   <footer id="foot" class="band foot"></footer>

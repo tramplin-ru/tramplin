@@ -266,3 +266,50 @@ nav a[aria-current=page] { color: var(--ink); font-weight: 700; box-shadow: inse
 .big-fl { width: clamp(96px, 11vw, 140px); border-radius: 16px; margin: 0; flex: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15), 0 4px 14px rgba(0, 0, 0, .18); }
 .country-head h1 { font-size: clamp(40px, 5vw, 64px); }
 .closed li b .fl { font-size: 17px; }
+
+/* Каталог стран */
+.cat { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 900px) { .cat { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--paper); border: 2px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 6px 16px 16px; }
+.panel details { border-bottom: 1.5px solid var(--soft); padding: 10px 0; }
+.panel summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; list-style: none; }
+.panel summary::-webkit-details-marker { display: none; }
+.panel summary::after { content: "⌄"; margin-left: auto; font-size: 18px; transition: transform .15s; }
+.panel details[open] summary::after { transform: rotate(180deg); }
+.checks { display: grid; gap: 2px; margin-top: 4px; }
+.checks label { display: flex; align-items: center; gap: 10px; min-height: 36px; cursor: pointer; font-size: 15px; }
+.checks input { width: 18px; height: 18px; accent-color: var(--ink); flex: none; }
+.range { display: grid; gap: 6px; margin-top: 6px; }
+.range input { width: 100%; accent-color: var(--red); }
+.range output { font-weight: 700; }
+.reset { margin-top: 12px; width: 100%; min-height: 44px; font: inherit; font-weight: 600; background: var(--soft); color: var(--ink); border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; }
+.reset:hover { background: var(--bg); }
+.cat-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.cat-head h1 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; }
+.sort { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; }
+.sort select { font: inherit; font-weight: 600; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 10px; min-height: 40px; }
+.ccards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+.ccard { background: var(--paper); border: 2px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.ccard h2 { font-size: 25px; font-weight: 800; margin: 0; letter-spacing: -.01em; display: flex; align-items: center; }
+.ccard h2 .fl { width: 40px; border-radius: 7px; margin-right: 12px; }
+.ccard .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.ccard .tags span { font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--line); }
+.ccard .tags .need { color: var(--red); border-color: currentColor; }
+.cost { display: flex; align-items: center; gap: 8px; background: var(--soft); border-radius: 12px; padding: 10px 12px; }
+.cost span { color: var(--blue); font-weight: 500; font-size: 15px; }
+.cost b { margin-left: auto; font-size: 20px; font-weight: 800; }
+.cost i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--muted); color: var(--muted); display: grid; place-items: center; font-size: 12px; font-weight: 700; cursor: help; flex: none; }
+.go {
+  margin-top: auto; display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 50px; border-radius: 12px;
+  background: var(--green); color: #fff; font-weight: 700; text-decoration: none; border: 2px solid var(--line); box-shadow: 2px 2px 0 var(--line);
+  transition: transform .1s, box-shadow .1s;
+}
+:root.is-dark .go { color: #0f1322; }
+.go:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--line); }
+.go:active { transform: translate(2px, 2px); box-shadow: none; }
+.ccard.closed { opacity: .75; }
+.ccard.closed h2 { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+.ccard.closed .go { background: var(--soft); color: var(--ink); }
+.closed-note { margin: 0; font-size: 14px; color: var(--muted); }
+.note { margin-top: 16px; }
+.cost b { text-align: right; line-height: 1.2; }

@@ -21,7 +21,8 @@
       <dl class="kv">
         <div><dt>Въезд для граждан РФ</dt><dd>${esc(c.entry)}</dd></div>
         <div><dt>Статус</dt><dd class="st ${esc(c.status)}">${STATUS[c.status]}</dd></div>
-        <div><dt>Жизнь</dt><dd>${esc(c.living)}</dd></div>
+        <div><dt>Жизнь</dt><dd>${c.livingEUR ? "~" + c.livingEUR.toLocaleString("ru-RU") + " € в месяц" : esc(c.living)}</dd></div>
+        <div><dt>Аренда комнаты</dt><dd>${c.rentEUR ? "от " + c.rentEUR.toLocaleString("ru-RU") + " €" : "—"}</dd></div>
         <div><dt>Путей в базе</dt><dd>${routes.length}</dd></div>
       </dl>
       <h2>Пути переезда</h2>
