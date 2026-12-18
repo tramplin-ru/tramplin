@@ -25,7 +25,10 @@
       if (t) d.dataset.theme = t;
       if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) d.classList.add("is-dark"); }
   </script>
-  <link rel="stylesheet" href="style.css?v=202612182021">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ffd400">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=202612182025">
 </head>
 <body data-page="urgent">
   <header id="bar" class="top band"></header>
@@ -35,13 +38,14 @@
     <p class="intro" id="u-intro"></p>
     <div id="u-places" class="table"></div>
     <h2>Что взять и проверить перед выездом</h2>
+    <p class="noprint"><button type="button" class="btn2 print-btn" onclick="print()">Распечатать или сохранить PDF</button></p>
     <ol id="u-check" class="nums-list"></ol>
     <p class="small note">Правила въезда меняются. Перед покупкой билета проверьте их на сайте посольства или авиакомпании.</p>
   </main>
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612182021"></script>
-  <script src="urgent.js?v=202612182021"></script>
+  <script src="common.js?v=202612182025"></script>
+  <script src="urgent.js?v=202612182025"></script>
 </body>
 </html>

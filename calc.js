@@ -1,7 +1,7 @@
 "use strict";
 {
   const { $, esc, eur, data, flag } = window.T;
-  const COLORS = ["#121212", "#ffd400", "#2340f5", "#8fa0ff", "#0b8a47", "#e5533a"];
+  const COLORS = ["#121212", "#ffd400", "#2340f5", "#8fa0ff", "#0b8a47", "#e5533a", "#7a5af8", "#9b9b9b"];
 
   data().then((d) => {
     const list = d.countries.filter((c) => c.flightEUR);
@@ -17,6 +17,7 @@
     if (q.has("sav")) $("c-save").value = q.get("sav");
     if (q.has("inc")) $("c-inc").value = q.get("inc");
     if (q.has("study")) pick("study", q.get("study"));
+    $("c-back").checked = q.get("back") === "1";
     $("c-rate").value = q.get("rate") || d.meta.rubPerEUR;
     $("c-pick").innerHTML = list.map((c) => `<option value="${esc(c.cc)}"${c.cc === first ? " selected" : ""}>${esc(c.name)}</option>`).join("");
     $("c-pick").addEventListener("change", () => { pick("cc", $("c-pick").value); draw(); });
@@ -45,6 +46,10 @@
         lifeRow,
       ];
       if (study && c.studyEUR) rows.push(["Учёба, первый год", c.studyEUR, c.studyNote]);
+      const needEn = d.routes.some((r) => r.cc === c.cc && r.type === "study" && r.languages.some((l) => l.lang === "en" && l.level >= "B2"));
+      const hasRu = d.routes.some((r) => r.cc === c.cc && r.languages.some((l) => l.lang === "ru"));
+      if (study && needEn && !hasRu) rows.push(["Экзамен по английскому", 250, "IELTS или TOEFL, если вуз требует сертификат. В России их сейчас не сдать, придётся ехать в соседнюю страну"]);
+      if ($("c-back").checked) rows.push(["Запас на билет обратно", c.flightEUR, "не тратьте его: это ваша страховка на худший случай"]);
       const total = rows.reduce((s, r) => s + r[1], 0);
       const have = save + inc * m;
       $("c-where").innerHTML = `${flag(c.cc)}${esc(c.name)} · ${flat ? "студия" : "комната"} · ${m} мес.`;
@@ -60,7 +65,8 @@
       $("c-rows").innerHTML = rows.map((r, i) => `
         <div class="c-row"><i style="background:${COLORS[i]}"></i><span><b>${esc(r[0])}</b><small>${esc(r[2])}</small></span><span class="c-sum">${eur(r[1])}</span></div>`).join("")
         + `<div class="c-row c-tot"><span></span><span><b>Итого</b></span><span class="c-sum">${eur(total)}</span></div>`;
-      history.replaceState(null, "", `?c=${c.cc}&home=${flat ? "flat" : "room"}&m=${m}&sav=${save}&inc=${inc}&study=${study ? "paid" : "none"}&rate=${rate}`);
+      history.replaceState(null, "", `?c=${c.cc}&home=${flat ? "flat" : "room"}&m=${m}&sav=${save}&inc=${inc}&study=${study ? "paid" : "none"}&rate=${rate}${$("c-back").checked ? "&back=1" : ""}`);
+      $("c-tg").href = "https://t.me/share/url?" + new URLSearchParams({ url: location.href, text: `Посчитал переезд в ${c.name} на Трамплине: ${eur(total)}` });
     };
     $("c-share").addEventListener("click", () => {
       navigator.clipboard?.writeText(location.href).then(

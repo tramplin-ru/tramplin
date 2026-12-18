@@ -1,6 +1,6 @@
 "use strict";
 {
-  const { $, esc, data, card, country, flag, STATUS } = window.T;
+  const { $, esc, data, card, country, flag, gloss, STATUS } = window.T;
   data().then((d) => {
     const cc = new URLSearchParams(location.search).get("c");
     const c = country(d, cc);
@@ -23,13 +23,17 @@
         <div><dt>Статус</dt><dd class="st ${esc(c.status)}">${STATUS[c.status]}</dd></div>
         <div><dt>Жизнь</dt><dd>${c.livingEUR ? "~" + c.livingEUR.toLocaleString("ru-RU") + " € в месяц" : esc(c.living)}</dd></div>
         <div><dt>Аренда комнаты</dt><dd>${c.rentEUR ? "от " + c.rentEUR.toLocaleString("ru-RU") + " €" : "—"}</dd></div>
+        ${c.flightHours ? `<div><dt>Дорога из Москвы</dt><dd>~${c.flightHours} ч${c.flightHours > 6 ? ", с пересадками" : ""}</dd></div>` : ""}
         <div><dt>Путей в базе</dt><dd>${routes.length}</dd></div>
       </dl>
+      ${c.workNote ? `<p class="note-line"><b>Подработка студентам.</b> ${esc(c.workNote)} Рассчитывать на неё при переезде рискованно.</p>` : ""}
+      ${c.pitfalls ? `<h2>Подводные камни</h2><ul class="pits">${c.pitfalls.map((x) => `<li>${gloss(esc(x))}</li>`).join("")}</ul>` : ""}
       <h2>Пути переезда</h2>
       ${routes.length ? `<div class="board solo">${routes.map((r) => card(d, { r })).join("")}</div>` : `<p class="empty">Путей пока нет.</p>`}
       <h2>Где жить</h2>
       ${c.housing.length ? `<div class="list">${c.housing.map((h) => `
         <div class="li"><b>${esc(h.title)}</b><span class="price">${esc(h.price)}</span><p>${esc(h.how)}</p></div>`).join("")}</div>` : `<p class="empty">Пока не собрали. Общие способы — на странице <a href="zhilyo.html">«Где жить»</a>.</p>`}
+      ${c.firstWeek ? `<h2>Первая неделя на месте</h2><ol class="nums-list small-nums">${c.firstWeek.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><p class="small">Собрано из опыта приезжих. Условия меняются, проверяйте на месте.</p>` : ""}
       ${c.chats.length ? `<h2>Чаты и сообщества</h2>
       <div class="list">${c.chats.map((x) => `
         <a class="li chat" href="${esc(x.url)}" rel="noopener noreferrer" target="_blank"><b>${esc(x.title)}</b><span class="price">Telegram →</span><p>${esc(x.note)}</p></a>`).join("")}</div>

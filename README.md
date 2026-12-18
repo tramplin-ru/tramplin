@@ -27,3 +27,5 @@ GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
 Флаги — flag-icons (MIT, Panayiotis Lipiridis), лежат в flags/.
 
 Перед публикацией запустите `./bump.sh`: он обновит метку версии у стилей и скриптов, и посетители не получат старые файлы из кэша.
+
+Офлайн-режим: `sw.js` (сначала сеть, без неё — сохранённая копия) и `manifest.json`. `./bump.sh` меняет и имя кэша в `sw.js`.

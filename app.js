@@ -1,7 +1,7 @@
 "use strict";
 // Страница подбора.
 {
-  const { $, data, date, evaluate, card } = window.T;
+  const { $, esc, data, date, evaluate, card } = window.T;
 
   function readProfile() {
     const langs = { en: $("en").value };
@@ -70,8 +70,22 @@
     const list = groups[tab][1];
     $("results").innerHTML = list.length
       ? `<div class="board">${list.map((e) => card(d, e)).join("")}</div>`
-      : `<p class="empty">${tab === "now" ? "Прямо сейчас ничего не сходится полностью. Загляните во вкладку «Через год»: там видно, чего не хватает." : "Здесь пусто."}</p>`;
+      : emptyState(groups, all);
   }
+
+  // Пустая вкладка: показываем ближайшие пути и чего им не хватает
+  function emptyState(groups, all) {
+    const near = all.filter((e) => !e.ready && !e.fatal).sort((a, b) => a.months - b.months).slice(0, 3);
+    if (!near.length) return `<div class="empty"><p>По этим ответам совпадений нет. Попробуйте выбрать «всё подряд» в поле «Что ищу» или проверьте возраст.</p><p><button type="button" class="btn2" id="reset">Сбросить ответы</button></p></div>`;
+    return `<div class="empty"><p><b>Прямо сейчас точных совпадений нет, но вот что ближе всего:</b></p>
+      <ul>${near.map((e) => `<li>${esc(e.r.title)} — ${esc(e.g.filter((x) => !x.soft && !x.fatal).map((x) => x.text.charAt(0).toLowerCase() + x.text.slice(1)).join("; "))}</li>`).join("")}</ul>
+      <p><button type="button" class="btn2" data-go="${groups.soon[1].length ? "soon" : "far"}">Показать всё, что откроется позже</button> <button type="button" class="btn2" id="reset">Сбросить ответы</button></p></div>`;
+  }
+  $("results").addEventListener("click", (ev) => {
+    if (ev.target.id === "reset") { $("form").reset(); history.replaceState(null, "", location.pathname); render(cached); }
+    const go = ev.target.dataset?.go;
+    if (go) { tab = go; render(cached); }
+  });
 
   $("tabs").addEventListener("click", (ev) => {
     const b = ev.target.closest("button[data-tab]");
@@ -89,7 +103,12 @@
     cached = d;
     const nc = new Set(d.routes.map((r) => r.cc).filter((c) => c !== "eu")).size;
     $("stats").innerHTML = [`<a href="istochniki.html"><b>${d.routes.length}</b> путей с источниками</a>`, `<b>${nc}</b> стран и ЕС`, `проверено <b>${date(d.meta.updated)}</b>`, "ничего не сохраняем"].map((x) => `<li>${x}</li>`).join("");
-    const upd = () => { render(d); toHash(); };
+    const upd = () => { render(d); toHash(); links(); };
+    const links = () => {
+      document.querySelectorAll('a[href^="raschet.html"]').forEach((l) => { l.href = `raschet.html?sav=${encodeURIComponent($("savings").value)}`; });
+      $("tg").href = "https://t.me/share/url?" + new URLSearchParams({ url: location.href, text: "Посмотри, куда можно уехать учиться без денег и связей. Посчитал на Трамплине" });
+    };
+    links();
     $("form").addEventListener("input", upd);
     $("form").addEventListener("change", upd);
     render(d);

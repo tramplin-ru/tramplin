@@ -48,7 +48,7 @@ window.T = (() => {
           <p>Некоммерческий справочник. Собираем проверенные пути переезда для тех, кому помочь некому.</p></div>
         <nav class="f-nav" aria-label="Разделы"><h3>Разделы</h3>${FOOT_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
         <div><h3>Важно</h3><p>Это информация, а не консультация и не гарантия визы. Правила меняются: сверяйтесь с источниками у каждого пути.</p></div>
-        <div><h3>Приватность</h3><p>Без cookies, аналитики и внешних запросов. Сайт помнит только выбранную тему.</p>
+        <div><h3>Приватность</h3><p>Без cookies, аналитики и внешних запросов. Сайт помнит только выбранную тему, а копию страниц хранит для работы без интернета.</p>
           <p>Данные проверены <span id="updated">…</span></p></div>
       </div>
       <div class="f-sub">
@@ -78,6 +78,7 @@ window.T = (() => {
     if (!cache) {
       const res = await fetch("data/routes.json", { cache: "no-store" });
       cache = await res.json();
+      GLOSS = cache.glossary || {};
       $("updated").textContent = date(cache.meta.updated);
     }
     return cache;
@@ -131,6 +132,23 @@ window.T = (() => {
     return `Через ~${String(Math.round(e.months / 6) / 2).replace(".", ",")} г.`;
   }
 
+  // Подсказки к терминам: первое вхождение каждого термина в уже экранированном тексте
+  let GLOSS = {};
+  function gloss(html) {
+    const used = new Set(), spans = [];
+    for (const [term, tip] of Object.entries(GLOSS)) {
+      const re = new RegExp(`(^|[^\\p{L}])(${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?=[^\\p{L}]|$)`, "iu");
+      html = html.replace(re, (m, pre, word) => {
+        if (used.has(term)) return m;
+        used.add(term);
+        spans.push(`<span class="term" tabindex="0" data-tip="${esc(tip)}">${word}</span>`);
+        return `${pre}\u0001${spans.length - 1}\u0002`;
+      });
+    }
+    return html.replace(/\u0001(\d+)\u0002/g, (m, i) => spans[i]);
+  }
+  const DIFF = { easy: "лёгкий старт", medium: "средне", hard: "много бюрократии" };
+
   // Строка «табло». e: результат evaluate или { r } без расчёта (на странице страны)
   function card(d, e) {
     const { r, g = [] } = e;
@@ -147,20 +165,22 @@ window.T = (() => {
     <details class="row">
       <summary>
         <span class="r-c">${flag(r.cc)}<span>${c ? esc(c.name) : ""}</span></span>
-        <span class="r-t"><b>${esc(r.title)}</b><small><span class="win">приём: ${esc(r.window)}</span> ${esc(TYPE[r.type] || r.type)} · на старт ~${eur(r.startEUR)} (дорога, первые взносы и месяцы) · ${esc(lang)}</small></span>
+        <span class="r-t"><b>${esc(r.title)}</b><small><span class="win">приём: ${esc(r.window)}</span>${r.difficulty ? `<span class="diff ${r.difficulty}">${DIFF[r.difficulty]}</span>` : ""} ${esc(TYPE[r.type] || r.type)} · на старт ~${eur(r.startEUR)} (дорога, первые взносы и месяцы) · ${esc(lang)}</small></span>
         ${status}
       </summary>
       <div class="r-body">
         ${hard.length ? `<p class="gap"><b>Не хватает:</b> ${hard.map((x) => esc(x.text.charAt(0).toLowerCase() + x.text.slice(1))).join("; ")}</p>` : ""}
-        <ul>${r.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
-        <p><b>Виза.</b> ${esc(r.visaNote)}</p>
+        ${r.selection ? `<p><b>Что смотрят при отборе.</b> ${gloss(esc(r.selection))}</p>` : ""}
+        <ul>${r.facts.map((f) => `<li>${gloss(esc(f))}</li>`).join("")}</ul>
+        <p><b>Виза.</b> ${gloss(esc(r.visaNote))}</p>
         <p><b>Сроки.</b> ${esc(r.deadlines)}</p>
-        <p><b>Что сделать:</b> ${r.steps.map(esc).join(" → ")}</p>
+        <p><b>Что сделать:</b> ${gloss(r.steps.map(esc).join(" → "))}</p>
         <p class="small">Источники: ${src}. Проверено ${esc(date(r.checked))}, ${esc(CONF[r.confidence] || "")}. ${c ? `<a href="strana.html?c=${esc(r.cc)}">Всё про страну ${esc(c.name)}</a>` : ""}</p>
       </div>
     </details>`;
   }
 
   chrome();
-  return { $, esc, eur, date, data, country, countryLink, flag, evaluate, card, STATUS };
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  return { $, esc, eur, date, data, country, countryLink, flag, evaluate, card, gloss, STATUS };
 })();

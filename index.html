@@ -25,7 +25,10 @@
       if (t) d.dataset.theme = t;
       if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) d.classList.add("is-dark"); }
   </script>
-  <link rel="stylesheet" href="style.css?v=202612182021">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ffd400">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=202612182025">
 </head>
 <body data-page="index">
   <header id="bar" class="top band"></header>
@@ -141,15 +144,16 @@
     </section>
 
     <section class="band results" style="padding-top:12px">
+      <p class="tip"><b>Когда начинать:</b> на стипендии подаются за 8–10 месяцев до учёбы, апостиль на аттестат в России делают до 45 рабочих дней. Чтобы уехать в сентябре, документы собирают с декабря–января.</p>
       <div class="tabs" id="tabs" role="tablist"></div>
       <div id="results"></div>
-      <p class="share"><button type="button" id="share" class="btn2">Скопировать ссылку на эту подборку</button><span class="small" id="share-note">Ваши ответы будут в самой ссылке, на сервер они не уходят.</span></p>
+      <p class="share"><button type="button" id="share" class="btn2">Скопировать ссылку на подборку</button><a class="btn2" id="tg" target="_blank" rel="noopener noreferrer">Отправить в Telegram</a><span class="small" id="share-note">Ваши ответы будут в самой ссылке, на сервер они не уходят.</span></p>
     </section>
   </main>
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612182021"></script>
-  <script src="app.js?v=202612182021"></script>
+  <script src="common.js?v=202612182025"></script>
+  <script src="app.js?v=202612182025"></script>
 </body>
 </html>

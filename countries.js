@@ -27,6 +27,7 @@
         (!on.has("visafree") || c.visaFreeDays) &&
         (!on.has("internal") || c.doc === "internal") &&
         (!on.has("cheap") || (c.livingEUR && c.livingEUR <= 700)) &&
+        (!on.has("easy") || routesOf(c.cc).some((r) => r.difficulty === "easy")) &&
         (!on.has("ru") || routesOf(c.cc).some((r) => r.languages.some((l) => l.lang === "ru"))) &&
         (!on.has("free") || routesOf(c.cc).some((r) => r.type === "scholarship"))
       ).sort((a, b) =>
@@ -38,6 +39,7 @@
         : `<p class="empty">Таких стран нет. Снимите одну из кнопок выше.</p>`;
     };
     $("closed").innerHTML = d.countries.filter(shut).map(tile).join("");
+    $("refusals").innerHTML = d.visaRefusals.map((x) => `<li>${esc(x)}</li>`).join("");
     $("cf").addEventListener("change", draw);
     $("sort").addEventListener("change", draw);
     draw();

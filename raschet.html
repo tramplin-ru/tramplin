@@ -25,7 +25,10 @@
       if (t) d.dataset.theme = t;
       if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) d.classList.add("is-dark"); }
   </script>
-  <link rel="stylesheet" href="style.css?v=202612182021">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ffd400">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=202612182025">
 </head>
 <body data-page="calc">
   <header id="bar" class="top band"></header>
@@ -49,6 +52,7 @@
           <label><input type="radio" name="study" value="paid"><span>Платная учёба</span></label>
         </div>
         <small class="hint" id="c-study-hint"></small>
+        <label class="toggle"><input type="checkbox" id="c-back"><span></span>Заложить деньги на билет обратно, если что-то пойдёт не так</label>
         <p class="label">Сколько месяцев жизни заложить</p>
         <div class="chips" id="c-months">
           <label><input type="radio" name="m" value="1"><span>1</span></label>
@@ -69,7 +73,7 @@
         <p class="c-warn" id="c-warn" hidden></p>
         <div class="c-bar" id="c-bar" aria-hidden="true"></div>
         <div id="c-rows"></div>
-        <p class="share"><button type="button" id="c-share" class="btn2">Скопировать ссылку на этот расчёт</button><span class="small" id="c-share-note"></span></p>
+        <p class="share"><button type="button" id="c-share" class="btn2">Скопировать ссылку</button><a class="btn2" id="c-tg" target="_blank" rel="noopener noreferrer">Отправить в Telegram</a><button type="button" class="btn2" onclick="print()">Распечатать или сохранить PDF</button><span class="small" id="c-share-note"></span></p>
         <p class="small" id="c-note"></p>
       </section>
     </div>
@@ -77,7 +81,7 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612182021"></script>
-  <script src="calc.js?v=202612182021"></script>
+  <script src="common.js?v=202612182025"></script>
+  <script src="calc.js?v=202612182025"></script>
 </body>
 </html>
