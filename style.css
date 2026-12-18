@@ -255,3 +255,14 @@ nav a[aria-current=page] { color: var(--ink); font-weight: 700; box-shadow: inse
 .how-box .path { margin-top: 8px; }
 .how-box h2, .closed h2 { margin-top: 28px; }
 .closed li a { text-decoration: none; }
+
+/* Флаги-картинки и крупные названия стран */
+.fl { width: 1.45em; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; vertical-align: -0.22em; margin-right: .4em; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15), 0 1px 3px rgba(0, 0, 0, .15); }
+.cl { font-weight: 700; color: var(--ink); text-decoration: none; font-size: 15px; }
+.cl:hover { text-decoration: underline; }
+.card .where { font-size: 14px; }
+.tile-fl { width: 64px; border-radius: 10px; margin: 0 0 8px; }
+.tile b { font-size: 24px; letter-spacing: -.01em; }
+.big-fl { width: clamp(96px, 11vw, 140px); border-radius: 16px; margin: 0; flex: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15), 0 4px 14px rgba(0, 0, 0, .18); }
+.country-head h1 { font-size: clamp(40px, 5vw, 64px); }
+.closed li b .fl { font-size: 17px; }

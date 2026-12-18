@@ -1,6 +1,6 @@
 "use strict";
 {
-  const { $, esc, data, card, country, STATUS } = window.T;
+  const { $, esc, data, card, country, flag, STATUS } = window.T;
   data().then((d) => {
     const cc = new URLSearchParams(location.search).get("c");
     const c = country(d, cc);
@@ -12,7 +12,7 @@
     const routes = d.routes.filter((r) => r.cc === c.cc);
     $("country").innerHTML = `
       <div class="country-head ${esc(c.status)}">
-        <span class="big-flag" aria-hidden="true">${esc(c.flag)}</span>
+        ${flag(c.cc, "big-fl")}
         <div>
           <h1>${esc(c.name)}</h1>
           <p class="intro">${esc(c.about)}</p>

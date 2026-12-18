@@ -73,9 +73,10 @@ window.T = (() => {
     return cache;
   }
   const country = (d, cc) => d.countries.find((c) => c.cc === cc);
+  const flag = (cc, cls = "") => `<img class="fl ${cls}" src="flags/${encodeURIComponent(cc)}.svg" alt="" loading="lazy">`;
   const countryLink = (d, cc) => {
     const c = country(d, cc);
-    return c ? `<a href="strana.html?c=${esc(cc)}">${esc(c.flag)} ${esc(c.name)}</a>` : "";
+    return c ? `<a class="cl" href="strana.html?c=${esc(cc)}">${flag(cc)}${esc(c.name)}</a>` : "";
   };
 
   // ---------- Расчёт разрывов ----------
@@ -155,5 +156,5 @@ window.T = (() => {
   }
 
   chrome();
-  return { $, esc, eur, date, data, country, countryLink, evaluate, card, STATUS };
+  return { $, esc, eur, date, data, country, countryLink, flag, evaluate, card, STATUS };
 })();
