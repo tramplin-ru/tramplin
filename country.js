@@ -30,6 +30,7 @@
       <h2>Где жить</h2>
       ${c.housing.length ? `<div class="list">${c.housing.map((h) => `
         <div class="li"><b>${esc(h.title)}</b><span class="price">${esc(h.price)}</span><p>${esc(h.how)}</p></div>`).join("")}</div>` : `<p class="empty">Пока не собрали. Общие способы — на странице <a href="zhilyo.html">«Где жить»</a>.</p>`}
+      ${c.flightEUR ? `<p class="cta"><a class="btn2 hot" href="raschet.html?c=${esc(c.cc)}">Посчитать переезд в эту страну →</a></p>` : ""}
       <p class="small">Подобрать пути под свои деньги и языки можно на странице <a href="index.html">подбора</a>.</p>`;
   });
 }

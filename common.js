@@ -14,6 +14,7 @@ window.T = (() => {
   const PAGES = [
     ["index", "index.html", "Подбор"],
     ["countries", "strany.html", "Страны"],
+    ["calc", "raschet.html", "Расчёт"],
     ["urgent", "srochno.html", "Срочно"],
     ["housing", "zhilyo.html", "Где жить"],
     ["about", "o-proekte.html", "О проекте"],
