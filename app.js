@@ -9,6 +9,7 @@
     return {
       types: GOALS[$("goal").value] || GOALS.all,
       onlyEnRu: $("onlyEnRu").checked,
+      ground: $("ground").checked,
       age: Number($("age").value) || 0,
       savings: Number($("savings").value) || 0,
       save: Number($("save").value) || 0,
@@ -48,6 +49,7 @@
     for (const f of FIELDS) q.set(f, $(f).value);
     q.set("langs", [...document.querySelectorAll(".langs input:checked")].map((i) => i.value).join("."));
     if ($("onlyEnRu").checked) q.set("enru", "1");
+    if ($("ground").checked) q.set("ground", "1");
     if (done) q.set("done", done);
     history.replaceState(null, "", "#" + q);
   }
@@ -58,6 +60,7 @@
     const langs = (q.get("langs") || "").split(".");
     for (const i of document.querySelectorAll(".langs input")) i.checked = langs.includes(i.value);
     $("onlyEnRu").checked = q.get("enru") === "1";
+    $("ground").checked = q.get("ground") === "1";
     if ([...$("form").querySelectorAll("#save,#income,.langs input:not(#ru),#onlyEnRu")].some((i) => i.type === "checkbox" ? i.checked : i.value !== i.defaultValue)) $("form").querySelector(".more").open = true;
   }
   fromHash();
@@ -68,7 +71,7 @@
     $("en-hint").textContent = EN_HINT[$("en").value] || "";
     $("goal-hint").textContent = GOAL_HINT[$("goal").value] || "";
     const enRu = (r) => r.languages.every((l) => l.lang === "en" || l.lang === "ru");
-    const all = d.routes.filter((r) => p.types.includes(r.type) && (!p.onlyEnRu || enRu(r))).map((r) => evaluate(r, p));
+    const all = d.routes.filter((r) => p.types.includes(r.type) && (!p.onlyEnRu || enRu(r))).map((r) => evaluate(byLand(d, r, p), p));
     const groups = {
       now: ["Можно сейчас", all.filter((e) => e.ready).sort((a, b) => a.r.startEUR - b.r.startEUR)],
       soon: ["Через год", all.filter((e) => !e.ready && !e.fatal && e.months <= 12).sort((a, b) => a.months - b.months)],
@@ -83,6 +86,13 @@
       : emptyState(groups, all));
   }
 
+  // Дорога по земле: вместо авиабилета считаем поезд или автобус (кроме стипендий, где билет оплачивают)
+  function byLand(d, r, p) {
+    const c = d.countries.find((x) => x.cc === r.cc);
+    if (!p.ground || !c?.groundEUR || !c.flightEUR || r.type === "scholarship") return r;
+    return { ...r, startEUR: Math.max(0, r.startEUR - (c.flightEUR - c.groundEUR)), byLand: true };
+  }
+
   // «Почти хватает»: пути, где не хватает только денег, и немного
   function almost(all, groups) {
     const p = readProfile();
@@ -93,7 +103,7 @@
     if (!near.length) return "";
     const GROUND = ["ge", "am", "kz"];
     return `<div class="almost"><p><b>Почти хватает.</b> Не хватает только денег, и немного:</p>
-      <ul>${near.map((e) => `<li><a href="strana.html?c=${esc(e.r.cc)}">${esc(e.r.title)}</a> — ещё ${(e.r.startEUR - p.savings).toLocaleString("ru-RU")} €${GROUND.includes(e.r.cc) ? ` · <a href="raschet.html?c=${esc(e.r.cc)}&way=ground${e.r.type === "nomad" ? "&home=help" : ""}&sav=${p.savings}">дешевле по земле</a>` : ""}</li>`).join("")}</ul>
+      <ul>${near.map((e) => `<li>${T.flag(e.r.cc)}<b>${esc(T.country(cached, e.r.cc)?.name || "")}:</b> <a href="strana.html?c=${esc(e.r.cc)}">${esc(e.r.title)}</a> — ещё ${(e.r.startEUR - p.savings).toLocaleString("ru-RU")} €${GROUND.includes(e.r.cc) && !p.ground ? ` · <button type="button" class="linkish" data-ground>посчитать по земле</button>` : e.r.byLand ? " · уже по земле" : ""}</li>`).join("")}</ul>
       <p><button type="button" class="btn2" data-go="${groups.soon[1].length ? "soon" : "far"}">${groups.soon[1].length ? "Все пути на ближайший год" : "Все остальные пути"}</button></p></div>`;
   }
 
@@ -129,12 +139,18 @@
     $("stats").innerHTML = [`<a href="istochniki.html"><b>${d.routes.length}</b> путей с источниками</a>`, `<b>${nc}</b> стран и ЕС`, `проверено <b>${date(d.meta.updated)}</b>`, "ничего не сохраняем"].map((x) => `<li>${x}</li>`).join("");
     const upd = () => { render(d); toHash(); links(); };
     const links = () => {
-      document.querySelectorAll('a[href^="raschet.html"]').forEach((l) => { l.href = `raschet.html?sav=${encodeURIComponent($("savings").value)}`; });
+      document.querySelectorAll('a[href^="raschet.html"]').forEach((l) => { l.href = `raschet.html?sav=${encodeURIComponent($("savings").value)}${$("ground").checked ? "&way=ground" : ""}`; });
       $("tg").href = "https://t.me/share/url?" + new URLSearchParams({ url: location.href, text: "Посмотри, куда можно уехать учиться без денег и связей. Посчитал на Трамплине" });
     };
     links();
     $("form").addEventListener("input", upd);
     $("form").addEventListener("change", upd);
+    // «посчитать по земле» в блоке «Почти хватает» включает переключатель и пересчитывает подбор
+    $("results").addEventListener("click", (ev) => {
+      if (!ev.target.closest("[data-ground]")) return;
+      $("ground").checked = true;
+      $("form").dispatchEvent(new Event("change"));
+    });
     render(d);
   }).catch((err) => {
     $("results").innerHTML = `<p class="empty">Не удалось загрузить данные. Откройте сайт через веб-сервер, а не как файл.</p>`;

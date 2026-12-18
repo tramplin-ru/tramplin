@@ -225,7 +225,7 @@ window.T = (() => {
     <details class="row">
       <summary>
         <span class="r-c">${flag(r.cc)}<span>${c ? esc(c.name) : ""}</span></span>
-        <span class="r-t"><b>${esc(r.title)}</b><small><span class="win">${r.type === "live" ? "" : "приём: "}${esc(r.window)}</span>${r.difficulty ? `<span class="diff ${r.difficulty}">${DIFF[r.difficulty]}</span>` : ""}${r.support ? `<span class="diff sup">есть куратор</span>` : ""} ${esc(TYPE[r.type] || r.type)} · на старт ~${eur(r.startEUR)} (дорога, первые взносы и месяцы) · ${esc(lang)}</small></span>
+        <span class="r-t"><b>${esc(r.title)}</b><small><span class="win">${r.type === "live" ? "" : "приём: "}${esc(r.window)}</span>${r.difficulty ? `<span class="diff ${r.difficulty}">${DIFF[r.difficulty]}</span>` : ""}${r.support ? `<span class="diff sup">есть куратор</span>` : ""} ${esc(TYPE[r.type] || r.type)} · на старт ~${eur(r.startEUR)} (${r.byLand ? "дорога по земле" : "дорога"}, первые взносы и месяцы) · ${esc(lang)}</small></span>
         ${status}
       </summary>
       <div class="r-body">
