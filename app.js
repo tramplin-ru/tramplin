@@ -119,8 +119,10 @@
       : "пока не добавлены";
     return `
     <article class="card ${e.ready ? "ready" : e.months > 12 ? "far" : ""}">
-      <span class="sticker">${sticker(e)}</span>
-      <p class="where">${esc(r.country)} · ${esc(TYPE[r.type] || r.type)} <span class="visa ${visaCls}">${visaText}</span></p>
+      <div class="head">
+        <p class="where">${esc(r.country)} · ${esc(TYPE[r.type] || r.type)}<span class="visa ${visaCls}">${visaText}</span></p>
+        <span class="sticker">${sticker(e)}</span>
+      </div>
       <h3>${esc(r.title)}</h3>
       <dl class="facts">
         <div><dt>Язык</dt><dd>${esc(langs)}</dd></div>
@@ -150,7 +152,7 @@
     const out = all.filter((e) => e.fatal);
 
     $("summary").innerHTML = `
-      <a class="now" href="#g-now"><b>${ready.length}</b>можно прямо сейчас</a>
+      <a class="now" href="#g-now"><b>${ready.length}</b>можно сейчас</a>
       <a class="year" href="#g-soon"><b>${soon.length}</b>откроются за год</a>
       <a href="#g-far"><b>${far.length}</b>на горизонте 1–3 лет</a>`;
 
