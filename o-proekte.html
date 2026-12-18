@@ -25,7 +25,7 @@
       if (t) d.dataset.theme = t;
       if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) d.classList.add("is-dark"); }
   </script>
-  <link rel="stylesheet" href="style.css?v=202612182010">
+  <link rel="stylesheet" href="style.css?v=202612182011">
 </head>
 <body data-page="about">
   <header id="bar" class="top band"></header>
@@ -47,12 +47,28 @@
     <section id="closed" class="closed">
       <h2>Куда сейчас не пускают граждан РФ</h2>
       <ul id="closed-list"></ul>
+      <h2>Где сильно ограничено</h2>
+      <p class="intro">Въехать или получить визу можно только в отдельных случаях. Проверяйте условия в посольстве перед тем, как подаваться.</p>
+      <ul id="limited-list" class="limited"></ul>
+    </section>
+
+    <section class="next">
+      <div>
+        <h2>Нашли ошибку или знаете рабочую программу?</h2>
+        <p>Правила меняются каждый месяц, поэтому любая поправка помогает. Напишите в разделе Issues на GitHub: для этого нужен только аккаунт GitHub, а свой можно завести на отдельную почту, без имени и телефона.</p>
+        <p><a class="btn2" href="https://github.com/tramplin-ru/tramplin/issues/new" rel="noopener noreferrer" target="_blank">Сообщить об ошибке или предложить путь →</a></p>
+      </div>
+      <div>
+        <h2>Попробовать</h2>
+        <p>Четыре вопроса, и вы увидите, что подходит уже сейчас, а что откроется через год.</p>
+        <p><a class="btn2 hot" href="./">Подобрать путь →</a></p>
+      </div>
     </section>
   </main>
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612182010"></script>
-  <script src="about.js?v=202612182010"></script>
+  <script src="common.js?v=202612182011"></script>
+  <script src="about.js?v=202612182011"></script>
 </body>
 </html>

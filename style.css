@@ -372,3 +372,15 @@ ul.facts b { font-weight: 700; }
   #c-cc { display: none; }
 }
 .c-out .share { margin: 18px 0 10px; }
+
+/* Отзыв 3 */
+.hhead, .hrow > summary { grid-template-columns: minmax(0, 1fr) minmax(0, 200px) minmax(0, 320px) 24px; }
+.hhead { color: var(--ink); }
+.u-go { display: inline-block; margin-top: 8px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.u-go:hover { text-decoration: underline; }
+.limited li b { text-decoration: none !important; }
+.next { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px 48px; margin-top: 48px; border-top: 1px solid var(--rule); }
+.next h2 { margin-top: 28px; }
+.next .btn2:not(.hot) { border: 1px solid var(--rule); border-radius: 4px; }
+.page > .cta { margin-top: 32px; }
+.page > .cta .btn2:not(.hot) { color: var(--accent); }

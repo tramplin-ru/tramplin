@@ -6,13 +6,14 @@
   data().then((d) => {
     const routesOf = (cc) => d.routes.filter((r) => r.cc === cc);
     const enRu = (r) => r.languages.every((l) => l.lang === "en" || l.lang === "ru");
+    const shut = (c) => c.status === "closed" || (c.status === "restricted" && !routesOf(c.cc).length);
     const tile = (c) => {
       const n = routesOf(c.cc).length;
       const free = c.visaFreeDays >= 365 ? "год без визы" : c.visaFreeDays ? `${c.visaFreeDays} ${plural(c.visaFreeDays, "день", "дня", "дней")} без визы` : "нужна виза";
       return `
-        <a class="crow ${esc(c.status)}" href="strana.html?c=${esc(c.cc)}">
+        <a class="crow ${shut(c) ? "closed" : ""} ${esc(c.status)}" href="strana.html?c=${esc(c.cc)}">
           <span class="c-n">${flag(c.cc)}${esc(c.name)}</span>
-          <span class="c-e">${c.status === "closed" ? esc(c.entry) : `<b class="${c.visaFreeDays ? "ok" : ""}">${free}</b>${c.doc === "internal" ? "<small>по паспорту РФ</small>" : ""}`}</span>
+          <span class="c-e">${shut(c) ? esc(c.entry) : `<b class="${c.visaFreeDays ? "ok" : ""}">${free}</b>${c.doc === "internal" ? "<small>по паспорту РФ</small>" : ""}`}</span>
           <span class="c-m">${c.livingEUR ? "~" + eur(c.livingEUR) : c.status === "closed" ? "" : esc(c.living)}</span>
           <span class="c-m">${c.rentEUR ? "от " + eur(c.rentEUR) : ""}</span>
           <span class="c-r">${n || "—"}</span>
@@ -23,7 +24,7 @@
     const draw = () => {
       const on = new Set([...document.querySelectorAll("#cf input:checked")].map((i) => i.value));
       const sort = $("sort").value;
-      const list = d.countries.filter((c) => c.status !== "closed").filter((c) =>
+      const list = d.countries.filter((c) => !shut(c)).filter((c) =>
         (!on.has("visafree") || c.visaFreeDays) &&
         (!on.has("internal") || c.doc === "internal") &&
         (!on.has("cheap") || (c.livingEUR && c.livingEUR <= 700)) &&
@@ -36,7 +37,7 @@
       $("countries").innerHTML = list.length ? head + list.map(tile).join("")
         : `<p class="empty">Таких стран нет. Снимите одну из кнопок выше.</p>`;
     };
-    $("closed").innerHTML = d.countries.filter((c) => c.status === "closed").map(tile).join("");
+    $("closed").innerHTML = d.countries.filter(shut).map(tile).join("");
     $("cf").addEventListener("change", draw);
     $("sort").addEventListener("change", draw);
     draw();
