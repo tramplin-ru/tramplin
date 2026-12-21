@@ -89,12 +89,14 @@ window.T = (() => {
     $("mnav").innerHTML = MNAV.map(([h, l]) => `<div class="mnav-g"><h3>${h}</h3>${l.map(([href, t]) => `<a href="${href}"${href === here || (here === "index.html" && href === "./") ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</div>`).join("")
       + `<a class="mnav-tg" href="${CHANNEL}" rel="noopener noreferrer" target="_blank">${TG_ICO} Канал с обновлениями</a>`;
     const setMenu = (open) => {
-      document.documentElement.style.setProperty("--bar-h", $("bar").getBoundingClientRect().bottom + "px");
+      barH();
       $("mnav").hidden = !open;
       $("burger").setAttribute("aria-expanded", open);
       $("bar").classList.toggle("open", open);
       document.documentElement.classList.toggle("menu-open", open);
     };
+    const barH = () => document.documentElement.style.setProperty("--bar-h", $("bar").offsetHeight + "px");
+    barH(); addEventListener("resize", barH);
     $("burger").addEventListener("click", () => setMenu($("mnav").hidden));
     $("mnav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
     matchMedia("(min-width: 761px)").addEventListener("change", (m) => m.matches && setMenu(false));

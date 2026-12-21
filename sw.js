@@ -1,5 +1,5 @@
 // Офлайн-режим: сначала сеть, при её отсутствии — сохранённая копия. Ничего не отправляет.
-const CACHE = "tramplin-202612211850";
+const CACHE = "tramplin-202612211950";
 const CORE = ["./", "index.html", "srochno.html", "marshrut.html", "bezopasnost.html", "podgotovka.html", "shablony.html", "kochevaya.html", "raschet.html", "strany.html", "strana.html", "zhilyo.html", "sravnit.html", "o-proekte.html", "istochniki.html", "search.js", "data/routes.json", "data/world.json", "data/freedom.json", "manifest.json"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

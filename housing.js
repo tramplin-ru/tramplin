@@ -35,5 +35,36 @@
     $("cheap").innerHTML = d.cheapLife.map(([t, x]) => `<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("");
     $("scams").innerHTML = d.scams.map((s) => `<li>${esc(s)}</li>`).join("");
     draw();
+    tabs();
   });
+
+  // Вкладки: на экране один раздел. Якоря вроде #if-wrong открывают свою вкладку.
+  function tabs() {
+    const bar = $("ztabs"), panels = [...document.querySelectorAll(".zt-p")];
+    const show = (id, scroll) => {
+      panels.forEach((p) => { p.hidden = p.id !== id; });
+      bar.querySelectorAll("[data-p]").forEach((b) => b.setAttribute("aria-selected", b.dataset.p === id));
+      if (scroll) bar.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    };
+    const fromHash = () => {
+      const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const p = el && (el.classList.contains("zt-p") ? el : el.closest(".zt-p"));
+      if (!p) return;
+      show(p.id);
+      requestAnimationFrame(() => (p === el ? bar : el).scrollIntoView({ block: "start" }));
+    };
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-p]"); if (!b) return;
+      show(b.dataset.p, true);
+      history.replaceState(null, "", "#" + b.dataset.p);
+    });
+    bar.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const bs = [...bar.querySelectorAll("[data-p]")], i = bs.indexOf(document.activeElement);
+      const n = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length];
+      n.focus(); n.click();
+    });
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+  }
 }

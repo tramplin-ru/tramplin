@@ -1357,3 +1357,14 @@ main.page > .intro, .hero .lead { animation-delay: .08s; }
   .page-art, .sec-art, main.page > h1, main.page > .intro, .hero h1, .hero .lead { animation: none; }
   .sit-c:hover .sit-i, .ccard:hover img { transform: none; }
 }
+
+/* ===== Вкладки страницы «Где жить» ===== */
+.ztabs { position: sticky; top: var(--bar-h, 64px); z-index: 5; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 8px 0 22px; padding: 10px 0; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px); scroll-margin-top: var(--bar-h, 64px); }
+.ztabs::-webkit-scrollbar { display: none; }
+.ztabs button { flex: none; min-height: 42px; padding: 0 18px; border: 1px solid var(--hair); border-radius: 999px; background: var(--card); color: var(--ink); font: 600 15.5px/1 Onest, system-ui, sans-serif; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.ztabs button:hover { border-color: var(--accent); }
+.ztabs button[aria-selected=true] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.zt-p { animation: rise .3s ease-out both; }
+.zt-p > h2:first-child, .zt-p > .bar2:first-child { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .zt-p { animation: none; } }
+.zt-p [id] { scroll-margin-top: calc(var(--bar-h, 64px) + 72px); }
