@@ -23,6 +23,19 @@
           <span class="c-r">${n || "—"}</span>
         </a>`;
     };
+    const card = (c) => {
+      const n = routesOf(c.cc).length;
+      const free = c.visaFreeDays >= 365 ? "год без визы" : c.visaFreeDays ? `${c.visaFreeDays} ${plural(c.visaFreeDays, "день", "дня", "дней")} без визы` : "нужна виза";
+      return `
+        <a class="ccard ${esc(c.status)}" href="strana.html?c=${esc(c.cc)}">
+          ${c.photo ? `<img src="${esc(c.photo.small)}" alt="" width="480" height="218" loading="lazy">` : `<span class="ccard-ph"></span>`}
+          <span class="ccard-b">
+            <span class="ccard-n">${flag(c.cc)}${esc(c.name)}</span>
+            <b class="${c.visaFreeDays ? "ok" : ""}">${free}${c.doc === "internal" ? " · по паспорту РФ" : ""}</b>
+            <span class="ccard-m"><span>жизнь ~${eur(c.livingEUR)}</span><span>комната от ${eur(c.rentEUR)}</span><span>${n} ${plural(n, "путь", "пути", "путей")}</span></span>
+          </span>
+        </a>`;
+    };
     const head = `<div class="crow th" aria-hidden="true"><span>Страна</span><span>Въезд для граждан РФ</span><span>Жизнь в месяц</span><span>Комната</span><span>Путей</span></div>`;
 
     const draw = () => {
@@ -41,7 +54,7 @@
         : sort === "free" ? b.visaFreeDays - a.visaFreeDays
         : sort === "name" ? a.name.localeCompare(b.name, "ru")
         : routesOf(b.cc).length - routesOf(a.cc).length);
-      $("countries").innerHTML = !d.countries.length ? T.REBUILD : list.length ? head + list.map(tile).join("")
+      $("countries").innerHTML = !d.countries.length ? T.REBUILD : list.length ? `<div class="ccards">${list.map(card).join("")}</div>`
         : `<p class="empty">Таких стран нет. Снимите одну из кнопок выше.</p>`;
     };
     $("closed").innerHTML = d.countries.filter(shut).map(shutTile).join("");

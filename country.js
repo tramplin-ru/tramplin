@@ -13,12 +13,12 @@
     $("country").innerHTML = `
       <div class="country-head ${esc(c.status)}">
         ${flag(c.cc, "big-fl")}
-        ${["am", "ge", "rs", "fr"].includes(c.cc) ? `<img class="c-art" src="img/c-${esc(c.cc)}.svg" alt="" width="400" height="200">` : ""}
         <div>
           <h1>${esc(c.name)}</h1>
           <p class="intro">${esc(c.about)}</p>
         </div>
       </div>
+      ${c.photo ? `<figure class="c-photo"><img src="${esc(c.photo.src)}" alt="${esc(c.name)}" width="1200" height="545" loading="lazy"><figcaption>Фото: <a href="${esc(c.photo.page)}" rel="noopener noreferrer" target="_blank">${esc(c.photo.author)}</a>, <a href="${esc(c.photo.licenseUrl)}" rel="noopener noreferrer" target="_blank">${esc(c.photo.license)}</a>, Wikimedia Commons, кадрировано</figcaption></figure>` : ""}
       <dl class="kv">
         <div><dt>Въезд для граждан РФ</dt><dd>${esc(c.entry)}</dd></div>
         <div><dt>Статус</dt><dd class="st ${esc(c.status)}">${STATUS[c.status]}</dd></div>

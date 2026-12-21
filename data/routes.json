@@ -730,7 +730,16 @@
         "Регистрация: первые 30 дней не нужна. Если остаётесь дольше — зарегистрируйтесь по месту пребывания до конца 30-го дня, по загранпаспорту. Без неё жить больше месяца нельзя."
       ],
       "groundEUR": 120,
-      "groundNote": "через Грузию: до Тбилиси, оттуда маршрутка или ночной поезд до Еревана. Для въезда в Грузию нужен загранпаспорт"
+      "groundNote": "через Грузию: до Тбилиси, оттуда маршрутка или ночной поезд до Еревана. Для въезда в Грузию нужен загранпаспорт",
+      "photo": {
+        "src": "img/foto/am.jpg",
+        "small": "img/foto/am-s.jpg",
+        "author": "Matthias Süßen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Yerevan_Armenia_msu-2018-2640.jpg",
+        "title": "Cathedral of Yerevan Armenia msu-2018-2640.jpg"
+      }
     },
     {
       "cc": "ge",
@@ -779,7 +788,16 @@
         "Карта банка: условия для россиян меняются, узнавайте в нескольких банках."
       ],
       "groundEUR": 80,
-      "groundNote": "поезд или автобус до Владикавказа, дальше через КПП Верхний Ларс. Зимой перевал иногда закрывают из-за погоды"
+      "groundNote": "поезд или автобус до Владикавказа, дальше через КПП Верхний Ларс. Зимой перевал иногда закрывают из-за погоды",
+      "photo": {
+        "src": "img/foto/ge.jpg",
+        "small": "img/foto/ge-s.jpg",
+        "author": "Alexey Komarov",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg",
+        "title": "View of Tbilisi from Tabori Church 2023-10-08-2.jpg"
+      }
     },
     {
       "cc": "rs",
@@ -826,7 +844,16 @@
         "SIM-карта: продают в салонах операторов по паспорту.",
         "В Белграде городской транспорт бесплатный с 2025 года.",
         "Начните учить сербский: он близок к русскому, и без него трудно работать."
-      ]
+      ],
+      "photo": {
+        "src": "img/foto/rs.jpg",
+        "small": "img/foto/rs-s.jpg",
+        "author": "Petko Zaric",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Guardian_of_the_city.jpg",
+        "title": "Guardian of the city.jpg"
+      }
     },
     {
       "cc": "lv",
@@ -1043,7 +1070,16 @@
         "С 2026 года Франция почти перестала выдавать россиянам временный документ APS вместо убежища: по данным inTransit, Париж не принимает такие заявления с 01.09.2026. Рассчитывайте сразу на убежище.",
         "Само по себе нежелание служить по обычному призыву убежищем не считается: суд CNDA признал право на защиту за тем, кого реально мобилизовали, и только при доказательствах.",
         "Мультивизы россиянам в ЕС с ноября 2025 не выдают."
-      ]
+      ],
+      "photo": {
+        "src": "img/foto/fr.jpg",
+        "small": "img/foto/fr-s.jpg",
+        "author": "Kainet",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_HDR_2007.jpg",
+        "title": "Arc de Triomphe HDR 2007.jpg"
+      }
     }
   ],
   "urgent": {
