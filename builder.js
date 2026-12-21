@@ -114,11 +114,19 @@
         <span class="blk-add">${plans.length === 1 ? `<button type="button" data-add="0">+ В план</button>` : plans.map((_, i) => `<button type="button" data-add="${i}" aria-label="Добавить «${esc(b.title)}» в ${esc(plans[i].name)}">+ ${LETTERS[i]}</button>`).join("")}</span>
       </li>`;
     }
+    // Сколько карточка добавляет к сумме: второй путь в той же стране не платит за переезд ещё раз
+    function extra(p, id) {
+      const b = blocks.get(id);
+      if (b.kind === "prep") return b.eur;
+      const same = [...p.steps[1], ...p.steps[2]].map((x) => blocks.get(x)).filter((x) => x.cc === b.cc);
+      const top = same.reduce((m, x) => (x.eur > m.eur ? x : m), same[0]);
+      return top.id === b.id ? b.eur : 0;
+    }
     function chip(b, pi) {
       const c = b.cc ? country(d, b.cc) : null;
       const meta = b.kind === "prep"
         ? `${b.rub ? `${b.rub.toLocaleString("ru-RU")} ₽` : "бесплатно"} · ${b.days[0] === b.days[1] ? "" : b.days[0] + "–"}${days(b.days[1])}`
-        : `на старт ~${eur(b.eur)}`;
+        : extra(plans[pi], b.id) ? `на старт ~${eur(b.eur)}` : "+0 € — переезд уже учтён в шаге 2";
       const more = b.kind === "prep"
         ? `${esc(b.what)}${b.hidden?.length ? `<br>Неочевидное: ${b.hidden.map(esc).join("; ")}.` : ""}${b.source ? ` <a href="${esc(b.source.url)}" rel="noopener noreferrer" target="_blank">${esc(b.source.title)}</a>` : ""}`
         : `${b.hidden.length ? `В том числе: ${b.hidden.map(([t, v]) => `${esc(t)} ~${v}`).join(", ")}. ` : ""}${esc(b.what)} <a href="strana.html?c=${esc(b.cc)}">Подробнее</a>`;
@@ -141,7 +149,7 @@
           <p class="sum-big">${eur(k.total)} <small>≈ ${Math.round((k.total * rate) / 1000).toLocaleString("ru-RU")} тыс. ₽</small></p>
           <ul class="sum-l">
             ${k.prep.length ? `<li><span>Документы в России</span><b>${k.prepRUB.toLocaleString("ru-RU")} ₽</b></li>` : ""}
-            ${k.moveEUR ? `<li><span>Переезд и первые месяцы</span><b>${eur(k.moveEUR)}</b></li>` : ""}
+            ${[...p.steps[1], ...p.steps[2]].map((id) => { const x = extra(p, id); return `<li><span>${esc(blocks.get(id).title)}</span><b>${x ? eur(x) : "уже учтено"}</b></li>`; }).join("")}
             ${k.reserve ? `<li class="res"><span>Не в сумме: запас на билет обратно</span><b>${eur(k.reserve)}</b></li>` : ""}
             <li><span>Выехать можно</span><b>${when(k)}</b></li>
             <li><span>Риск</span><b class="risk ${rc}">${rl}</b></li>
@@ -173,10 +181,10 @@
           <ul>${list.map(paletteItem).join("") || `<li class="slot-e">${kind === "next" ? "Пока проверен только один такой путь — добавляем по мере проверки." : "Скоро."}</li>`}</ul></div>`;
       }).join("");
       $("b-lanes").style.setProperty("--n", plans.length);
-      $("b-lanes").innerHTML = plans.map(lane).join("");
-      $("b-more").hidden = plans.length >= 3;
-      $("b-more").textContent = plans.length === 1 ? "+ Сравнить с другим планом" : `+ Добавить план ${LETTERS[plans.length] || ""}`;
+      $("b-lanes").innerHTML = plans.map(lane).join("") + (plans.length < 3 ? `<button type="button" class="lane-ghost noprint" data-more>${plans.length === 1 ? "+ Сравнить с другим планом" : `+ План ${LETTERS[plans.length]}`}<small>Соберите вариант рядом и сравните деньги, сроки и риски</small></button>` : "");
+      $("b-lanes").style.setProperty("--n", Math.min(plans.length + 1, 3));
       $("b-demo").hidden = !demo;
+      $("b-example").style.display = $("b-reset").style.display = demo ? "none" : "";
       $("b-cmp").innerHTML = compare();
       $("b-zg").checked = haveZagran;
       const sum = plans.map((p) => `${p.name}: ${eur(calc(p).total)}`).join(", ");
@@ -190,10 +198,10 @@
       const a = t.closest("[data-add]");
       if (a) { add(+a.dataset.add, a.closest("[data-id]").dataset.id); update(); return; }
       if (t.closest("[data-del]")) { const c = t.closest(".chip"); remove(+c.dataset.plan, c.dataset.id); update(); return; }
+      if (t.closest("[data-more]") && plans.length < 3) { plans.push(blank(plans.length)); update(); return; }
       const dp = t.closest("[data-drop-plan]");
       if (dp) { plans.splice(+dp.dataset.dropPlan, 1); update(); return; }
     });
-    $("b-more").addEventListener("click", () => { if (plans.length < 3) { plans.push(blank(plans.length)); update(); } });
     $("b-zg").addEventListener("change", () => { haveZagran = $("b-zg").checked; update(); });
     $("b-lanes").addEventListener("change", (ev) => {
       if (!ev.target.classList.contains("lane-n")) return;
