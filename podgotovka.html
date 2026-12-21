@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612211950">
+  <link rel="stylesheet" href="style.css?v=202612212035">
 </head>
 <body data-page="prep">
   <header id="bar" class="top band"></header>
@@ -38,11 +38,22 @@
     <h1>План подготовки</h1>
     <p class="intro">Когда денег мало, главный ресурс — время до отъезда. Многое проще и дешевле сделать дома. Отмечайте сделанное: отметки живут только в ссылке.</p>
     <p class="warn17"><b>Если вам 17.</b> До 18 лет для выезда без родителей нужно нотариальное согласие одного из них, а за границей без взрослого почти невозможно снять жильё, открыть счёт и подписать договор. Большинство программ принимают с 18.</p>
+    <div class="ztabs" id="pptabs" role="tablist" aria-label="Разделы плана">
+      <button type="button" role="tab" data-p="pp-plan">По месяцам</button>
+      <button type="button" role="tab" data-p="pp-home">Семья и документы</button>
+      <button type="button" role="tab" data-p="pp-life">Быт и первые деньги</button>
+      <button type="button" role="tab" data-p="pp-warn">На что не соглашаться</button>
+    </div>
+    <section class="tab-p" id="pp-plan" role="tabpanel">
     <div id="phases"></div>
+    </section>
+    <section class="tab-p" id="pp-home" role="tabpanel" hidden>
     <h2>Разговор с родителями</h2>
     <ol id="parents" class="nums-list small-nums"></ol>
     <h2>Что оставить дома: доверенности</h2>
     <ol id="poa" class="nums-list small-nums"></ol>
+    </section>
+    <section class="tab-p" id="pp-life" role="tabpanel" hidden>
     <h2>Быт на месте, о котором не думают заранее</h2>
     <ol id="life" class="nums-list small-nums"></ol>
     <h2>Первый раз живёте отдельно</h2>
@@ -50,9 +61,12 @@
     <p><a class="btn2" href="shablony.html">Шаблоны писем и мотивационного письма →</a></p>
     <h2>Первый легальный доход</h2>
     <ol id="income" class="nums-list small-nums"></ol>
+    </section>
+    <section class="tab-p" id="pp-warn" role="tabpanel" hidden>
     <section class="scam">
       <h2>На это не соглашайтесь ни при каких условиях</h2>
       <ul id="redflags"></ul>
+    </section>
     </section>
     <h2>Истории</h2>
     <p>Мы не выдумываем истории. Уехали по одному из путей или попробовали и вернулись? Расскажите, сколько потратили и что пошло не так — анонимно, без имён и фото. <a href="https://github.com/tramplin-ru/tramplin/issues/new?title=%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F" rel="noopener noreferrer" target="_blank">Прислать историю</a>.</p>
@@ -68,8 +82,8 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612211950"></script>
-  <script src="search.js?v=202612211950"></script>
-  <script src="prep.js?v=202612211950"></script>
+  <script src="common.js?v=202612212035"></script>
+  <script src="search.js?v=202612212035"></script>
+  <script src="prep.js?v=202612212035"></script>
 </body>
 </html>

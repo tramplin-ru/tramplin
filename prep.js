@@ -11,5 +11,6 @@
     $("adult").innerHTML = li(p.adult);
     $("income").innerHTML = p.income.map(([t, x]) => `<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("");
     $("redflags").innerHTML = p.redFlags.map((x) => `<li>${esc(x)}</li>`).join("");
+    T.tabs("pptabs");
   });
 }

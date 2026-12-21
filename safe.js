@@ -27,5 +27,6 @@
       <p>${esc(o.what)}</p>${o.note ? `<p class="small">${esc(o.note)}</p>` : ""}
       ${o.url ? `<p><a href="${esc(o.url)}" rel="noopener noreferrer" target="_blank">${esc(o.urlTitle || o.url)} →</a></p>` : `<p class="small">Официальную ссылку добавим после проверки.</p>`}</div>`).join("");
     $("s-lists").innerHTML = s.lists.map((l) => `<section class="phase"><h2>${esc(l.title)}</h2>${l.intro ? `<p>${esc(l.intro)}</p>` : ""}${plan(l.id, l.steps, "Чек-лист")}</section>`).join("");
+    T.tabs("sbtabs");
   });
 }

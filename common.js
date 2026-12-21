@@ -140,6 +140,42 @@ window.T = (() => {
     apply();
   }
 
+  // Вкладки на странице: [data-p] в панели переключают <section class="tab-p">.
+  // Якорь на панель или на что-то внутри неё (#if-wrong) открывает нужную вкладку.
+  function tabs(barId) {
+    const bar = document.getElementById(barId); if (!bar) return;
+    const btns = [...bar.querySelectorAll("[data-p]")];
+    const panels = btns.map((b) => document.getElementById(b.dataset.p)).filter(Boolean);
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const show = (id, scroll) => {
+      panels.forEach((p) => { p.hidden = p.id !== id; });
+      btns.forEach((b) => { b.setAttribute(b.getAttribute("role") === "tab" ? "aria-selected" : "aria-current", b.dataset.p === id); });
+      if (scroll) (bar.dataset.scroll ? document.getElementById(id) : bar).scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+    };
+    const fromHash = () => {
+      const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const p = el && panels.find((x) => x === el || x.contains(el));
+      if (!p) return false;
+      show(p.id);
+      requestAnimationFrame(() => (p === el ? bar : el).scrollIntoView({ block: "start" }));
+      return true;
+    };
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-p]"); if (!b) return;
+      e.preventDefault();
+      show(b.dataset.p, true);
+      history.replaceState(null, "", "#" + b.dataset.p);
+    });
+    bar.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const i = btns.indexOf(document.activeElement); if (i < 0) return;
+      const n = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
+      n.focus(); n.click();
+    });
+    addEventListener("hashchange", fromHash);
+    if (!fromHash()) show(panels[0].id);
+  }
+
   // Уходит на нейтральную страницу и заменяет запись в истории вкладки, чтобы «Назад» не вернул сюда.
   // Заодно стирает то немногое, что сайт хранит в браузере: тему и офлайн-копию.
   function quickExit() {
@@ -343,5 +379,5 @@ window.T = (() => {
 
   chrome();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-  return { $, esc, riskNotes, riskChips, riskBlock, LEVEL, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, card, board, gloss, STATUS };
+  return { $, esc, tabs, riskNotes, riskChips, riskBlock, LEVEL, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, card, board, gloss, STATUS };
 })();

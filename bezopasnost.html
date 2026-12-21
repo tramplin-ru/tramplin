@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612211950">
+  <link rel="stylesheet" href="style.css?v=202612212035">
 </head>
 <body data-page="urgent">
   <header id="bar" class="top band"></header>
@@ -40,32 +40,41 @@
     <p class="intro">Для тех, кто не может рассчитывать на помощь семьи или кому дома опасно. Здесь — как спокойно и заранее собрать документы, деньги и связь, чтобы уйти в безопасное место, а потом спланировать переезд.</p>
     <p class="warn17"><b>Если опасность прямо сейчас — звоните 112.</b> Звонок бесплатный, с любого телефона.</p>
     <div class="safe-help" id="s-help"></div>
-    <nav class="toc-c" aria-label="Разделы страницы"><div class="sit-grid">
-        <a class="sit-c warm" href="#pomosh"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 13.5c-2-1.4-3.3-2.5-3.3-3.9 0-1 .8-1.7 1.7-1.7.7 0 1.2.4 1.6.9.4-.5.9-.9 1.6-.9.9 0 1.7.7 1.7 1.7 0 1.4-1.3 2.5-3.3 3.9z"/></svg><b>Кто помогает</b><span>Бесплатные консультации и эвакуация</span></a>
-        <a class="sit-c" href="#vyhod"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><b>Быстрый выход</b><span>Одна кнопка — и на экране нейтральный сайт</span></a>
-        <a class="sit-c" href="#sledy"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg><b>Как не оставить следов</b><span>Телефон, браузер, переписка</span></a>
-        <a class="sit-c" href="#s-lists"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><b>Уйти за 15 минут</b><span>Что взять с собой: чек-лист</span></a>
-        <a class="sit-c" href="#riski"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><b>Армия, преследование, ЛГБТ+</b><span>Риски по странам</span></a>
-        <a class="sit-c" href="#do18"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg><b>Если меньше 18</b><span>Права, согласие родителей, кому звонить</span></a>
+    <nav class="toc-c" id="sbtabs" data-scroll="1" aria-label="Разделы страницы"><div class="sit-grid">
+        <a class="sit-c warm" href="#pomosh" data-p="sb-help"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 13.5c-2-1.4-3.3-2.5-3.3-3.9 0-1 .8-1.7 1.7-1.7.7 0 1.2.4 1.6.9.4-.5.9-.9 1.6-.9.9 0 1.7.7 1.7 1.7 0 1.4-1.3 2.5-3.3 3.9z"/></svg><b>Кто помогает</b><span>Бесплатные консультации и эвакуация</span></a>
+        <a class="sit-c" href="#vyhod" data-p="sb-trace"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><b>Быстрый выход</b><span>Одна кнопка — и на экране нейтральный сайт</span></a>
+        <a class="sit-c" href="#sledy" data-p="sb-trace"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg><b>Как не оставить следов</b><span>Телефон, браузер, переписка</span></a>
+        <a class="sit-c" href="#s-lists" data-p="sb-go"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><b>Уйти за 15 минут</b><span>Что взять с собой: чек-лист</span></a>
+        <a class="sit-c" href="#riski" data-p="sb-risk"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><b>Армия, преследование, ЛГБТ+</b><span>Риски по странам</span></a>
+        <a class="sit-c" href="#do18" data-p="sb-minor"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg><b>Если меньше 18</b><span>Права, согласие родителей, кому звонить</span></a>
       </div></nav>
+    <section class="tab-p" id="sb-help">
     <h2 id="pomosh">Кто помогает</h2>
     <p>Независимые проекты, которые консультируют бесплатно. Мы не связаны с ними и не передаём им ваши данные.</p>
     <div class="org-f" id="s-orgf" role="group" aria-label="Показать организации"></div>
     <div class="orgs" id="s-orgs"></div>
     <p class="small">* Внесено Минюстом РФ в реестр иностранных агентов. Обратиться за консультацией к иноагенту законом не запрещено, но учитывайте это, если остаётесь в России: пишите с отдельного аккаунта и не храните переписку на общем устройстве. Статусы проверены 21.12.2026 по открытым источникам, реестры меняются.</p>
+    </section>
+    <section class="tab-p" id="sb-trace" hidden>
     <h2 id="vyhod">Быстрый выход</h2>
     <p>Кнопка «Быстрый выход» в правом нижнем углу и клавиша <kbd>Esc</kbd> мгновенно открывают нейтральную страницу с рецептами. Кнопка «Назад» в эту вкладку уже не вернёт, а сайт сотрёт то немногое, что хранил в браузере: выбранную тему и офлайн-копию.</p>
     <p><b>Общую историю браузера кнопка стереть не может.</b> Если кто-то может посмотреть ваш телефон или компьютер, открывайте Трамплин в режиме инкогнито: тогда история не сохранится совсем.</p>
     <h2 id="sledy">Как не оставить следов</h2>
     <ol id="s-trace" class="nums-list small-nums"></ol>
+    </section>
+    <section class="tab-p" id="sb-go" hidden>
     <div id="s-lists"></div>
+    </section>
+    <section class="tab-p" id="sb-risk" hidden>
     <h2 id="riski">Особые риски: армия, преследование, ЛГБТ</h2>
     <p>Только факты и законные способы. Отметьте риски в <a href="./">подборе</a> или в <a href="marshrut.html">своём маршруте</a> — мы покажем их рядом с каждой страной.</p>
     <div id="s-risks"></div>
+    </section>
+    <section class="tab-p" id="sb-minor" hidden>
     <h2 id="do18">Если вам меньше 18</h2>
     <p>Уехать за границу одному без нотариального согласия родителя нельзя. Но помощь есть и внутри страны.</p>
     <ol id="s-minor" class="nums-list small-nums"></ol>
-    <h2>Что дальше</h2>
+    </section>
     <nav class="next-c" aria-label="Что дальше">
       <h2 class="sec-h">Что дальше</h2>
       <div class="sit-grid auto">
@@ -78,8 +87,8 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612211950"></script>
-  <script src="search.js?v=202612211950"></script>
-  <script src="safe.js?v=202612211950"></script>
+  <script src="common.js?v=202612212035"></script>
+  <script src="search.js?v=202612212035"></script>
+  <script src="safe.js?v=202612212035"></script>
 </body>
 </html>

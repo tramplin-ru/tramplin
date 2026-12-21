@@ -29,7 +29,7 @@
       return off === 0 ? out : flat; // не замкнулось (Антарктида) — оставляем как есть
     };
     const south = (flat) => { for (let i = 1; i < flat.length; i += 2) if (flat[i] > -55) return false; return true; };
-    const shapes = world.map((w) => ({ cc: w.c, iso: w.i, rings: w.r.filter((f) => !south(f)).map(unwrap) })).filter((s) => s.rings.length);
+    const shapes = world.map((w) => ({ cc: w.c || (byCc[w.i] ? w.i : ""), iso: w.i, rings: w.r.filter((f) => !south(f)).map(unwrap) })).filter((s) => s.rings.length);
 
     // Центр страны: среднее по точкам самого большого кольца
     const centers = {};
