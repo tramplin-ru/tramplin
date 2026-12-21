@@ -15,6 +15,8 @@
       save: Number($("save").value) || 0,
       income: Number($("income").value) || 0,
       edu: $("edu").value,
+      zagran: $("zagran").value,
+      urgent: $("urgent").checked,
       langs,
     };
   }
@@ -25,7 +27,7 @@
     scholarship: ["scholarship"], volunteer: ["volunteer", "nomad"],
   };
   const EN_HINT = {
-    A0: "Учить придётся с нуля, это нормально.",
+    A0: "Учить придётся с нуля, это нормально. Пока проще там, где понимают русский.",
     A1: "Знаете отдельные слова и фразы.",
     A2: "Объяснитесь в магазине и в простом разговоре.",
     B1: "Поддержите разговор и поймёте простой текст.",
@@ -41,8 +43,13 @@
     volunteer: "Проект на 2–12 месяцев с жильём и карманными.",
     work: "Работа по договору в ЕАЭС и au pair.",
   };
+  const ZAGRAN_HINT = {
+    yes: "Многим странам нужен паспорт, который действует ещё полгода после въезда.",
+    short: "Проверьте требования страны к сроку паспорта. Новый оформляют до 1 месяца.",
+    no: "Без него — только туда, куда пускают по внутреннему. Оформление до 1 месяца по прописке.",
+  };
   // Ответы хранятся только в адресе после #: браузер не отправляет эту часть на сервер
-  const FIELDS = ["age", "savings", "en", "goal", "save", "income", "edu"];
+  const FIELDS = ["age", "savings", "en", "zagran", "goal", "save", "income", "edu"];
   function toHash() {
     const q = new URLSearchParams();
     const done = new URLSearchParams(location.hash.slice(1)).get("done"); // отметки плана не теряем
@@ -50,6 +57,7 @@
     q.set("langs", [...document.querySelectorAll(".langs input:checked")].map((i) => i.value).join("."));
     if ($("onlyEnRu").checked) q.set("enru", "1");
     if ($("ground").checked) q.set("ground", "1");
+    if ($("urgent").checked) q.set("urgent", "1");
     if (done) q.set("done", done);
     history.replaceState(null, "", "#" + q);
   }
@@ -61,6 +69,7 @@
     for (const i of document.querySelectorAll(".langs input")) i.checked = langs.includes(i.value);
     $("onlyEnRu").checked = q.get("enru") === "1";
     $("ground").checked = q.get("ground") === "1";
+    $("urgent").checked = q.get("urgent") === "1";
     if ([...$("form").querySelectorAll("#save,#income,.langs input:not(#ru),#onlyEnRu")].some((i) => i.type === "checkbox" ? i.checked : i.value !== i.defaultValue)) $("form").querySelector(".more").open = true;
   }
   fromHash();
@@ -70,12 +79,20 @@
     const p = readProfile();
     $("en-hint").textContent = EN_HINT[$("en").value] || "";
     $("goal-hint").textContent = GOAL_HINT[$("goal").value] || "";
+    $("zagran-hint").textContent = ZAGRAN_HINT[$("zagran").value] || "";
     const enRu = (r) => r.languages.every((l) => l.lang === "en" || l.lang === "ru");
-    const all = d.routes.filter((r) => p.types.includes(r.type) && (!p.onlyEnRu || enRu(r))).map((r) => evaluate(byLand(d, r, p), p));
+    // Срочный режим: только то, куда можно выехать в любой день, без приёмных кампаний и долгих оформлений
+    const FAST = ["live", "nomad", "work"];
+    const doc = (r) => T.country(d, r.cc)?.doc || "foreign";
+    let all = d.routes.filter((r) => p.types.includes(r.type) && (!p.onlyEnRu || enRu(r)) && (!p.urgent || FAST.includes(r.type)))
+      .map((r) => evaluate(byLand(d, { ...r, doc: doc(r) }, p), p));
+    if (p.urgent) tab = "now";
+    $("tabs").style.display = p.urgent ? "none" : "";
+    $("results").classList.toggle("urgent-on", p.urgent);
     const save = d.countries.filter((c) => c.groundEUR && c.flightEUR).map((c) => c.flightEUR - c.groundEUR);
     if (save.length) $("ground-txt").textContent = `Еду по земле (дешевле на ${Math.min(...save) === Math.max(...save) ? "" : Math.min(...save) + "–"}${Math.max(...save)} €)`;
     const groups = {
-      now: ["Можно сейчас", all.filter((e) => e.ready).sort((a, b) => a.r.startEUR - b.r.startEUR)],
+      now: ["Можно сейчас", all.filter((e) => e.ready).sort((a, b) => (p.urgent ? (a.r.doc === "internal" ? 0 : 1) - (b.r.doc === "internal" ? 0 : 1) : 0) || a.r.startEUR - b.r.startEUR)],
       soon: ["Через год", all.filter((e) => !e.ready && !e.fatal && e.months <= 12).sort((a, b) => a.months - b.months)],
       far: ["Позже", all.filter((e) => !e.ready && !e.fatal && e.months > 12).sort((a, b) => a.months - b.months)],
     };
@@ -84,7 +101,9 @@
     const list = groups[tab][1];
     const minor = readProfile().age < 18 ? `<p class="warn17"><b>Вам меньше 18.</b> Для выезда без родителей нужно нотариальное согласие одного из них, а снять жильё, открыть счёт или подписать договор за границей без взрослого почти невозможно. Большинство путей откроются с 18 — <a href="podgotovka.html">используйте время на подготовку</a>.</p>` : "";
     if (!d.routes.length) { $("results").innerHTML = T.REBUILD; return; }
-    $("results").innerHTML = minor + (list.length
+    const urg = p.urgent ? `<div class="urgent-box"><p><b>Срочный режим.</b> Показываем только то, куда можно выехать в любой день: без виз, приёмных кампаний и ожидания стипендий. ${p.zagran === "no" ? "Сначала — страны, куда пускают по внутреннему паспорту. " : ""}Перед выездом проверьте, нет ли у вас ограничений на выезд из России, например из-за долгов у приставов, — это видно на Госуслугах.</p>
+      <p><a class="btn2 hot" href="srochno.html">Куда уехать завтра и что взять →</a> <a class="btn2" href="bezopasnost.html">Если дома небезопасно: подготовка и помощь →</a></p></div>` : "";
+    $("results").innerHTML = minor + urg + (list.length
       ? T.board(d, list) + (tab === "now" ? almost(all, groups) : "")
       : emptyState(d, groups, all));
   }
@@ -145,10 +164,20 @@
     const nc = new Set(d.routes.map((r) => r.cc).filter((c) => c !== "eu")).size;
     $("stats").innerHTML = !d.routes.length ? ["база обновляется: добавляем только проверенное", `обновлено <b>${date(d.meta.updated)}</b>`].map((x) => `<li>${x}</li>`).join("") : [`<a href="istochniki.html"><b>${d.routes.length}</b> ${plural(d.routes.length, "путь", "пути", "путей")} с источниками</a>`, `<b>${nc}</b> ${plural(nc, "страна", "страны", "стран")}${d.routes.some((r) => r.cc === "eu") ? " и ЕС" : ""}`, "база пополняется: только проверенное", `проверено <b>${date(d.meta.updated)}</b>`].map((x) => `<li>${x}</li>`).join("");
     const upd = () => { render(d); toHash(); links(); };
+    document.querySelector(".quick-sum").addEventListener("click", (ev) => {
+      const b = ev.target.closest("button[data-sum]");
+      if (!b) return;
+      $("savings").value = b.dataset.sum;
+      upd();
+    });
     const links = () => {
       document.querySelectorAll('a[href^="raschet.html"]').forEach((l) => { l.href = `raschet.html?sav=${encodeURIComponent($("savings").value)}${$("ground").checked ? "&way=ground" : ""}`; });
+      // В конструктор уходят пути, которые подходят сейчас: первый — во вход, работа и учёба — в «дальше»
+      const ok = all().filter((e) => e.ready).map((e) => e.r.id);
+      $("to-builder").href = "marshrut.html" + (ok.length ? "#add=" + ok.slice(0, 3).join(".") : "");
       $("tg").href = "https://t.me/share/url?" + new URLSearchParams({ url: location.href, text: "Посмотри, куда можно уехать учиться без денег и связей. Посчитал на Трамплине" });
     };
+    const all = () => { const p = readProfile(); return d.routes.map((r) => evaluate({ ...r, doc: T.country(d, r.cc)?.doc || "foreign" }, p)); };
     links();
     $("form").addEventListener("input", upd);
     $("form").addEventListener("change", upd);

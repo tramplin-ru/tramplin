@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мой маршрут — Трамплин</title>
+  <!-- og -->
+  <link rel="canonical" href="https://tramplin-ru.github.io/tramplin/marshrut.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Трамплин">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Мой маршрут — Трамплин">
+  <meta property="og:description" content="Соберите маршрут переезда из шагов: подготовка в России, точка входа, легализация. Сравните 2–3 плана по деньгам, срокам и рискам.">
+  <meta property="og:url" content="https://tramplin-ru.github.io/tramplin/marshrut.html">
+  <meta property="og:image" content="https://tramplin-ru.github.io/tramplin/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /og -->
+  <meta name="description" content="Соберите маршрут переезда из шагов: подготовка в России, точка входа, легализация. Сравните 2–3 плана по деньгам, срокам и рискам.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffd43b' stroke='%23161616' stroke-width='3'/%3E%3Cpath d='M7 23h9l9-12' stroke='%23161616' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    { const d = document.documentElement, t = localStorage.getItem("theme");
+      if (t) d.dataset.theme = t;
+      if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) d.classList.add("is-dark"); }
+  </script>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ffd400">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=202612211546">
+</head>
+<body data-page="builder">
+  <header id="bar" class="top band"></header>
+
+  <main class="band page builder">
+    <h1>Мой маршрут</h1>
+    <p class="intro">Соберите переезд из карточек — деньги, сроки и риски посчитаются сами.</p>
+    <p class="b-demo" id="b-demo" hidden><span><b>Это пример.</b> Поменяйте карточки или начните с нуля.</span><button type="button" class="btn2 hot" id="b-clear">Очистить и собрать свой</button></p>
+    <p class="b-bar noprint">
+      <label class="toggle"><input type="checkbox" id="b-zg"><span></span>У меня уже есть загранпаспорт</label>
+      <button type="button" class="btn2 quiet" id="b-example">Пример</button>
+      <button type="button" class="btn2 quiet" id="b-reset">Начать заново</button>
+    </p>
+    <div class="b-wrap">
+      <aside class="b-pal noprint" id="b-pal" aria-label="Блоки для маршрута"></aside>
+      <div>
+        <div class="b-lanes" id="b-lanes"></div>
+        <p class="noprint"><button type="button" class="btn2 quiet" id="b-more"></button></p>
+      </div>
+    </div>
+    <div id="b-cmp"></div>
+    <p class="share noprint"><button type="button" id="b-copy" class="btn2 main"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Скопировать ссылку на план</button><a class="btn2" id="b-tg" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 7 3-4 5 4z M9 13l8-6"/></svg>Отправить в Telegram</a><button type="button" class="btn2 quiet" onclick="print()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Сохранить в PDF</button><span class="small" id="b-note">План хранится только в ссылке — отправьте её тем, кому доверяете.</span></p>
+    <p class="small note">Суммы — ориентиры из карточек путей; два пути в одной стране не складываются. До 18 лет для выезда без родителей нужно нотариальное согласие.</p>
+  </main>
+
+  <footer id="foot" class="band foot"></footer>
+
+  <script src="common.js?v=202612211546"></script>
+  <script src="builder.js?v=202612211546"></script>
+</body>
+</html>

@@ -15,6 +15,7 @@ window.T = (() => {
   const monthOf = (iso) => { const [y, m] = String(iso).split("-"); return m ? `${MONTHS[+m - 1]} ${y}` : ""; };
   const PAGES = [
     ["index", "./", "Подбор"],
+    ["builder", "marshrut.html", "Мой маршрут"],
     ["countries", "strany.html", "Страны"],
     ["calc", "raschet.html", "Расчёт"],
     ["prep", "podgotovka.html", "Подготовка"],
@@ -63,6 +64,8 @@ window.T = (() => {
     "zhilyo.html": '<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
     "sravnit.html": '<path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6h6zM18 8l-3 6h6z"/>',
     "istochniki.html": '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h6"/>',
+    "marshrut.html": '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h8a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8"/>',
+    "bezopasnost.html": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
     "o-proekte.html": '<path d="M5 18h7l7-10"/><rect x="3" y="3" width="18" height="18" rx="5"/>',
   };
   function chrome() {
@@ -75,7 +78,7 @@ window.T = (() => {
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       </button>`;
-    const FOOT_NAV = [["./", "Подбор путей"], ["strany.html", "Все страны"], ["raschet.html", "Калькулятор переезда"], ["podgotovka.html", "План подготовки"], ["shablony.html", "Шаблоны писем"], ["kochevaya.html", "Кочевая жизнь"], ["srochno.html", "Уехать срочно"], ["zhilyo.html", "Где жить дёшево"], ["sravnit.html", "Сравнить страны"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]];
+    const FOOT_NAV = [["./", "Подбор путей"], ["marshrut.html", "Собрать маршрут"], ["strany.html", "Все страны"], ["raschet.html", "Калькулятор переезда"], ["podgotovka.html", "План подготовки"], ["shablony.html", "Шаблоны писем"], ["kochevaya.html", "Кочевая жизнь"], ["srochno.html", "Уехать срочно"], ["bezopasnost.html", "Если дома небезопасно"], ["zhilyo.html", "Где жить дёшево"], ["sravnit.html", "Сравнить страны"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]];
     $("foot").innerHTML = `
       <div class="f-cols">
         <div><a class="logo" href="./">${logo}</a>
@@ -91,6 +94,11 @@ window.T = (() => {
         <a href="https://github.com/tramplin-ru/tramplin/issues/new" rel="noopener noreferrer" target="_blank">Сообщить об ошибке или предложить путь</a>
         <a href="${COMPANIONS}" rel="noopener noreferrer" target="_blank">Спросить в чате</a>
       </div>`;
+
+    // Быстрый выход: кнопка в углу и клавиша Esc
+    document.body.insertAdjacentHTML("beforeend", `<button type="button" class="qexit noprint" id="qexit" title="Мгновенно уйти на нейтральный сайт. Клавиша Esc">Быстрый выход <kbd>Esc</kbd></button>`);
+    $("qexit").addEventListener("click", quickExit);
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !document.body.classList.contains("dragging")) quickExit(); });
 
     const file = location.pathname.split("/").pop() || "index.html";
     const h1 = document.querySelector("main.page > h1");
@@ -111,6 +119,16 @@ window.T = (() => {
     });
     media.addEventListener("change", apply);
     apply();
+  }
+
+  // Уходит на нейтральную страницу и заменяет запись в истории вкладки, чтобы «Назад» не вернул сюда.
+  // Заодно стирает то немногое, что сайт хранит в браузере: тему и офлайн-копию.
+  function quickExit() {
+    document.documentElement.style.visibility = "hidden";
+    try { localStorage.clear(); sessionStorage.clear(); } catch {}
+    try { caches.keys().then((ks) => ks.forEach((k) => caches.delete(k))); } catch {}
+    try { navigator.serviceWorker?.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())); } catch {}
+    location.replace("https://ya.ru/search/?text=" + encodeURIComponent("рецепт сырников"));
   }
 
   let cache = null;
@@ -146,6 +164,10 @@ window.T = (() => {
         out.push({ months: m, pct: have / need, text: `${n[0].toUpperCase() + n.slice(1)} до ${req.level}: около ${months(m)}` });
       }
     }
+    // Загранпаспорт: p.zagran = yes | no | short; r.doc берётся из страны
+    if (p.zagran === "no" && r.doc === "foreign") out.push({ months: 1, text: "Оформить загранпаспорт: до 1 месяца по месту жительства, до 3 — не по месту жительства" });
+    else if (p.zagran === "no") out.push({ soft: true, text: "Въехать можно и по внутреннему паспорту, но для банка, регистрации и продления нужен загранпаспорт — оформляйте сразу" });
+    if (p.zagran === "short") out.push({ soft: true, text: "Паспорт скоро истекает: проверьте на сайте посольства, сколько он должен действовать после въезда" });
     const EDU = { nine: 0, school: 1, college: 1, uni: 2, bachelor: 3 };
     if (r.edu && (EDU[p.edu] ?? 0) < EDU[r.edu]) out.push({ months: 12, text: r.eduNote });
     const gap = r.startEUR - p.savings;
@@ -245,7 +267,7 @@ window.T = (() => {
       <div class="r-body">
         <p class="brief">${esc(brief)}</p>
         ${r.noBlock ? `<p class="noblock">Блок-счёт и справка о крупной сумме на счёте не нужны.</p>` : ""}
-        ${r.type === "scholarship" ? `<p class="tip-in"><b>Когда начинать.</b> На стипендии подаются за 8–10 месяцев до учёбы, апостиль на аттестат в России делают до 45 рабочих дней. <a href="podgotovka.html">План подготовки по месяцам →</a></p>` : ""}
+        ${r.type === "scholarship" ? `<p class="tip-in"><b>Когда начинать.</b> На стипендии подаются за 8–10 месяцев до учёбы, апостиль на аттестат в России делают от 5 до 25 рабочих дней. <a href="podgotovka.html">План подготовки по месяцам →</a></p>` : ""}
         ${hard.length ? `<p class="gap"><b>Не хватает:</b> ${hard.map((x) => esc(x.text.charAt(0).toLowerCase() + x.text.slice(1))).join("; ")}</p>` : ""}
         ${r.selection ? `<p><b>Что смотрят при отборе.</b> ${gloss(esc(r.selection))}</p>` : ""}
         <ul>${r.facts.map((f) => `<li>${gloss(esc(f))}</li>`).join("")}</ul>
@@ -254,7 +276,7 @@ window.T = (() => {
         ${r.support ? `<p class="sup-line"><b>Вы не один.</b> ${esc(r.support)}</p>` : ""}
         ${plan(r.id, r.steps, "Что сделать")}
         <p class="checked"><b>${esc(CONF[r.confidence] || "Проверено")} · ${esc(monthOf(r.checked))}</b> · <a href="https://github.com/tramplin-ru/tramplin/issues/new?title=${encodeURIComponent("Изменились правила: " + r.title)}" rel="noopener noreferrer" target="_blank">Сообщить, если правила изменились</a></p>
-        <p class="small">Источники: ${src}. ${c ? `<a href="strana.html?c=${esc(r.cc)}">Всё про страну ${esc(c.name)}</a>` : ""}</p>
+        <p class="small">Источники: ${src}. ${c ? `<a href="strana.html?c=${esc(r.cc)}">Всё про страну ${esc(c.name)}</a> · ` : ""}<a href="marshrut.html#add=${esc(r.id)}">Добавить в мой маршрут</a></p>
       </div>
     </details>`;
   }

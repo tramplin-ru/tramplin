@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ffd400">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612182232">
+  <link rel="stylesheet" href="style.css?v=202612211546">
 </head>
 <body data-page="index">
   <header id="bar" class="top band"></header>
@@ -38,7 +38,7 @@
       <h1>Ни денег, ни связей? <mark>Не проблема.</mark></h1>
       <p class="lead"><b>Гайд для граждан России 17–25 лет.</b> Ответьте на 4 вопроса, и мы покажем, куда реально уехать жить или учиться без денег и поддержки.</p>
       <ul class="facts" id="stats"></ul>
-      <div class="cta"><a class="btn2 hot" href="srochno.html">Уехать завтра: куда без визы →</a><a class="btn2" href="strany.html">Все страны →</a></div>
+      <div class="cta"><a class="btn2 hot" href="srochno.html">Уехать завтра: куда без визы →</a><a class="btn2" href="marshrut.html">Собрать свой маршрут →</a><a class="btn2" href="strany.html">Все страны →</a></div>
     </div>
     <div class="globe" id="globe" role="img" aria-label="Карта: от Москвы по очереди подсвечиваются страны, куда можно уехать">
       <canvas tabindex="0" aria-label="Карта. Стрелки двигают, плюс и минус приближают"></canvas>
@@ -53,7 +53,7 @@
       <form id="form" autocomplete="off">
         <div class="q">
           <label>Мне лет<input id="age" type="number" inputmode="numeric" min="14" max="60" value="19"><small class="hint">У многих программ есть предел по возрасту.</small></label>
-          <label>Накоплено, €<input id="savings" type="number" inputmode="numeric" min="0" step="100" value="300"><small class="hint">Что будет на руках к отъезду. <a href="raschet.html#zero">Сколько нужно?</a></small></label>
+          <label>Накоплено, €<input id="savings" type="number" inputmode="numeric" min="0" step="100" value="300"><small class="hint">Что будет на руках к отъезду. <a href="raschet.html#zero">Сколько нужно?</a></small><span class="quick-sum" role="group" aria-label="Быстрый выбор суммы"><button type="button" data-sum="0">0</button><button type="button" data-sum="500">до 500 €</button><button type="button" data-sum="1500">до 1500 €</button></span></label>
           <label>Английский
             <select id="en">
               <option value="A0">не знаю</option><option value="A1">A1, начальный</option>
@@ -61,6 +61,12 @@
               <option value="B2">B2, хороший</option><option value="C1">C1, свободный</option>
             </select>
             <small class="hint" id="en-hint"></small>
+          </label>
+          <label>Загранпаспорт
+            <select id="zagran">
+              <option value="yes">есть</option><option value="short">есть, но истекает в ближайший год</option><option value="no">нет</option>
+            </select>
+            <small class="hint" id="zagran-hint"></small>
           </label>
           <label>Что ищу
             <select id="goal">
@@ -70,7 +76,10 @@
             <small class="hint" id="goal-hint"></small>
           </label>
         </div>
-        <label class="toggle ground-t"><input type="checkbox" id="ground"><span></span><em class="t-txt" id="ground-txt">Еду по земле — дешевле</em></label>
+        <div class="toggles">
+          <label class="toggle ground-t"><input type="checkbox" id="ground"><span></span><em class="t-txt" id="ground-txt">Еду по земле — дешевле</em></label>
+          <label class="toggle urgent-t"><input type="checkbox" id="urgent"><span></span><em class="t-txt">Нужно уехать срочно или дома небезопасно</em></label>
+        </div>
         <details class="more">
           <summary>Уточнить: доход, образование, другие языки</summary>
           <div class="q">
@@ -99,7 +108,7 @@
     <section class="band results" style="padding-top:12px">
       <div class="tabs" id="tabs" role="tablist"></div>
       <div id="results"></div>
-      <p class="share"><a class="btn2 main" id="tg" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 7 3-4 5 4z M9 13l8-6"/></svg>Отправить в Telegram</a><button type="button" id="share" class="btn2 quiet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Скопировать ссылку</button><span class="small" id="share-note">Ваши ответы будут в самой ссылке, на сервер они не уходят.</span></p>
+      <p class="share"><a class="btn2 main" id="tg" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 7 3-4 5 4z M9 13l8-6"/></svg>Отправить в Telegram</a><button type="button" id="share" class="btn2 quiet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Скопировать ссылку</button><a class="btn2 quiet" id="to-builder" href="marshrut.html">Собрать из этого маршрут</a><span class="small" id="share-note">Ваши ответы будут в самой ссылке, на сервер они не уходят.</span></p>
     </section>
     <section class="band home-buddy">
       <h2>Не обязательно уезжать одному</h2>
@@ -109,8 +118,8 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612182232"></script>
-  <script src="globe.js?v=202612182232"></script>
-  <script src="app.js?v=202612182232"></script>
+  <script src="common.js?v=202612211546"></script>
+  <script src="globe.js?v=202612211546"></script>
+  <script src="app.js?v=202612211546"></script>
 </body>
 </html>
