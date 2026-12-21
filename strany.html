@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612211755">
+  <link rel="stylesheet" href="style.css?v=202612211758">
 </head>
 <body data-page="countries">
   <header id="bar" class="top band"></header>
@@ -43,8 +43,6 @@
         <label><input type="checkbox" value="internal"><span>По паспорту РФ</span></label>
         <label><input type="checkbox" value="cheap"><span>Жизнь до 700 €</span></label>
         <label><input type="checkbox" value="easy"><span>Лёгкий старт</span></label>
-        <label><input type="checkbox" value="ru"><span>Учёба на русском</span></label>
-        <label><input type="checkbox" value="free"><span>Полная стипендия</span></label>
       </div>
       <select id="sort" aria-label="Сортировка">
         <option value="routes">Сначала с большим числом путей</option>
@@ -54,18 +52,25 @@
       </select>
     </div>
     <div id="countries" class="table"></div>
-    <p class="cta"><a class="btn2" href="sravnit.html">Сравнить 2–3 страны рядом →</a></p>
+
     <details class="out" id="closed-box" open><summary>Куда граждан РФ сейчас не пускают или почти не пускают</summary><div id="closed" class="table"></div></details>
     <section class="scam">
       <h2>Почему отказывают в визе</h2>
       <ul id="refusals"></ul>
+    </section>
+    <section id="sravnit">
+      <h2>Сравнить рядом</h2>
+      <p>Выберите до трёх стран. Ссылкой на сравнение можно поделиться.</p>
+      <div class="chips flags" id="cmp-pick"></div>
+      <div id="cmp" class="cmp"></div>
     </section>
     <p class="small note">Стоимость жизни и аренды — примерная оценка на одного человека.</p>
   </main>
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612211755"></script>
-  <script src="countries.js?v=202612211755"></script>
+  <script src="common.js?v=202612211758"></script>
+  <script src="countries.js?v=202612211758"></script>
+  <script src="compare.js?v=202612211758"></script>
 </body>
 </html>

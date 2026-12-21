@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612211755">
+  <link rel="stylesheet" href="style.css?v=202612211758">
 </head>
 <body data-page="housing">
   <header id="bar" class="top band"></header>
@@ -48,12 +48,28 @@
     <div id="housing" class="board"></div>
     <h2>Как прожить почти без денег</h2>
     <ol id="cheap" class="nums-list small-nums"></ol>
-    <p><a class="btn2" href="kochevaya.html">Подробный гайд «Кочевая жизнь» →</a> <a href="kochevaya.html#if-wrong">Если всё пошло не так</a></p>
+    <h2 id="v-puti">Если живёте в дороге</h2>
+    <p class="intro" id="n-who"></p>
+    <h3>Как выбрать хоста</h3>
+    <ul id="n-host" class="checks"></ul>
+    <h3>Безвизовые дни: считайте сами</h3>
+    <ul id="n-days" class="checks"></ul>
+    <h3>Бюджет на месяц в пути</h3>
+    <div id="n-budget" class="table n-budget"></div>
+    <p class="small" id="n-budget-note"></p>
+    <h3>Что взять с собой</h3>
+    <ul id="n-pack" class="checks"></ul>
+    <h3>Если с хостом не сложилось</h3>
+    <ol id="n-planb" class="nums-list small-nums"></ol>
     <h2>Автостоп: если всё-таки решились</h2>
     <ul id="hitch" class="checks"></ul>
     <h2>Если едете один или одна</h2>
     <ol id="safety" class="nums-list small-nums"></ol>
     <div id="buddy"></div>
+    <section class="scam" id="if-wrong">
+      <h2>Если всё пошло не так</h2>
+      <ol id="n-wrong" class="nums-list small-nums"></ol>
+    </section>
     <section class="scam">
       <h2>Как не попасть на мошенников</h2>
       <ul id="scams"></ul>
@@ -63,7 +79,8 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612211755"></script>
-  <script src="housing.js?v=202612211755"></script>
+  <script src="common.js?v=202612211758"></script>
+  <script src="housing.js?v=202612211758"></script>
+  <script src="nomad.js?v=202612211758"></script>
 </body>
 </html>
