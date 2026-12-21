@@ -1058,3 +1058,51 @@ h2 { letter-spacing: -.02em; }
 .f-nav { display: block; columns: 2; column-gap: 40px; } .f-nav h3 { column-span: all; } .f-nav a { display: block; break-inside: avoid; }
 @media (max-width: 700px) { .f-cols { grid-template-columns: minmax(0, 1fr); } }
 .lg.lim { background: light-dark(#8fb0ec, #4f7fd9); }
+
+/* ===== Человеческая типографика: Unbounded только в логотипе и h1 ===== */
+.sec-h, .hero-h, .page h2, .rs-head .rs-h1, h2 { font-family: Onest, system-ui, sans-serif; font-weight: 700; letter-spacing: -.015em; }
+.sec-h, .page h2 { font-size: clamp(22px, 2vw, 28px); }
+.rs-head .rs-h1 { font-size: clamp(22px, 2vw, 28px); }
+.hero h1 { font-size: clamp(30px, 3.8vw, 52px); line-height: 1.08; max-width: 13em; }
+.page > h1, .country-head h1 { font-size: clamp(28px, 3.2vw, 44px); }
+.lead { max-width: 31em; font-size: clamp(16.5px, 1.35vw, 19px); }
+.dateline { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+.dateline::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--go); margin-right: 8px; vertical-align: 1px; }
+.help-cta { color: var(--ink) !important; border-color: var(--rule); }
+.help-cta:hover { background: var(--soft); }
+
+/* Частые ситуации — список, а не плитки */
+.sit-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; border-top: 1px solid var(--hair); max-width: 980px; }
+@media (max-width: 640px) { .sit-list { grid-template-columns: minmax(0, 1fr); } }
+.sit-list li { border-bottom: 1px solid var(--hair); }
+.sit-list a, .sit-list button { display: block; width: 100%; text-align: left; font: inherit; font-size: 17px; color: var(--ink); background: none; border: 0; padding: 14px 0; cursor: pointer; text-decoration: none; }
+.sit-list a:hover, .sit-list button:hover { color: var(--accent); }
+.sit { padding-bottom: 28px !important; }
+
+/* Записка вместо «принципов» */
+.note { max-width: 680px; }
+.note p { font-size: 17px; line-height: 1.65; margin: 0 0 14px; }
+.note a, .linklike { color: var(--accent); }
+.linklike { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.note .sign { color: var(--muted); font-size: 15px; }
+
+/* Подводные камни: тихие маркеры вместо жёлтых «!» */
+.pits li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--wait); left: 14px; top: 1.15em; }
+.pits.ok li::before { content: ""; background: var(--go); }
+.scam h2::before { display: none; }
+.org-link { font-weight: 600; }
+.org-c h3 { font-size: 16.5px; }
+.home-help .org-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.home-help .org-grid { display: block; border-top: 1px solid var(--rule); }
+.org-r { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) minmax(0, 11em); gap: 8px 32px; padding: 18px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.org-r h3 { font: 700 16.5px/1.35 Onest, system-ui, sans-serif; }
+.org-r sup { color: var(--muted); }
+.org-r p { margin: 0; font-size: 15.5px; line-height: 1.55; max-width: 46em; }
+.org-r .small { display: block; margin-top: 6px; font-size: 13.5px; }
+.org-r > a { color: var(--accent); font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .org-r { grid-template-columns: minmax(0, 1fr); } .org-r > a { text-align: left; } }
+.tabs { gap: 22px; border-bottom-color: var(--hair); }
+.tabs button { font: 600 17px/1 Onest, system-ui, sans-serif; letter-spacing: 0; box-shadow: inset 0 -2px 0 transparent; }
+.tabs button[aria-selected=true] { box-shadow: inset 0 -2px 0 var(--ink); }
+.rs-auto { font-size: 13px; color: var(--muted); background: none !important; border: 0 !important; padding: 0 !important; margin: 0 0 6px; }
+.rs-hint { background: none !important; padding: 0 !important; border-left: 2px solid var(--hair); padding-left: 10px !important; }

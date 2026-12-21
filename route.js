@@ -108,7 +108,7 @@
       $("rs-3").innerHTML = nexts.map((e) => opt("next", e, e.r.id === sel.next)).join("") + `<p class="rs-more">Учёбу и стипендии добавляем по мере проверки.</p>`;
       const s = summary(p, entries, nexts);
       $("rs-sum").innerHTML = `
-        ${auto ? `<p class="rs-auto">Подобрали по вашим ответам. Нажимайте на карточки, чтобы поменять.</p>` : ""}
+        ${auto ? `<p class="rs-auto">Это вариант по вашим ответам. Можно выбрать другой.</p>` : ""}
         <p class="rs-total">${eur(s.total)}<small>≈ ${Math.round((s.total * rate) / 1000).toLocaleString("ru-RU")} тыс. ₽ на старт</small></p>
         <ul class="sum-l">
           ${s.prep.length ? `<li><span>Документы в России</span><b>${s.prepRUB.toLocaleString("ru-RU")} ₽</b></li>` : ""}
@@ -121,7 +121,7 @@
         ${s.before.length || s.special.length ? `<div class="pits special"><p><b>Особые риски</b></p><ul>${s.before.map((k) => `<li><b>${esc(k.short)}, до выезда:</b> ${esc(k.before)}</li>`).join("")}${s.special.map((x) => `<li><b class="risk ${T.LEVEL[x.c.level]?.[1]}">${esc(x.name)} · ${esc(x.k.short)}:</b> ${esc(x.c.text)}</li>`).join("")}</ul><p class="small"><a href="bezopasnost.html#riski">Источники</a> · <a href="bezopasnost.html#pomosh">Кто помогает</a></p></div>` : ""}
         ${(() => { const orgs = (d.orgs || []).filter((o) => o.for.some((f) => (p.risks || []).includes(f))); return orgs.length ? `<div class="help-box"><p><b>Кто поможет бесплатно</b></p><ul>${orgs.map((o) => `<li>${o.url ? `<a href="${esc(o.url)}" rel="noopener noreferrer" target="_blank">${esc(o.name)}${o.agent ? "*" : ""}</a>` : `<a href="bezopasnost.html#pomosh">${esc(o.name)}</a>`} — ${esc(o.what.split(":")[0].split(".")[0])}</li>`).join("")}</ul><p class="small">${orgs.some((o) => o.agent) ? "* иноагент в РФ. " : ""}<a href="bezopasnost.html#pomosh">Подробнее и статусы →</a></p></div>` : ""; })()}
         ${s.warn.length ? `<div class="pits"><p><b>Подводные камни</b></p><ul>${s.warn.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
-        ${(p.risks || []).length ? "" : `<p class="small rs-hint">Военнообязанный, есть дела или вы ЛГБТ+? Отметьте это в «Ещё → Особые риски» — покажем риски по странам и кто поможет.</p>`}
+        ${(p.risks || []).length ? "" : `<p class="small rs-hint">Если вы военнообязанный, у вас есть дела или вы ЛГБТ+, отметьте это в «Ещё» — риски по странам изменятся.</p>`}
         <div class="rs-act">
           <button type="button" class="btn2 hot" id="rs-copy">Скопировать ссылку на план</button>
           <a class="btn2" id="rs-tg" target="_blank" rel="noopener noreferrer">В Telegram</a>

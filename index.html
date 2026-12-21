@@ -28,17 +28,18 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ffd400">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612211719">
+  <link rel="stylesheet" href="style.css?v=202612211727">
 </head>
 <body data-page="index">
   <header id="bar" class="top band"></header>
 
   <section class="hero band" id="top">
     <div class="hero-text">
-      <h1>Ни денег, ни связей? <mark>Не проблема.</mark></h1>
-      <p class="lead">Помогаем молодым людям из России 17–25 лет найти <b>законный путь за границу</b> — даже без денег, связей и поддержки семьи. Бесплатно и анонимно.</p>
+      <h1>Как уехать из России, когда денег почти нет</h1>
+      <p class="lead">Собрали законные способы переехать, которые реально работают для граждан России от 17 до 25 лет: где пускают без визы, где можно жить за помощь по хозяйству, куда берут на работу и учёбу. У каждого правила есть ссылка на первоисточник.</p>
+      <p class="dateline" id="dateline"></p>
       <ul class="facts" id="stats"></ul>
-      <div class="cta"><a class="btn2 hot" href="#route">Собрать маршрут</a><a class="btn2 help-cta" href="bezopasnost.html"><span class="dot-sos" aria-hidden="true"></span>Нужна помощь сейчас</a></div>
+      <div class="cta"><a class="btn2 hot" href="#route">Собрать маршрут</a><a class="btn2 help-cta" href="bezopasnost.html">Если дома небезопасно</a></div>
     </div>
     <div class="globe" id="globe" role="img" aria-label="Карта: от Москвы по очереди подсвечиваются страны, куда можно уехать">
       <canvas tabindex="0" aria-label="Карта. Стрелки двигают, плюс и минус приближают"></canvas>
@@ -52,24 +53,23 @@
 
   <main>
     <section class="band sit" aria-labelledby="sit-h">
-      <h2 class="sec-h" id="sit-h">С чего начать</h2>
-      <p class="sec-lead">Выберите, что про вас — подстроим маршрут или откроем нужный раздел.</p>
-      <div class="sit-grid">
-        <button type="button" class="sit-c" data-set="savings=0"><b>Почти нет денег</b><span>Пути от 0 €: жильё за помощь, работа в ЕАЭС</span></button>
-        <button type="button" class="sit-c" data-set="risk=1"><b>Призыв и повестки</b><span>Риски по странам и кто консультирует бесплатно</span></button>
-        <button type="button" class="sit-c" data-set="risk=2"><b>Давление за позицию</b><span>Где выдают по запросу России и что проверить</span></button>
-        <button type="button" class="sit-c" data-set="goal=study"><b>Хочу учиться</b><span>Бесплатные программы и стипендии</span></button>
-        <a class="sit-c warm" href="bezopasnost.html"><b>Дома небезопасно</b><span>Телефоны помощи, как уйти и не оставить следов</span></a>
-        <a class="sit-c" href="srochno.html"><b>Уехать на этой неделе</b><span>Куда пускают без визы и по паспорту РФ</span></a>
-        <a class="sit-c" href="bezopasnost.html#do18"><b>Мне меньше 18</b><span>Что можно сделать уже сейчас и куда обратиться</span></a>
-        <a class="sit-c" href="zhilyo.html"><b>Уже уехал(а)</b><span>Где жить дёшево и как устроиться</span></a>
-      </div>
+      <h2 class="sec-h" id="sit-h">Частые ситуации</h2>
+      <ul class="sit-list">
+        <li><button type="button" data-set="savings=0">У меня почти нет денег</button></li>
+        <li><button type="button" data-set="risk=1">Пришла повестка или боюсь призыва</button></li>
+        <li><button type="button" data-set="risk=2">На меня давят за позицию</button></li>
+        <li><button type="button" data-set="goal=study">Хочу учиться за границей</button></li>
+        <li><a href="srochno.html">Нужно уехать на этой неделе</a></li>
+        <li><a href="bezopasnost.html">Дома небезопасно</a></li>
+        <li><a href="bezopasnost.html#do18">Мне ещё нет 18</a></li>
+        <li><a href="zhilyo.html">Уже уехал(а), ищу жильё</a></li>
+      </ul>
     </section>
     <section class="rs band" id="route">
       <div class="rs-top">
         <div class="rs-head">
-          <h2 class="rs-h1">Соберите свой <mark>маршрут</mark></h2>
-          <p class="rs-lead">Для граждан России 17–25 лет. <a href="srochno.html">Уехать завтра →</a> · <a href="bezopasnost.html#sledy">Как не оставить следов</a></p>
+          <h2 class="rs-h1">Ваш маршрут</h2>
+          <p class="rs-lead">Ответьте на четыре вопроса — остальное посчитается само.</p>
         </div>
       <form id="form" class="rs-form" autocomplete="off">
         <div class="q">
@@ -142,7 +142,7 @@
     <section class="band home-help" id="pomosh" aria-labelledby="help-h">
       <div class="hh-head">
         <h2 class="sec-h" id="help-h">Кто помогает бесплатно</h2>
-        <p class="sec-lead">Мы не оказываем юридическую помощь сами — но знаем, кто это делает. Пишите им напрямую.</p>
+        <p class="sec-lead">Сами мы юридически не консультируем. Эти проекты консультируют — пишите им напрямую, мы с ними не связаны.</p>
       </div>
       <div class="org-grid" id="home-orgs"></div>
       <div class="sos-row" id="home-sos"></div>
@@ -155,14 +155,12 @@
       <p class="share"><a class="btn2 main" id="tg" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 7 3-4 5 4z M9 13l8-6"/></svg>Отправить в Telegram</a><button type="button" id="share" class="btn2 quiet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Скопировать ссылку</button><a class="btn2 quiet" id="to-builder" href="marshrut.html">Собрать из этого маршрут</a><span class="small" id="share-note">Ваши ответы будут в самой ссылке, на сервер они не уходят.</span></p>
     </section>
     <section class="band about-strip" aria-labelledby="ab-h">
-      <h2 class="sec-h" id="ab-h">Как мы работаем</h2>
-      <div class="ab-grid">
-        <div><b>Только проверенное</b><p>Каждое правило сверяем с официальным источником и ставим дату проверки. Нет источника — нет пути на сайте.</p></div>
-        <div><b>Ваши данные — только у вас</b><p>Нет регистрации, cookies и аналитики. Ответы хранятся в самой ссылке и не уходят на сервер.</p></div>
-        <div><b>Только законно</b><p>Не учим обходить законы России или других стран. Рассказываем о рисках честно, даже если они неприятные.</p></div>
-        <div><b>Некоммерчески</b><p>Без рекламы, спонсоров и платных услуг. Код сайта открыт — любой может проверить, что он ничего не собирает.</p></div>
+      <div class="note">
+        <h2 class="sec-h" id="ab-h">Почему этот сайт</h2>
+        <p>Почти все гайды по переезду написаны для тех, у кого есть деньги, диплом и английский. Если вам девятнадцать, на карте триста евро и родители не помогут — половина советов просто не про вас. Трамплин собирает то, что остаётся: безвиз, работу в ЕАЭС, жильё за помощь, бесплатную учёбу.</p>
+        <p>Мы проверяем правила по официальным сайтам и пишем дату проверки. Регистрации нет, ответы остаются в ссылке у вас в браузере. Если нашли ошибку или знаете рабочий путь — <a href="https://github.com/tramplin-ru/tramplin/issues/new" rel="noopener noreferrer" target="_blank">напишите нам</a>, это правда помогает.</p>
+        <p class="sign">— Трамплин · <a href="o-proekte.html">о проекте</a> · <button type="button" class="linklike" id="share-site">поделиться сайтом</button></p>
       </div>
-      <div class="ab-cta"><a class="btn2 quiet" href="https://github.com/tramplin-ru/tramplin/issues/new" rel="noopener noreferrer" target="_blank">Сообщить об ошибке или предложить путь</a><button type="button" class="btn2 quiet" id="share-site">Поделиться сайтом с другом</button><a class="btn2" href="o-proekte.html">О проекте →</a></div>
     </section>
     <section class="band home-buddy">
       <h2>Не обязательно уезжать одному</h2>
@@ -172,10 +170,10 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612211719"></script>
-  <script src="globe.js?v=202612211719"></script>
-  <script src="app.js?v=202612211719"></script>
-  <script src="home.js?v=202612211719"></script>
-  <script src="route.js?v=202612211719"></script>
+  <script src="common.js?v=202612211727"></script>
+  <script src="globe.js?v=202612211727"></script>
+  <script src="app.js?v=202612211727"></script>
+  <script src="home.js?v=202612211727"></script>
+  <script src="route.js?v=202612211727"></script>
 </body>
 </html>
