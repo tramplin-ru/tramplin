@@ -85,9 +85,6 @@ window.T = (() => {
           <p>Некоммерческий гайд для граждан России. Собираем пути переезда, которые реально открыты россиянам, — для тех, кому помочь некому.</p>
           <p class="f-tg"><a href="${CHANNEL}" rel="noopener noreferrer" target="_blank">Канал в Telegram: обновления правил →</a><br>${COMPANIONS ? `<a href="${esc(COMPANIONS)}" rel="noopener noreferrer" target="_blank">Чат попутчиков →</a> · <a href="o-proekte.html#pravila">правила</a>` : `Чат попутчиков <span class="soon-tag">скоро</span>`}</p></div>
         <nav class="f-nav" aria-label="Разделы"><h3>Разделы</h3>${FOOT_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
-        <div><h3>Важно</h3><p>Только законные способы учиться, работать и жить за границей. Соблюдайте законы России и страны пребывания. Это информация, а не консультация и не гарантия визы.</p></div>
-        <div><h3>Приватность</h3><p>Без cookies, аналитики и внешних запросов. Сайт помнит только выбранную тему, а копию страниц хранит для работы без интернета.</p>
-          <p>Данные проверены <span id="updated">…</span></p></div>
       </div>
       <div class="f-sub">
         <span>2026 · Трамплин · гайд для граждан России</span>
@@ -137,7 +134,7 @@ window.T = (() => {
       const res = await fetch("data/routes.json", { cache: "no-store" });
       cache = await res.json();
       GLOSS = cache.glossary || {};
-      $("updated").textContent = date(cache.meta.updated);
+      if ($("updated")) $("updated").textContent = date(cache.meta.updated);
     }
     return cache;
   }

@@ -1054,3 +1054,6 @@ h2 { letter-spacing: -.02em; }
 .toc a.warm { color: var(--help); border-color: color-mix(in srgb, var(--help) 35%, transparent); }
 .orgs > * { border-radius: var(--r); border: 1px solid var(--hair); background: var(--card); }
 .warn17 { border-radius: 10px; border-width: 1px; }
+.f-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.f-nav { display: block; columns: 2; column-gap: 40px; } .f-nav h3 { column-span: all; } .f-nav a { display: block; break-inside: avoid; }
+@media (max-width: 700px) { .f-cols { grid-template-columns: minmax(0, 1fr); } }
