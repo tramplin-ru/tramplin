@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612211828">
+  <link rel="stylesheet" href="style.css?v=202612211840">
 </head>
 <body data-page="urgent">
   <header id="bar" class="top band"></header>
@@ -40,7 +40,14 @@
     <p class="intro">Для тех, кто не может рассчитывать на помощь семьи или кому дома опасно. Здесь — как спокойно и заранее собрать документы, деньги и связь, чтобы уйти в безопасное место, а потом спланировать переезд.</p>
     <p class="warn17"><b>Если опасность прямо сейчас — звоните 112.</b> Звонок бесплатный, с любого телефона.</p>
     <div class="safe-help" id="s-help"></div>
-    <ul class="toc" aria-label="Разделы страницы"><li><a class="warm" href="#pomosh">Кто помогает</a></li><li><a href="#vyhod">Быстрый выход</a></li><li><a href="#sledy">Как не оставить следов</a></li><li><a href="#s-lists">Уйти за 15 минут</a></li><li><a href="#riski">Армия, преследование, ЛГБТ</a></li><li><a href="#do18">Если меньше 18</a></li></ul>
+    <nav class="toc-c" aria-label="Разделы страницы"><div class="sit-grid">
+        <a class="sit-c warm" href="#pomosh"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 13.5c-2-1.4-3.3-2.5-3.3-3.9 0-1 .8-1.7 1.7-1.7.7 0 1.2.4 1.6.9.4-.5.9-.9 1.6-.9.9 0 1.7.7 1.7 1.7 0 1.4-1.3 2.5-3.3 3.9z"/></svg><b>Кто помогает</b><span>Бесплатные консультации и эвакуация</span></a>
+        <a class="sit-c" href="#vyhod"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><b>Быстрый выход</b><span>Одна кнопка — и на экране нейтральный сайт</span></a>
+        <a class="sit-c" href="#sledy"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg><b>Как не оставить следов</b><span>Телефон, браузер, переписка</span></a>
+        <a class="sit-c" href="#s-lists"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><b>Уйти за 15 минут</b><span>Что взять с собой: чек-лист</span></a>
+        <a class="sit-c" href="#riski"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><b>Армия, преследование, ЛГБТ+</b><span>Риски по странам</span></a>
+        <a class="sit-c" href="#do18"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg><b>Если меньше 18</b><span>Права, согласие родителей, кому звонить</span></a>
+      </div></nav>
     <h2 id="pomosh">Кто помогает</h2>
     <p>Независимые проекты, которые консультируют бесплатно. Мы не связаны с ними и не передаём им ваши данные.</p>
     <div class="org-f" id="s-orgf" role="group" aria-label="Показать организации"></div>
@@ -59,13 +66,20 @@
     <p>Уехать за границу одному без нотариального согласия родителя нельзя. Но помощь есть и внутри страны.</p>
     <ol id="s-minor" class="nums-list small-nums"></ol>
     <h2>Что дальше</h2>
-    <p class="cta"><a class="btn2 hot" href="srochno.html">Куда уехать срочно →</a><a class="btn2" href="./#route">Собрать маршрут →</a><a class="btn2" href="zhilyo.html#if-wrong">Если всё пошло не так →</a></p>
+    <nav class="next-c" aria-label="Что дальше">
+      <h2 class="sec-h">Что дальше</h2>
+      <div class="sit-grid auto">
+        <a class="sit-c" href="srochno.html"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2"/><path d="M3.5 12.5h17"/></svg><b>Куда уехать срочно</b><span>Без визы и по паспорту РФ</span></a>
+        <a class="sit-c" href="./#route"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="6" r="2"/><circle cx="18.5" cy="18" r="2"/><path d="M7.5 6h8a3 3 0 0 1 0 6h-7a3 3 0 0 0 0 6h8"/></svg><b>Собрать маршрут</b><span>План под ваш возраст и деньги</span></a>
+        <a class="sit-c" href="zhilyo.html#if-wrong"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><b>Если всё пошло не так</b><span>Обман, потеря паспорта, нет денег</span></a>
+      </div>
+    </nav>
   </main>
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612211828"></script>
-  <script src="search.js?v=202612211828"></script>
-  <script src="safe.js?v=202612211828"></script>
+  <script src="common.js?v=202612211840"></script>
+  <script src="search.js?v=202612211840"></script>
+  <script src="safe.js?v=202612211840"></script>
 </body>
 </html>
