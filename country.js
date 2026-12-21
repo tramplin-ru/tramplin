@@ -13,6 +13,7 @@
     $("country").innerHTML = `
       <div class="country-head ${esc(c.status)}">
         ${flag(c.cc, "big-fl")}
+        ${["am", "ge", "rs", "fr"].includes(c.cc) ? `<img class="c-art" src="img/c-${esc(c.cc)}.svg" alt="" width="400" height="200">` : ""}
         <div>
           <h1>${esc(c.name)}</h1>
           <p class="intro">${esc(c.about)}</p>
