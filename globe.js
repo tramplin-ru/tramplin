@@ -7,7 +7,7 @@
 
   async function init(box) {
     const { data, esc } = window.T;
-    const [d, world, free] = await Promise.all([data(), fetch("data/world.json").then((r) => r.json()), fetch("data/freedom.json").then((r) => r.json()).catch(() => null)]);
+    const [d, world, free] = await Promise.all([data(), fetch("data/world.json", { cache: "no-cache" }).then((r) => r.json()), fetch("data/freedom.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => null)]);
     const canvas = box.querySelector("canvas");
     const label = box.querySelector(".g-label");
     const ctx = canvas.getContext("2d");

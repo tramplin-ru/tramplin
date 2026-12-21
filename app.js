@@ -75,7 +75,6 @@
     $("onlyEnRu").checked = q.get("enru") === "1";
     $("ground").checked = q.get("ground") === "1";
     $("urgent").checked = q.get("urgent") === "1";
-    if ([...$("form").querySelectorAll("#save,#income,.langs input:not(#ru),#onlyEnRu")].some((i) => i.type === "checkbox" ? i.checked : i.value !== i.defaultValue)) $("form").querySelector(".more").open = true;
   }
   fromHash();
   T.profile = readProfile; // для экрана маршрута
@@ -169,7 +168,6 @@
     cached = d;
     const rq = (new URLSearchParams(location.hash.slice(1)).get("r") || "").split(".");
     $("risks").innerHTML = T.riskChips(d, rq);
-    if (rq.some(Boolean)) $("form").querySelector(".more").open = true;
     const nc = new Set(d.routes.map((r) => r.cc).filter((c) => c !== "eu")).size;
     $("stats").innerHTML = !d.routes.length ? ["база обновляется: добавляем только проверенное", `обновлено <b>${date(d.meta.updated)}</b>`].map((x) => `<li>${x}</li>`).join("") : [`<a href="istochniki.html"><b>${d.routes.length}</b> ${plural(d.routes.length, "путь", "пути", "путей")} с источниками</a>`, `<b>${nc}</b> ${plural(nc, "страна", "страны", "стран")}${d.routes.some((r) => r.cc === "eu") ? " и ЕС" : ""}`, "база пополняется: только проверенное", `проверено <b>${date(d.meta.updated)}</b>`].map((x) => `<li>${x}</li>`).join("");
     const upd = () => { render(d); toHash(); links(); };

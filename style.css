@@ -935,3 +935,7 @@ body.dragging .slot-e { border-color: var(--accent); }
 .g-mode button { font: inherit; font-size: 14px; font-weight: 600; border: 0; background: none; color: var(--ink); padding: 8px 12px; min-height: 38px; cursor: pointer; }
 .g-mode button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .g-legend a { color: var(--accent); margin-left: 6px; }
+.help-box { border-left: 3px solid var(--s2); padding-left: 10px; margin: 8px 0; font-size: 13.5px; }
+.help-box p { margin: 0 0 4px; } .help-box ul { margin: 0 0 4px; padding-left: 16px; } .help-box li + li { margin-top: 3px; }
+.help-box a { color: var(--accent); font-weight: 600; }
+.rs-hint { background: var(--soft); padding: 6px 10px; border-radius: 6px; }

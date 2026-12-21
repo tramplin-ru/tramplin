@@ -119,7 +119,9 @@
         </ul>
         ${s.gaps.length ? `<div class="pits gapbox"><p><b>Чего не хватает</b></p><ul>${[...new Set(s.gaps)].map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
         ${s.before.length || s.special.length ? `<div class="pits special"><p><b>Особые риски</b></p><ul>${s.before.map((k) => `<li><b>${esc(k.short)}, до выезда:</b> ${esc(k.before)}</li>`).join("")}${s.special.map((x) => `<li><b class="risk ${T.LEVEL[x.c.level]?.[1]}">${esc(x.name)} · ${esc(x.k.short)}:</b> ${esc(x.c.text)}</li>`).join("")}</ul><p class="small"><a href="bezopasnost.html#riski">Источники</a> · <a href="bezopasnost.html#pomosh">Кто помогает</a></p></div>` : ""}
+        ${(() => { const orgs = (d.orgs || []).filter((o) => o.for.some((f) => (p.risks || []).includes(f))); return orgs.length ? `<div class="help-box"><p><b>Кто поможет бесплатно</b></p><ul>${orgs.map((o) => `<li>${o.url ? `<a href="${esc(o.url)}" rel="noopener noreferrer" target="_blank">${esc(o.name)}${o.agent ? "*" : ""}</a>` : `<a href="bezopasnost.html#pomosh">${esc(o.name)}</a>`} — ${esc(o.what.split(":")[0].split(".")[0])}</li>`).join("")}</ul><p class="small">${orgs.some((o) => o.agent) ? "* иноагент в РФ. " : ""}<a href="bezopasnost.html#pomosh">Подробнее и статусы →</a></p></div>` : ""; })()}
         ${s.warn.length ? `<div class="pits"><p><b>Подводные камни</b></p><ul>${s.warn.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
+        ${(p.risks || []).length ? "" : `<p class="small rs-hint">Военнообязанный, есть дела или вы ЛГБТ+? Отметьте это в «Ещё → Особые риски» — покажем риски по странам и кто поможет.</p>`}
         <div class="rs-act">
           <button type="button" class="btn2 hot" id="rs-copy">Скопировать ссылку на план</button>
           <a class="btn2" id="rs-tg" target="_blank" rel="noopener noreferrer">В Telegram</a>
@@ -161,6 +163,6 @@
     document.querySelector(".quick-sum")?.addEventListener("click", again);
     const fit = () => document.documentElement.style.setProperty("--top", $("bar").offsetHeight + "px");
     addEventListener("resize", fit); fit();
-    render();
+    setTimeout(render, 0); // после app.js: флажки рисков из ссылки уже на месте
   });
 }

@@ -78,7 +78,7 @@ window.T = (() => {
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       </button>`;
-    const FOOT_NAV = [["./", "Подбор путей"], ["marshrut.html", "Собрать маршрут"], ["strany.html", "Все страны"], ["raschet.html", "Калькулятор переезда"], ["podgotovka.html", "План подготовки"], ["shablony.html", "Шаблоны писем"], ["kochevaya.html", "Кочевая жизнь"], ["srochno.html", "Уехать срочно"], ["bezopasnost.html", "Если дома небезопасно"], ["zhilyo.html", "Где жить дёшево"], ["sravnit.html", "Сравнить страны"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]];
+    const FOOT_NAV = [["./", "Подбор путей"], ["marshrut.html", "Собрать маршрут"], ["strany.html", "Все страны"], ["raschet.html", "Калькулятор переезда"], ["podgotovka.html", "План подготовки"], ["shablony.html", "Шаблоны писем"], ["kochevaya.html", "Кочевая жизнь"], ["srochno.html", "Уехать срочно"], ["bezopasnost.html", "Если дома небезопасно"], ["bezopasnost.html#pomosh", "Кто помогает"], ["zhilyo.html", "Где жить дёшево"], ["sravnit.html", "Сравнить страны"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]];
     $("foot").innerHTML = `
       <div class="f-cols">
         <div><a class="logo" href="./">${logo}</a>
