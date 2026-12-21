@@ -4,7 +4,7 @@
   const { data, esc } = window.T;
   const go = () => document.getElementById("route").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   const fire = (el) => el.dispatchEvent(new Event("change", { bubbles: true }));
-  document.querySelectorAll(".sit-list [data-set]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".sit-c[data-set]").forEach((b) => b.addEventListener("click", () => {
     const [k, v] = b.dataset.set.split("=");
     if (k === "risk") {
       const i = document.querySelector(`#risks input[value="${v}"]`);
@@ -17,8 +17,6 @@
   }));
 
   data().then((d) => {
-    const dl = document.getElementById("dateline"), cs = new Set(d.routes.map((r) => r.cc));
-    if (dl) dl.textContent = `Обновлено ${new Date(d.meta.updated).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })} · ${cs.size} ${cs.size % 10 === 1 && cs.size % 100 !== 11 ? "страна" : cs.size % 10 >= 2 && cs.size % 10 <= 4 && (cs.size % 100 < 10 || cs.size % 100 >= 20) ? "страны" : "стран"}, ${d.routes.length} путей с источниками`;
     const orgs = d.orgs || [];
     const box = document.getElementById("home-orgs");
     if (box) box.innerHTML = orgs.map((o) => `
@@ -33,6 +31,6 @@
 
   document.getElementById("share-site")?.addEventListener("click", async (e) => {
     const url = location.origin + location.pathname, b = e.currentTarget;
-    try { if (navigator.share) await navigator.share({ title: "Трамплин", url }); else { await navigator.clipboard.writeText(url); b.textContent = "ссылка скопирована"; } } catch {}
+    try { if (navigator.share) await navigator.share({ title: "Трамплин", url }); else { await navigator.clipboard.writeText(url); b.textContent = "Ссылка скопирована"; } } catch {}
   });
 }
