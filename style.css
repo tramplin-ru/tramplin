@@ -1321,3 +1321,23 @@ main [id] { scroll-margin-top: 84px; }
 .c-next { margin: 18px 0 8px; }
 button.sit-c { width: 100%; }
 .toc-c a, .next-c a { white-space: normal; }
+
+/* ===== Единые скругления (перекрывает старые правила) ===== */
+.btn2, a.btn2, button.btn2, .print-btn, .quick-sum button, .chips span, .blk-add button, .lane-add, .b-clear { border-radius: 999px !important; }
+.chips span { padding-inline: 14px; }
+select, .bar2 select, input[type=text], input[type=email], input[type=search]:not(#sq), textarea { border-radius: 12px; }
+details.row, .board .row, .blk, .chip, .slot-e, .lane, .buddy.soon, .almost, .rs-hint, .rs-auto, .gapbox, .b-demo, .rebuild, .chk, .empty { border-radius: 14px !important; }
+.quiz .q .hint, .tip, [role=tooltip] { border-radius: 10px; }
+.checks li::before { border-radius: 6px; }
+.h-ico { border-radius: 10px; }
+/* Плашки с цветной полосой слева: мягкий бокс со скруглением */
+.b-demo { border: 1px solid var(--hair); border-left: 4px solid var(--yellow); }
+.h-warn { border-left: 0; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--help) 7%, transparent); }
+ul.pits, div.pits { border: 1px solid var(--hair); border-left: 4px solid var(--help); border-radius: 14px; background: var(--card); padding: 4px 14px; overflow: hidden; }
+ul.pits li:last-child { border-bottom: 0; }
+.scam { border-radius: 18px; }
+.scam h2::before { border-radius: 10px; }
+.pits li::before { border-radius: 50%; }
+.c-bar span:first-child { border-radius: 999px 0 0 999px; } .c-bar span:last-child { border-radius: 0 999px 999px 0; }
+.c-bar { border-radius: 999px; overflow: hidden; }
+#c-bar.c-bar { border-radius: 999px !important; overflow: hidden; }
