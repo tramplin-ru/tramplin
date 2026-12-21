@@ -1081,3 +1081,40 @@ h2 { letter-spacing: -.02em; }
 .tabs { gap: 22px; border-bottom-color: var(--hair); }
 .tabs button { font: 600 17px/1 Onest, system-ui, sans-serif; letter-spacing: 0; box-shadow: inset 0 -2px 0 transparent; }
 .tabs button[aria-selected=true] { box-shadow: inset 0 -2px 0 var(--ink); }
+
+/* ===== Редизайн 2: карточки маршрута, итог, «все пути», карта, мобильные ===== */
+.opt { padding: 10px 12px; gap: 6px; }
+.opt-t b { font-size: 14.5px; line-height: 1.3; }
+.opt-m { font-size: 13px; }
+.badge.wait { background: var(--soft); color: var(--muted); border: 1px solid var(--hair); font-weight: 600; }
+.badge.ok { font-weight: 600; }
+.opt-g { color: var(--muted); font-size: 12.5px; }
+.opt.sel .opt-g { color: var(--wait); }
+.linklike { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--accent); text-decoration: underline; }
+.rs-act { display: grid; gap: 10px; margin-top: 14px; }
+.rs-act .btn2.hot { justify-content: center; width: 100%; }
+.rs-links { margin: 0; font-size: 14px; color: var(--muted); text-align: center; }
+.rs-links a { color: var(--accent); cursor: pointer; }
+#rs-note { text-align: center; margin-top: 6px; }
+:root { --shut: light-dark(#a8737e, #b4707f); }
+.lg.home { background: light-dark(#e6e2d8, #33353f); }
+
+/* Все пути — свёрнуто */
+.all-d > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin: 0; }
+.all-d > summary::-webkit-details-marker { display: none; }
+.all-d > summary::after { content: "+"; margin-left: auto; font-weight: 400; color: var(--muted); }
+.all-d[open] > summary::after { content: "−"; }
+.all-d > summary:hover { color: var(--accent); }
+.all-n { font-size: 15px; font-weight: 500; color: var(--muted); }
+.all-d[open] > summary { margin-bottom: 14px; }
+
+/* Мобильные: строка итога не под кнопкой «Быстрый выход» */
+@media (max-width: 700px) { .rs-bar { padding-right: 150px !important; } }
+
+/* Страна: длинный текст въезда занимает две колонки */
+.kv > div:first-child { grid-column: span 2; }
+.kv > div:first-child dd { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.sit-i { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--muted); margin-bottom: 4px; }
+.sit-c:hover .sit-i { color: var(--ink); }
+.sit-c.warm .sit-i { color: var(--help); }
+.sit-c::after { top: 20px; }

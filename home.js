@@ -17,6 +17,8 @@
   }));
 
   data().then((d) => {
+    const an = document.getElementById("all-n"); if (an) an.textContent = `· ${d.routes.length} с условиями и источниками`;
+    if (location.hash.includes("all")) document.querySelector(".all-d")?.setAttribute("open", "");
     const orgs = d.orgs || [];
     const box = document.getElementById("home-orgs");
     if (box) box.innerHTML = orgs.map((o) => `

@@ -84,8 +84,8 @@
       const riskDot = e.risk.length ? `<span class="rdot ${e.risk.some((x) => x.c.level === "high") ? "hi" : "mid"}" title="Есть особые риски">!</span>` : "";
       return `<button type="button" class="opt k-${kind}${picked ? " sel" : ""}${e.fatal ? " dim" : ""}" data-pick="${kind}" data-id="${esc(r.id)}" aria-pressed="${picked}">
         <span class="opt-t">${flag(r.cc)}<b>${esc(r.title)}</b>${riskDot}</span>
-        <span class="opt-m"><span>${esc(e.c.name || "")} · ${esc(TYPE[r.type] || r.type)} · от ${eur(r.startEUR)}</span>${badge}</span>
-        ${!e.ready && (hard[0] || e.g.find((x) => x.fatal)) ? `<small class="opt-g">${esc((e.g.find((x) => x.fatal) || hard[0]).text)}</small>` : ""}
+        <span class="opt-m"><span>${esc(e.c.name || "")} · от ${eur(r.startEUR)}</span>${badge}</span>
+        ${(picked || e.fatal) && !e.ready && (hard[0] || e.g.find((x) => x.fatal)) ? `<small class="opt-g">${esc((e.g.find((x) => x.fatal) || hard[0]).text)}</small>` : ""}
       </button>`;
     }
     function prepOpt(b, p) {
@@ -123,12 +123,10 @@
         ${s.warn.length ? `<div class="pits"><p><b>Подводные камни</b></p><ul>${s.warn.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
         ${(p.risks || []).length ? "" : `<p class="small rs-hint">Военнообязанный, есть дела или вы ЛГБТ+? Отметьте это в «Ещё → Особые риски» — покажем риски по странам и кто поможет.</p>`}
         <div class="rs-act">
-          <button type="button" class="btn2 hot" id="rs-copy">Скопировать ссылку на план</button>
-          <a class="btn2" id="rs-tg" target="_blank" rel="noopener noreferrer">В Telegram</a>
-          <button type="button" class="btn2" onclick="print()">PDF</button>
-          <a class="btn2" id="rs-cmp" href="#">Сравнить с другим планом →</a>
+          <button type="button" class="btn2 hot" id="rs-copy">Поделиться планом</button>
+          <p class="rs-links"><a id="rs-tg" target="_blank" rel="noopener noreferrer">Telegram</a> · <button type="button" class="linklike" onclick="print()">PDF</button> · <a id="rs-cmp" href="#">сравнить с другим планом</a></p>
         </div>
-        <p class="small" id="rs-note">План хранится только в ссылке. Отправьте её тем, кому доверяете.</p>`;
+        <p class="small" id="rs-note">План хранится только в ссылке.</p>`;
       $("rs-bar").innerHTML = `<b>${eur(s.total)}</b> · выехать ${s.when} · риск <b class="risk ${s.lvl[1]}">${s.lvl[0]}</b> <a href="#rs-sum">Итог ↓</a>`;
       const extra = new URLSearchParams();
       extra.set("a", code());
@@ -153,6 +151,7 @@
         save();
         const q = new URLSearchParams(location.hash.slice(1)); q.set("a", code());
         const url = location.origin + location.pathname + "#" + q;
+        if (navigator.share && matchMedia("(pointer: coarse)").matches) { navigator.share({ title: "Мой план переезда", url }).catch(() => {}); return; }
         navigator.clipboard?.writeText(url).then(() => { $("rs-note").textContent = "Ссылка скопирована. В ней весь план и ваши ответы."; }, () => { $("rs-note").textContent = "Скопируйте адрес из строки браузера."; });
       }
     });
