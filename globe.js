@@ -7,7 +7,7 @@
 
   async function init(box) {
     const { data, esc } = window.T;
-    const [d, world] = await Promise.all([data(), fetch("data/world.json").then((r) => r.json())]);
+    const [d, world, free] = await Promise.all([data(), fetch("data/world.json").then((r) => r.json()), fetch("data/freedom.json").then((r) => r.json()).catch(() => null)]);
     const canvas = box.querySelector("canvas");
     const label = box.querySelector(".g-label");
     const ctx = canvas.getContext("2d");
@@ -29,7 +29,7 @@
       return off === 0 ? out : flat; // не замкнулось (Антарктида) — оставляем как есть
     };
     const south = (flat) => { for (let i = 1; i < flat.length; i += 2) if (flat[i] > -55) return false; return true; };
-    const shapes = world.map((w) => ({ cc: w.c, rings: w.r.filter((f) => !south(f)).map(unwrap) })).filter((s) => s.rings.length);
+    const shapes = world.map((w) => ({ cc: w.c, iso: w.i, rings: w.r.filter((f) => !south(f)).map(unwrap) })).filter((s) => s.rings.length);
 
     // Центр страны: среднее по точкам самого большого кольца
     const centers = {};
@@ -80,6 +80,16 @@
       ? { sea: "#1b2747", land: "#2b2e3a", edge: "#0f1014", home: "#4a4d5a", go: "#ffd400", now: "#ff7a5c", shut: "#8a2440", ink: "#efede6" }
       : { sea: "#bfe3fb", land: "#f4f2ec", edge: "#121212", home: "#d4d0c6", go: "#ffd400", now: "#e5533a", shut: "#7d1f3a", ink: "#121212" };
 
+    // Слой «уровень свобод»: категории индекса, цвета от красного к зелёному
+    let mode = "routes";
+    const names = (() => { try { return new Intl.DisplayNames(["ru"], { type: "region" }); } catch { return null; } })();
+    const CATS = free?.cats_def || [];
+    const catOf = (iso) => { const v = free?.scores?.[iso]; return v == null ? null : CATS.find((c) => v >= c.min) || CATS[CATS.length - 1]; };
+    function freeFill(iso, k) {
+      const c = catOf(iso);
+      if (iso === hover) return k.now;
+      return c ? (dark() ? c.dark : c.light) : k.land;
+    }
     let target = 0, arcT = 0, hover = "";
     function fillOf(cc, k) {
       if (!cc) return k.land;
@@ -111,7 +121,7 @@
           ctx.closePath();
         }
         if (!any) continue;
-        ctx.fillStyle = fillOf(s.cc, k); ctx.fill("evenodd");
+        ctx.fillStyle = mode === "free" ? freeFill(s.iso, k) : fillOf(s.cc, k); ctx.fill("evenodd");
         ctx.strokeStyle = k.edge; ctx.lineWidth = 0.6 * dpr; ctx.stroke();
       }
       // Москва
@@ -119,7 +129,7 @@
       ctx.beginPath(); ctx.arc(hx, hy, 4.5 * dpr, 0, Math.PI * 2); ctx.fillStyle = k.ink; ctx.fill();
       // дуга-перелёт от Москвы: кривая Безье, приподнятая над прямой
       const cc = ORDER[target];
-      if (cc && arcT > 0) {
+      if (mode === "routes" && cc && arcT > 0) {
         const [bx, by] = proj(...centers[cc]);
         const mx = (hx + bx) / 2, my = (hy + by) / 2, len = Math.hypot(bx - hx, by - hy);
         const qx = mx, qy = my - len * 0.35;
@@ -137,6 +147,13 @@
       }
     }
 
+    function showFree(iso) {
+      const v = free?.scores?.[iso], c = catOf(iso);
+      if (!iso) { label.hidden = true; return; }
+      let n = iso; try { n = names?.of(iso.toUpperCase()) || iso; } catch {}
+      label.innerHTML = `<b>${esc(n)}</b><span>${v == null ? "нет данных" : `${esc(String(v).replace(".", ","))} из ${esc(free.max)} · ${esc(c.name)}`}</span>`;
+      label.hidden = false;
+    }
     function showLabel(cc) {
       const c = byCc[cc];
       if (!c) { label.hidden = true; return; }
@@ -156,7 +173,7 @@
     }
     function frame(now) {
       if (!running) return;
-      if (now < manualUntil) { requestAnimationFrame(frame); return; }
+      if (now < manualUntil || mode === "free") { requestAnimationFrame(frame); return; }
       if (manualUntil) { manualUntil = 0; phase = "move"; t0 = now; from = [lon0, lat0]; zFrom = zoom; target = (target + 1) % ORDER.length; label.hidden = true; }
       const cc = ORDER[target], to = aim(cc);
       if (phase === "move") {
@@ -186,6 +203,7 @@
     function pick(ev) {
       const r = canvas.getBoundingClientRect();
       const [lon, lat] = invert((ev.clientX - r.left) * dpr, (ev.clientY - r.top) * dpr);
+      if (mode === "free") { for (const s of shapes) if (s.iso && s.rings.some((f) => inside(lon, lat, f))) return s.iso; return ""; }
       for (const s of shapes) if (s.cc && withRoutes.has(s.cc) && s.rings.some((f) => inside(lon, lat, f))) return s.cc;
       return "";
     }
@@ -208,7 +226,7 @@
       const p = pts.get(ev.pointerId);
       if (!p) {
         const cc = pick(ev);
-        if (cc !== hover) { hover = cc; canvas.style.cursor = cc ? "pointer" : ""; cc ? showLabel(cc) : (phase === "hold" && ORDER.length ? showLabel(ORDER[target]) : (label.hidden = true)); draw(); }
+        if (cc !== hover) { hover = cc; canvas.style.cursor = cc && mode === "routes" ? "pointer" : ""; if (mode === "free") { showFree(cc); draw(); return; } cc ? showLabel(cc) : (phase === "hold" && ORDER.length ? showLabel(ORDER[target]) : (label.hidden = true)); draw(); }
         return;
       }
       const dx = ev.clientX - p[0], dy = ev.clientY - p[1];
@@ -245,7 +263,21 @@
       else return;
       ev.preventDefault(); touched(); draw();
     });
-    canvas.addEventListener("click", (ev) => { if (moved >= 4) return; const cc = pick(ev); if (cc) location.href = `strana.html?c=${cc}`; });
+    canvas.addEventListener("click", (ev) => { if (moved >= 4) return; const cc = pick(ev); if (mode === "free") { showFree(cc); return; } if (cc) location.href = `strana.html?c=${cc}`; });
+    // Переключатель слоёв
+    const legend = box.querySelector(".g-legend"), routesLegend = legend.innerHTML;
+    box.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+      mode = b.dataset.mode;
+      box.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      hover = ""; label.hidden = true; arcT = mode === "routes" ? arcT : 0;
+      legend.innerHTML = mode === "free" && free
+        ? CATS.map((c) => `<span class="lg" style="background:${dark() ? c.dark : c.light}"></span>${esc(c.name)}`).join(" ") + ` <a href="${esc(free.source_url)}" rel="noopener noreferrer" target="_blank">${esc(free.index)}, ${esc(free.edition)}</a>`
+        : routesLegend;
+      if (mode === "routes") { manualUntil = performance.now(); }
+      draw();
+    }));
+    if (!free) box.querySelector(".g-mode")?.remove();
+    if (free && new URLSearchParams(location.search).get("sloy") === "svobody") box.querySelector('[data-mode="free"]').click();
     new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   }
 }

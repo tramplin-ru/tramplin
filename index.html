@@ -28,16 +28,33 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ffd400">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612211640">
+  <link rel="stylesheet" href="style.css?v=202612211650">
 </head>
 <body data-page="index">
   <header id="bar" class="top band"></header>
+
+  <section class="hero band" id="top">
+    <div class="hero-text">
+      <h1>Ни денег, ни связей? <mark>Не проблема.</mark></h1>
+      <p class="lead"><b>Гайд для граждан России 17–25 лет.</b> Соберите маршрут ниже — мы покажем, куда реально уехать жить или учиться без денег и поддержки.</p>
+      <ul class="facts" id="stats"></ul>
+      <div class="cta"><a class="btn2 hot" href="srochno.html">Уехать завтра: куда без визы →</a><a class="btn2" href="#route">Собрать маршрут ↓</a><a class="btn2" href="strany.html">Все страны →</a></div>
+    </div>
+    <div class="globe" id="globe" role="img" aria-label="Карта: от Москвы по очереди подсвечиваются страны, куда можно уехать">
+      <canvas tabindex="0" aria-label="Карта. Стрелки двигают, плюс и минус приближают"></canvas>
+      <div class="g-mode" role="group" aria-label="Слой карты"><button type="button" data-mode="routes" aria-pressed="true">Пути</button><button type="button" data-mode="free" aria-pressed="false">Уровень свобод</button></div>
+      <div class="g-zoom"><button type="button" data-zoom="1.5" aria-label="Приблизить">+</button><button type="button" data-zoom="0.667" aria-label="Отдалить">−</button><button type="button" data-zoom="0" aria-label="Вернуть масштаб">⟲</button></div>
+      <div class="g-label" hidden></div>
+      <p class="g-legend"><span class="lg go"></span>есть пути <span class="lg shut"></span>закрыто <span class="lg home"></span>Россия</p>
+    </div>
+    </section>
+
 
   <main>
     <section class="rs band" id="route">
       <div class="rs-top">
         <div class="rs-head">
-          <h1>Ни денег, ни связей? <mark>Соберите маршрут.</mark></h1>
+          <h2 class="rs-h1">Соберите свой <mark>маршрут</mark></h2>
           <p class="rs-lead">Для граждан России 17–25 лет. <a href="srochno.html">Уехать завтра →</a> · <a href="bezopasnost.html#sledy">Как не оставить следов</a></p>
         </div>
       <form id="form" class="rs-form" autocomplete="off">
@@ -114,22 +131,6 @@
       <div id="results"></div>
       <p class="share"><a class="btn2 main" id="tg" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 7 3-4 5 4z M9 13l8-6"/></svg>Отправить в Telegram</a><button type="button" id="share" class="btn2 quiet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Скопировать ссылку</button><a class="btn2 quiet" id="to-builder" href="marshrut.html">Собрать из этого маршрут</a><span class="small" id="share-note">Ваши ответы будут в самой ссылке, на сервер они не уходят.</span></p>
     </section>
-    <section class="hero band" id="top">
-    <div class="hero-text">
-      <h2 class="hero-h">Куда можно уехать</h2>
-      <p class="lead"><b>Гайд для граждан России 17–25 лет:</b> только законные и проверенные пути, с источниками.</p>
-      <ul class="facts" id="stats"></ul>
-      <div class="cta"><a class="btn2 hot" href="srochno.html">Уехать завтра: куда без визы →</a><a class="btn2" href="marshrut.html">Сравнить 2–3 плана →</a><a class="btn2" href="strany.html">Все страны →</a></div>
-    </div>
-    <div class="globe" id="globe" role="img" aria-label="Карта: от Москвы по очереди подсвечиваются страны, куда можно уехать">
-      <canvas tabindex="0" aria-label="Карта. Стрелки двигают, плюс и минус приближают"></canvas>
-      <div class="g-zoom"><button type="button" data-zoom="1.5" aria-label="Приблизить">+</button><button type="button" data-zoom="0.667" aria-label="Отдалить">−</button><button type="button" data-zoom="0" aria-label="Вернуть масштаб">⟲</button></div>
-      <div class="g-label" hidden></div>
-      <p class="g-legend"><span class="lg go"></span>есть пути <span class="lg shut"></span>закрыто <span class="lg home"></span>Россия</p>
-    </div>
-    </section>
-
-
     <section class="band home-buddy">
       <h2>Не обязательно уезжать одному</h2>
       <div id="buddy"></div>
@@ -138,9 +139,9 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612211640"></script>
-  <script src="globe.js?v=202612211640"></script>
-  <script src="app.js?v=202612211640"></script>
-  <script src="route.js?v=202612211640"></script>
+  <script src="common.js?v=202612211650"></script>
+  <script src="globe.js?v=202612211650"></script>
+  <script src="app.js?v=202612211650"></script>
+  <script src="route.js?v=202612211650"></script>
 </body>
 </html>
