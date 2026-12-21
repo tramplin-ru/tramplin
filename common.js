@@ -73,6 +73,7 @@ window.T = (() => {
     $("bar").innerHTML = `
       <a class="logo" href="./" aria-label="Трамплин, на главную">${logo}</a>
       <nav>${PAGES.map(([id, href, name]) => `<a href="${href}"${id === page ? ' aria-current="page"' : ""}>${name}</a>`).join("")}</nav>
+      <button id="sbtn" class="sbtn" type="button" aria-label="Поиск по сайту" title="Поиск: Ctrl+K или /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Поиск</span></button>
       <a class="tg-top" href="${CHANNEL}" rel="noopener noreferrer" target="_blank" aria-label="Канал Трамплина в Telegram">${TG_ICO}<span>Канал</span></a>
       <button id="theme" class="theme" type="button" aria-label="Переключить тему">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -83,11 +84,12 @@ window.T = (() => {
       <div class="f-cols">
         <div><a class="logo" href="./">${logo}</a>
           <p>Некоммерческий гайд для граждан России. Собираем пути переезда, которые реально открыты россиянам, — для тех, кому помочь некому.</p>
+          <p class="f-safe">Без трекеров, cookies и регистрации. Мы не просим почту и телефон, а ответы в анкете остаются в вашем браузере. <a href="o-proekte.html#privatnost">Подробнее</a></p>
           <p class="f-tg"><a href="${CHANNEL}" rel="noopener noreferrer" target="_blank">Канал в Telegram: обновления правил →</a><br>${COMPANIONS ? `<a href="${esc(COMPANIONS)}" rel="noopener noreferrer" target="_blank">Чат попутчиков →</a> · <a href="o-proekte.html#pravila">правила</a>` : `Чат попутчиков <span class="soon-tag">скоро</span>`}</p></div>
         <nav class="f-nav" aria-label="Разделы"><h3>Разделы</h3>${FOOT_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
       </div>
       <div class="f-sub">
-        <span>2026 · Трамплин · гайд для граждан России</span>
+        <span>2026 · Трамплин · гайд для граждан России. Не юридическая консультация: правила меняются, перед поездкой сверяйтесь с официальным источником по ссылке у каждого пути.</span>
         <a href="https://github.com/tramplin-ru/tramplin/issues/new" rel="noopener noreferrer" target="_blank">Сообщить об ошибке или предложить путь</a>
         <a href="${COMPANIONS}" rel="noopener noreferrer" target="_blank">Спросить в чате</a>
       </div>`;
