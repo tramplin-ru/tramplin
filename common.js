@@ -242,6 +242,20 @@ window.T = (() => {
     navigator.clipboard?.writeText(location.href).then(() => { a.textContent = "ссылка скопирована"; });
   });
 
+  // ---------- Особые риски (воинский учёт, преследование, ЛГБТ) ----------
+  // В ссылке хранятся только нейтральные коды: r=1.3
+  const LEVEL = { high: ["высокий риск", "hi"], mid: ["есть риски", "mid"], low: ["риск ниже", "ok"] };
+  function riskNotes(d, flags, cc) {
+    return (d.risks || []).filter((k) => flags.includes(k.code)).map((k) => ({ k, c: k.countries?.[cc] })).filter((x) => x.c);
+  }
+  function riskChips(d, flags, name = "risk") {
+    return (d.risks || []).map((k) => `<label><input type="checkbox" name="${name}" value="${esc(k.code)}"${flags.includes(k.code) ? " checked" : ""}><span>${esc(k.label)}</span></label>`).join("");
+  }
+  function riskBlock(notes) {
+    if (!notes.length) return "";
+    return `<div class="risk-box">${notes.map(({ k, c }) => `<p><b class="risk ${LEVEL[c.level]?.[1] || "mid"}">${esc(k.short)}: ${esc(LEVEL[c.level]?.[0] || "")}.</b> ${esc(c.text)}</p>`).join("")}<p class="small"><a href="bezopasnost.html#riski">Что проверить до выезда и источники →</a></p></div>`;
+  }
+
   function card(d, e) {
     const { r, g = [] } = e;
     const lang = r.languages.map((l) => lvl(l.level) <= 0 ? `${LANG[l.lang]} (учат на месте)` : `${LANG[l.lang]} ${l.level}`).join(", ");
@@ -268,6 +282,7 @@ window.T = (() => {
         <p class="brief">${esc(brief)}</p>
         ${r.noBlock ? `<p class="noblock">Блок-счёт и справка о крупной сумме на счёте не нужны.</p>` : ""}
         ${r.type === "scholarship" ? `<p class="tip-in"><b>Когда начинать.</b> На стипендии подаются за 8–10 месяцев до учёбы, апостиль на аттестат в России делают от 5 до 25 рабочих дней. <a href="podgotovka.html">План подготовки по месяцам →</a></p>` : ""}
+        ${riskBlock(e.risk || [])}
         ${hard.length ? `<p class="gap"><b>Не хватает:</b> ${hard.map((x) => esc(x.text.charAt(0).toLowerCase() + x.text.slice(1))).join("; ")}</p>` : ""}
         ${r.selection ? `<p><b>Что смотрят при отборе.</b> ${gloss(esc(r.selection))}</p>` : ""}
         <ul>${r.facts.map((f) => `<li>${gloss(esc(f))}</li>`).join("")}</ul>
@@ -308,5 +323,5 @@ window.T = (() => {
 
   chrome();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-  return { $, esc, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, card, board, gloss, STATUS };
+  return { $, esc, riskNotes, riskChips, riskBlock, LEVEL, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, card, board, gloss, STATUS };
 })();

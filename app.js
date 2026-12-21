@@ -17,6 +17,7 @@
       edu: $("edu").value,
       zagran: $("zagran").value,
       urgent: $("urgent").checked,
+      risks: [...document.querySelectorAll("#risks input:checked")].map((i) => i.value),
       langs,
     };
   }
@@ -58,6 +59,8 @@
     if ($("onlyEnRu").checked) q.set("enru", "1");
     if ($("ground").checked) q.set("ground", "1");
     if ($("urgent").checked) q.set("urgent", "1");
+    const rk = [...document.querySelectorAll("#risks input:checked")].map((i) => i.value);
+    if (rk.length) q.set("r", rk.join("."));
     if (done) q.set("done", done);
     history.replaceState(null, "", "#" + q);
   }
@@ -85,7 +88,7 @@
     const FAST = ["live", "nomad", "work"];
     const doc = (r) => T.country(d, r.cc)?.doc || "foreign";
     let all = d.routes.filter((r) => p.types.includes(r.type) && (!p.onlyEnRu || enRu(r)) && (!p.urgent || FAST.includes(r.type)))
-      .map((r) => evaluate(byLand(d, { ...r, doc: doc(r) }, p), p));
+      .map((r) => ({ ...evaluate(byLand(d, { ...r, doc: doc(r) }, p), p), risk: T.riskNotes(d, p.risks, r.cc) }));
     if (p.urgent) tab = "now";
     $("tabs").style.display = p.urgent ? "none" : "";
     $("results").classList.toggle("urgent-on", p.urgent);
@@ -161,6 +164,9 @@
 
   data().then((d) => {
     cached = d;
+    const rq = (new URLSearchParams(location.hash.slice(1)).get("r") || "").split(".");
+    $("risks").innerHTML = T.riskChips(d, rq);
+    if (rq.some(Boolean)) $("form").querySelector(".more").open = true;
     const nc = new Set(d.routes.map((r) => r.cc).filter((c) => c !== "eu")).size;
     $("stats").innerHTML = !d.routes.length ? ["база обновляется: добавляем только проверенное", `обновлено <b>${date(d.meta.updated)}</b>`].map((x) => `<li>${x}</li>`).join("") : [`<a href="istochniki.html"><b>${d.routes.length}</b> ${plural(d.routes.length, "путь", "пути", "путей")} с источниками</a>`, `<b>${nc}</b> ${plural(nc, "страна", "страны", "стран")}${d.routes.some((r) => r.cc === "eu") ? " и ЕС" : ""}`, "база пополняется: только проверенное", `проверено <b>${date(d.meta.updated)}</b>`].map((x) => `<li>${x}</li>`).join("");
     const upd = () => { render(d); toHash(); links(); };

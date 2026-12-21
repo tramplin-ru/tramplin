@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ffd400">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612211619">
+  <link rel="stylesheet" href="style.css?v=202612211633">
 </head>
 <body data-page="builder">
   <header id="bar" class="top band"></header>
@@ -42,10 +42,13 @@
       <button type="button" class="btn2 quiet" id="b-example">Показать пример</button>
       <button type="button" class="btn2 quiet" id="b-reset">Начать заново</button>
     </p>
+    <div class="b-risk noprint"><span class="label">Особые риски</span><div class="chips" id="b-risks"></div></div>
     <div class="b-wrap">
       <aside class="b-pal noprint" id="b-pal" aria-label="Блоки для маршрута"></aside>
       <div>
+        <div class="pits special b-before" id="b-before" hidden></div>
         <div class="b-lanes" id="b-lanes"></div>
+        <p class="noprint"><button type="button" class="lane-add" id="b-add" data-more hidden>+ План В</button></p>
       </div>
     </div>
     <div id="b-cmp"></div>
@@ -55,7 +58,7 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612211619"></script>
-  <script src="builder.js?v=202612211619"></script>
+  <script src="common.js?v=202612211633"></script>
+  <script src="builder.js?v=202612211633"></script>
 </body>
 </html>

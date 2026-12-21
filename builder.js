@@ -33,7 +33,7 @@
     }
 
     // ---------- Состояние ----------
-    let plans = [], haveZagran = false, demo = false;
+    let plans = [], haveZagran = false, demo = false, flags = [];
     const example = () => (B.examples || []).map((e) => ({ name: e.name, steps: e.steps.map((st, si) => st.filter((id) => blocks.get(id)?.kind === STEPS[si][0])) }));
     const blank = (i) => ({ name: `План ${LETTERS[i]}`, steps: [[], [], []] });
     function fromHash() {
@@ -46,6 +46,7 @@
         plans.push({ name: name.slice(0, 40) || `План ${LETTERS[i]}`, steps });
       });
       haveZagran = q.get("zg") === "1";
+      flags = (q.get("r") || "").split(".").filter((x) => (d.risks || []).some((k) => k.code === x));
       // Первый вход: показываем готовый пример одного плана, чтобы сразу были видны цифры и сроки
       demo = !plans.length && !q.has("add");
       if (!plans.length) plans = demo && example().length ? example().slice(0, 1) : [blank(0)];
@@ -59,6 +60,7 @@
       const q = new URLSearchParams();
       plans.forEach((p, i) => q.set(KEYS[i], [p.name, ...p.steps.map((s) => s.join("."))].join("~")));
       if (haveZagran) q.set("zg", "1");
+      if (flags.length) q.set("r", flags.join("."));
       history.replaceState(null, "", location.pathname + "#" + q);
     }
     function add(pi, id, before) {
@@ -99,10 +101,14 @@
       if (next.some((b) => ["study", "scholarship"].includes(b.route.type)) && !ids.has("p-apost")) warn.push("Для учёбы почти всегда нужен апостиль на аттестат или диплом, его делают за 5 рабочих дней, а с запросами — до 25.");
       if (moves.some((b) => b.route.confidence === "low")) warn.push("Часть данных — ориентир по опыту людей. Перепроверьте по источникам в карточке.");
       if (moves.some((b) => b.route.difficulty === "hard")) warn.push("В плане есть путь с большим количеством бюрократии: заложите время и запас денег.");
+      // Особые риски: по странам плана и то, что важно ещё до выезда
+      const special = [];
+      for (const cc of new Set(moves.map((b) => b.cc))) for (const n of T.riskNotes(d, flags, cc)) special.push({ ...n, name: country(d, cc)?.name || cc });
+      const before = (d.risks || []).filter((k) => flags.includes(k.code) && k.before && moves.length);
       const empty = !p.steps.flat().length;
-      return { prep, entry, next, moveEUR, prepEUR, prepRUB, prepDays, prepMin, reserve, total: moveEUR + prepEUR, warn, empty };
+      return { prep, entry, next, moveEUR, prepEUR, prepRUB, prepDays, prepMin, reserve, total: moveEUR + prepEUR, warn, empty, special, before };
     }
-    const risk = (k) => k.warn.length <= 1 ? ["невысокий", "ok"] : k.warn.length <= 3 ? ["средний", "mid"] : ["высокий", "hi"];
+    const risk = (k) => k.special.some((x) => x.c.level === "high") ? ["высокий", "hi"] : k.warn.length + k.special.filter((x) => x.c.level === "mid").length <= 1 ? ["невысокий", "ok"] : k.warn.length <= 3 ? ["средний", "mid"] : ["высокий", "hi"];
     const when = (k) => !k.prepDays ? "сразу, документы готовы" : k.prepMin === k.prepDays ? `через ~${days(k.prepDays)}` : `через ${k.prepMin}–${days(k.prepDays)}`;
 
     // ---------- Отрисовка ----------
@@ -154,6 +160,7 @@
             <li><span>Выехать можно</span><b>${when(k)}</b></li>
             <li><span>Риск</span><b class="risk ${rc}">${rl}</b></li>
           </ul>
+          ${k.special.length ? `<div class="pits special"><p><b>Особые риски</b></p><ul>${k.special.map((x) => `<li><b class="risk ${T.LEVEL[x.c.level]?.[1]}">${esc(x.name)} · ${esc(x.k.short)}:</b> ${esc(x.c.text)}</li>`).join("")}</ul><p class="small"><a href="bezopasnost.html#riski">Источники и что проверить →</a></p></div>` : ""}
           ${k.warn.length ? `<div class="pits"><p><b>Подводные камни</b></p><ul>${k.warn.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : `<p class="small ok">Явных пробелов не видно. Всё равно перепроверьте правила по источникам.</p>`}`}
         </div>
       </section>`;
@@ -171,6 +178,7 @@
           ${row("Выехать можно", (k) => `${when(k)}${k.prepDays === fastest ? "<small>быстрее всех</small>" : ""}`)}
           ${row("Страна входа", (k) => k.entry[0] ? `${flag(k.entry[0].cc)}${esc(k.entry[0].c.name)}<small>${esc(k.entry[0].c.entry || "")}</small>` : "не выбрана")}
           ${row("Как остаться дольше", (k) => k.next.length ? k.next.map((b) => esc(b.title)).join("; ") : "не выбрано")}
+          ${flags.length ? row("Особые риски", (k) => k.special.length ? k.special.map((x) => `${esc(x.name)}: ${esc(T.LEVEL[x.c.level]?.[0] || "")}`).join("<br>") : "нет данных по странам плана") : ""}
           ${row("Подводных камней", (k) => `${k.warn.length} · риск ${risk(k)[0]}`)}
         </div>`;
     }
@@ -181,13 +189,18 @@
           <ul>${list.map(paletteItem).join("") || `<li class="slot-e">${kind === "next" ? "Пока проверен только один такой путь — добавляем по мере проверки." : "Скоро."}</li>`}</ul></div>`;
       }).join("");
       $("b-lanes").style.setProperty("--n", plans.length);
-      $("b-lanes").innerHTML = plans.map(lane).join("") + (plans.length < 3 ? `<button type="button" class="lane-ghost noprint" data-more>${plans.length === 1 ? "+ Сравнить с другим планом" : `+ План ${LETTERS[plans.length]}`}<small>Соберите вариант рядом и сравните деньги, сроки и риски</small></button>` : "");
-      $("b-lanes").style.setProperty("--n", Math.min(plans.length + 1, 3));
+      const pre = (d.risks || []).filter((k) => flags.includes(k.code) && k.before);
+      $("b-before").innerHTML = pre.length ? `<p><b>До выезда</b></p><ul>${pre.map((k) => `<li><b>${esc(k.short)}:</b> ${esc(k.before)}</li>`).join("")}</ul>` : "";
+      $("b-before").hidden = !pre.length;
+      $("b-lanes").innerHTML = plans.map(lane).join("") + (plans.length === 1 ? `<button type="button" class="lane-ghost noprint" data-more>${plans.length === 1 ? "+ Сравнить с другим планом" : `+ План ${LETTERS[plans.length]}`}<small>Соберите вариант рядом и сравните деньги, сроки и риски</small></button>` : "");
+      $("b-lanes").style.setProperty("--n", Math.max(plans.length, 2));
+      $("b-add").hidden = plans.length !== 2;
       $("b-demo").hidden = !demo;
       $("b-example").style.display = demo ? "none" : "";
       $("b-reset").style.display = demo || !plans.some((p) => p.steps.flat().length) ? "none" : "";
       $("b-cmp").innerHTML = compare();
       $("b-zg").checked = haveZagran;
+      if (!$("b-risks").dataset.ready) { $("b-risks").innerHTML = T.riskChips(d, flags, "brisk"); $("b-risks").dataset.ready = "1"; }
       const sum = plans.map((p) => `${p.name}: ${eur(calc(p).total)}`).join(", ");
       $("b-tg").href = "https://t.me/share/url?" + new URLSearchParams({ url: location.href, text: `Мой план переезда (${sum}). Проверьте, нет ли подводных камней` });
     }
@@ -204,6 +217,7 @@
       if (dp) { plans.splice(+dp.dataset.dropPlan, 1); update(); return; }
     });
     $("b-zg").addEventListener("change", () => { haveZagran = $("b-zg").checked; update(); });
+    $("b-risks").addEventListener("change", () => { flags = [...$("b-risks").querySelectorAll("input:checked")].map((i) => i.value); update(); });
     $("b-lanes").addEventListener("change", (ev) => {
       if (!ev.target.classList.contains("lane-n")) return;
       const pi = +ev.target.closest(".lane").dataset.plan;
