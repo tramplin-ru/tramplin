@@ -1057,3 +1057,4 @@ h2 { letter-spacing: -.02em; }
 .f-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 .f-nav { display: block; columns: 2; column-gap: 40px; } .f-nav h3 { column-span: all; } .f-nav a { display: block; break-inside: avoid; }
 @media (max-width: 700px) { .f-cols { grid-template-columns: minmax(0, 1fr); } }
+.lg.lim { background: light-dark(#8fb0ec, #4f7fd9); }

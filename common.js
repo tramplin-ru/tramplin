@@ -7,7 +7,7 @@ window.T = (() => {
     ru: "русский", en: "английский", es: "испанский", de: "немецкий",
     tr: "турецкий", sr: "сербский", ko: "корейский", local: "язык страны",
   };
-  const TYPE = { live: "жить без визы", nomad: "обмен трудом", study: "учёба", scholarship: "стипендия", volunteer: "волонтёрство", work: "работа" };
+  const TYPE = { asylum: "гуманитарная виза", live: "жить без визы", nomad: "обмен трудом", study: "учёба", scholarship: "стипендия", volunteer: "волонтёрство", work: "работа" };
   const VISA = { open: ["визы дают", "ok"], restricted: ["виза с условиями", "warn"], unknown: ["визу проверить", "warn"], closed: ["закрыто", "warn"] };
   const STATUS = { open: "открыто", restricted: "с условиями", unknown: "проверить", closed: "закрыто" };
   const CONF = { high: "Проверено по официальным правилам", medium: "Частично проверено по официальным источникам", low: "Ориентир по опыту людей — проверьте перед поездкой" };
@@ -149,6 +149,7 @@ window.T = (() => {
   function gaps(r, p) {
     const out = [];
     const [minAge, maxAge] = r.age;
+    if (r.forRisks && !(p.risks || []).some((x) => r.forRisks.includes(x))) out.push({ fatal: true, text: "Только если в России грозит преследование: отметьте «Особые риски»" });
     if (p.age > maxAge) out.push({ fatal: true, text: `Только до ${maxAge + 1} лет` });
     if (p.age < minAge) out.push({ months: (minAge - p.age) * 12, text: `Можно с ${minAge} лет` });
     for (const req of r.languages) {

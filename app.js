@@ -23,7 +23,7 @@
   }
 
   const GOALS = {
-    all: ["live", "nomad", "study", "scholarship", "volunteer", "work"],
+    all: ["live", "nomad", "study", "scholarship", "volunteer", "work", "asylum"],
     nomad: ["nomad", "volunteer"], live: ["live"], study: ["study", "scholarship"], work: ["work"],
     scholarship: ["scholarship"], volunteer: ["volunteer", "nomad"],
   };

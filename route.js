@@ -3,8 +3,8 @@
 // Выбор хранится в адресе после # (ключ a, тот же формат, что в «Сравнить планы»).
 {
   const { $, esc, eur, data, flag, country, evaluate } = window.T;
-  const ENTRY = ["live", "nomad", "volunteer"], NEXT = ["work", "study", "scholarship"];
-  const TYPE = { live: "жить без визы", nomad: "жильё за помощь", volunteer: "волонтёрство", work: "работа", study: "учёба", scholarship: "стипендия" };
+  const ENTRY = ["live", "nomad", "volunteer", "asylum"], NEXT = ["work", "study", "scholarship"];
+  const TYPE = { asylum: "гуманитарная виза", live: "жить без визы", nomad: "жильё за помощь", volunteer: "волонтёрство", work: "работа", study: "учёба", scholarship: "стипендия" };
   const days = (n) => { const m = n % 10, h = n % 100; return `${n} ${m === 1 && h !== 11 ? "день" : m >= 2 && m <= 4 && (h < 12 || h > 14) ? "дня" : "дней"}`; };
   const mon = (n) => { const m = n % 10, h = n % 100; return `${n} ${m === 1 && h !== 11 ? "месяц" : m >= 2 && m <= 4 && (h < 12 || h > 14) ? "месяца" : "месяцев"}`; };
 

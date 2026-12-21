@@ -77,8 +77,8 @@
 
     const dark = () => document.documentElement.classList.contains("is-dark");
     const colors = () => dark()
-      ? { sea: "#1b2747", land: "#2b2e3a", edge: "#0f1014", home: "#4a4d5a", go: "#ffd400", now: "#ff7a5c", shut: "#8a2440", ink: "#efede6" }
-      : { sea: "#bfe3fb", land: "#f4f2ec", edge: "#121212", home: "#d4d0c6", go: "#ffd400", now: "#e5533a", shut: "#7d1f3a", ink: "#121212" };
+      ? { sea: "#1b2747", land: "#2b2e3a", edge: "#0f1014", home: "#4a4d5a", lim: "#4f7fd9", go: "#ffd400", now: "#ff7a5c", shut: "#8a2440", ink: "#efede6" }
+      : { sea: "#bfe3fb", land: "#f4f2ec", edge: "#121212", home: "#d4d0c6", lim: "#8fb0ec", go: "#ffd400", now: "#e5533a", shut: "#7d1f3a", ink: "#121212" };
 
     // Слой «уровень свобод»: категории индекса, цвета от красного к зелёному
     let mode = "routes";
@@ -96,6 +96,7 @@
       if ((cc === ORDER[target] && arcT > 0.95) || cc === hover) return k.now;
       if (cc === "ru") return k.home;
       if (byCc[cc]?.status === "closed") return k.shut;
+      if (byCc[cc]?.status === "restricted" && withRoutes.has(cc)) return k.lim;
       if (withRoutes.has(cc)) return k.go;
       return k.land;
     }

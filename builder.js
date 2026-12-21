@@ -8,7 +8,7 @@
     ["entry", "Точка входа", "Куда уезжаете первым: страна, где можно жить без визы."],
     ["next", "Дальше: легализация", "Как остаться законно: работа по договору, учёба, ВНЖ."],
   ];
-  const ENTRY = ["live", "nomad", "volunteer"], NEXT = ["work", "study", "scholarship"];
+  const ENTRY = ["live", "nomad", "volunteer", "asylum"], NEXT = ["work", "study", "scholarship"];
   const LETTERS = ["А", "Б", "В"], KEYS = ["a", "b", "c"];
   const days = (n) => { const m = n % 10, h = n % 100; return `${n} ${m === 1 && h !== 11 ? "день" : m >= 2 && m <= 4 && (h < 12 || h > 14) ? "дня" : "дней"}`; };
 
