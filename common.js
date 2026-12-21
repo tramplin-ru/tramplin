@@ -78,8 +78,26 @@ window.T = (() => {
       <button id="theme" class="theme" type="button" aria-label="Переключить тему">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-      </button>`;
+      </button>
+      <button id="burger" class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>`;
+    $("bar").insertAdjacentHTML("afterend", `<div id="mnav" class="mnav" hidden></div>`);
     const FOOT_NAV = [["./", "Подбор путей"], ["marshrut.html", "Собрать маршрут"], ["strany.html", "Все страны"], ["raschet.html", "Калькулятор переезда"], ["podgotovka.html", "План подготовки"], ["shablony.html", "Шаблоны писем"], ["srochno.html", "Уехать срочно"], ["bezopasnost.html", "Если дома небезопасно"], ["bezopasnost.html#pomosh", "Кто помогает"], ["zhilyo.html", "Где жить дёшево"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]];
+    const here = location.pathname.split("/").pop() || "./";
+    const MNAV = [["Главное", [["./", "Собрать маршрут"], ["strany.html", "Все страны"], ["raschet.html", "Сколько стоит переезд"], ["podgotovka.html", "План подготовки"], ["marshrut.html", "Сравнить планы"]]],
+      ["Если трудно", [["srochno.html", "Уехать срочно"], ["bezopasnost.html", "Если дома небезопасно"], ["bezopasnost.html#pomosh", "Кто помогает бесплатно"]]],
+      ["Ещё", [["zhilyo.html", "Где жить дёшево"], ["shablony.html", "Шаблоны писем"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]]]];
+    $("mnav").innerHTML = MNAV.map(([h, l]) => `<div class="mnav-g"><h3>${h}</h3>${l.map(([href, t]) => `<a href="${href}"${href === here || (here === "index.html" && href === "./") ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</div>`).join("")
+      + `<a class="mnav-tg" href="${CHANNEL}" rel="noopener noreferrer" target="_blank">${TG_ICO} Канал с обновлениями</a>`;
+    const setMenu = (open) => {
+      document.documentElement.style.setProperty("--bar-h", $("bar").getBoundingClientRect().bottom + "px");
+      $("mnav").hidden = !open;
+      $("burger").setAttribute("aria-expanded", open);
+      $("bar").classList.toggle("open", open);
+      document.documentElement.classList.toggle("menu-open", open);
+    };
+    $("burger").addEventListener("click", () => setMenu($("mnav").hidden));
+    $("mnav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    matchMedia("(min-width: 761px)").addEventListener("change", (m) => m.matches && setMenu(false));
     $("foot").innerHTML = `
       <div class="f-cols">
         <div><a class="logo" href="./">${logo}</a>

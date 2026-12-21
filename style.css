@@ -1273,3 +1273,34 @@ nav a { white-space: nowrap; }
 .sdlg-f input::-webkit-search-cancel-button { display: none; }
 .sres-e a { display: inline; padding: 0; color: var(--accent); text-decoration: underline; }
 main [id] { scroll-margin-top: 84px; }
+
+/* ===== Мобильное меню ===== */
+.burger, .mnav { display: none; }
+@media (max-width: 760px) {
+  .top { flex-wrap: nowrap; gap: 8px; }
+  .top > nav { display: none; }
+  .top .logo { margin-right: auto; }
+  .theme, .tg-top { margin-left: 0; }
+  .tg-top, .theme, .sbtn { width: 42px; height: 42px; min-height: 42px; }
+  .burger { display: grid; place-content: center; gap: 5px; width: 42px; height: 42px; flex: none; border: 1px solid var(--hair); border-radius: 50%; background: var(--card); cursor: pointer; padding: 0; }
+  .burger span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .2s, opacity .2s; }
+  .top.open .burger { background: var(--ink); border-color: var(--ink); }
+  .top.open .burger span { background: var(--bg); }
+  .top.open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .top.open .burger span:nth-child(2) { opacity: 0; }
+  .top.open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mnav:not([hidden]) { display: block; position: fixed; left: 0; right: 0; top: 63px; bottom: 0; z-index: 40; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 100px; background: var(--bg); border-top: 1px solid var(--hair); animation: mnav-in .18s ease-out; }
+  .mnav-g { padding: 12px 0; border-bottom: 1px solid var(--hair); }
+  .mnav-g h3 { margin: 0 0 4px; font: 600 12.5px/1.2 Onest, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .mnav a { display: block; padding: 11px 0; font: 600 19px/1.25 Onest, system-ui, sans-serif; color: var(--ink); text-decoration: none; }
+  .mnav a[aria-current=page] { color: var(--accent); }
+  .mnav a.mnav-tg { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 16px; color: var(--accent); }
+  .mnav-tg svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+  :root.menu-open, :root.menu-open body { overflow: hidden; }
+}
+@keyframes mnav-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .mnav { animation: none !important; } .burger span { transition: none; } }
+@media (max-width: 760px) {
+  .mnav:not([hidden]) { top: var(--bar-h, 63px); }
+}
+@media (max-width: 380px) { .top .tg-top { display: none; } }
