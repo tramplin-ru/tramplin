@@ -77,8 +77,8 @@
 
     const dark = () => document.documentElement.classList.contains("is-dark");
     const colors = () => dark()
-      ? { sea: "#1b2747", land: "#2b2e3a", edge: "#0f1014", home: "#33353f", lim: "#4f7fd9", go: "#ffd400", now: "#ff7a5c", shut: "#5b3440", ink: "#efede6" }
-      : { sea: "#bfe3fb", land: "#f4f2ec", edge: "#121212", home: "#e6e2d8", lim: "#8fb0ec", go: "#ffd400", now: "#e5533a", shut: "#dcc3c8", ink: "#121212" };
+      ? { sea: "#14262e", land: "#2b2e3a", edge: "#0f1014", home: "#2a2c35", lim: "#2f7f99", go: "#e2652f", now: "#74c3dd", shut: "#4a4950", ink: "#efede6" }
+      : { sea: "#d3e8ef", land: "#f4f2ec", edge: "#121212", home: "#e9e5dc", lim: "#8cc3d4", go: "#e2652f", now: "#1f6f8b", shut: "#b3aea6", ink: "#121212" };
 
     // Слой «уровень свобод»: категории индекса, цвета от красного к зелёному
     let mode = "routes";

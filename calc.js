@@ -1,7 +1,7 @@
 "use strict";
 {
   const { $, esc, eur, data, flag } = window.T;
-  const COLORS = ["#121212", "#ffd400", "#2340f5", "#8fa0ff", "#0b8a47", "#e5533a", "#7a5af8", "#9b9b9b"];
+  const COLORS = ["#121212", "#e2652f", "#1f6f8b", "#8fa0ff", "#0b8a47", "#e5533a", "#7a5af8", "#9b9b9b"];
 
   data().then((d) => {
     if (d.zeroPlan) $("zero-plan").innerHTML = T.plan("z", d.zeroPlan, "План на 8 недель");
