@@ -819,3 +819,4 @@ body.dragging .slot-e { border-color: var(--accent); }
 .qexit { background: var(--bg); color: var(--ink); border: 1px solid var(--hair); box-shadow: 0 2px 10px rgb(0 0 0 / .08); font: 600 14px/1 system-ui, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; }
 .qexit:hover, .qexit:focus-visible { background: var(--soft); color: var(--ink); border-color: var(--ink); outline: none; }
 .qexit kbd { color: var(--muted); border-color: var(--hair); opacity: 1; }
+.safe-note { font-size: 14px; color: var(--muted); margin: 14px 0 0; } .safe-note a { color: var(--accent); }
