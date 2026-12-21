@@ -110,8 +110,8 @@
       const c = b.cc ? country(d, b.cc) : null;
       return `<li class="blk k-${b.kind}" draggable="true" data-id="${esc(b.id)}">
         <span class="blk-t">${c ? flag(b.cc) : ""}<b>${esc(b.title)}</b></span>
-        <span class="blk-m">${b.kind === "prep" ? `${b.rub ? `${b.rub.toLocaleString("ru-RU")} ₽` : "бесплатно"} · до ${days(b.days[1])}` : `от ~${eur(b.eur)}`}</span>
-        <span class="blk-add">${plans.length === 1 ? `<button type="button" data-add="0">+ В план</button>` : plans.map((_, i) => `<button type="button" data-add="${i}" aria-label="Добавить «${esc(b.title)}» в ${esc(plans[i].name)}">+ ${LETTERS[i]}</button>`).join("")}</span>
+        <span class="blk-row"><span class="blk-m">${b.kind === "prep" ? `${b.rub ? `${b.rub.toLocaleString("ru-RU")} ₽` : "бесплатно"} · до ${days(b.days[1])}` : `от ~${eur(b.eur)}`}</span>
+        <span class="blk-add">${plans.length === 1 ? `<button type="button" data-add="0">+ В план</button>` : plans.map((_, i) => `<button type="button" data-add="${i}" aria-label="Добавить «${esc(b.title)}» в ${esc(plans[i].name)}">+ ${LETTERS[i]}</button>`).join("")}</span></span>
       </li>`;
     }
     // Сколько карточка добавляет к сумме: второй путь в той же стране не платит за переезд ещё раз
@@ -184,7 +184,8 @@
       $("b-lanes").innerHTML = plans.map(lane).join("") + (plans.length < 3 ? `<button type="button" class="lane-ghost noprint" data-more>${plans.length === 1 ? "+ Сравнить с другим планом" : `+ План ${LETTERS[plans.length]}`}<small>Соберите вариант рядом и сравните деньги, сроки и риски</small></button>` : "");
       $("b-lanes").style.setProperty("--n", Math.min(plans.length + 1, 3));
       $("b-demo").hidden = !demo;
-      $("b-example").style.display = $("b-reset").style.display = demo ? "none" : "";
+      $("b-example").style.display = demo ? "none" : "";
+      $("b-reset").style.display = demo || !plans.some((p) => p.steps.flat().length) ? "none" : "";
       $("b-cmp").innerHTML = compare();
       $("b-zg").checked = haveZagran;
       const sum = plans.map((p) => `${p.name}: ${eur(calc(p).total)}`).join(", ");
