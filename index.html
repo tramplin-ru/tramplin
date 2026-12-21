@@ -28,30 +28,19 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ffd400">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612211633">
+  <link rel="stylesheet" href="style.css?v=202612211640">
 </head>
 <body data-page="index">
   <header id="bar" class="top band"></header>
 
-  <section class="hero band" id="top">
-    <div class="hero-text">
-      <h1>Ни денег, ни связей? <mark>Не проблема.</mark></h1>
-      <p class="lead"><b>Гайд для граждан России 17–25 лет.</b> Ответьте на 4 вопроса, и мы покажем, куда реально уехать жить или учиться без денег и поддержки.</p>
-      <ul class="facts" id="stats"></ul>
-      <div class="cta"><a class="btn2 hot" href="srochno.html">Уехать завтра: куда без визы →</a><a class="btn2" href="marshrut.html">Собрать свой маршрут →</a><a class="btn2" href="strany.html">Все страны →</a></div>
-      <p class="safe-note">Пользуетесь общим телефоном или компьютером? <a href="bezopasnost.html#sledy">Как не оставить следов</a> · «Быстрый выход» в углу экрана.</p>
-    </div>
-    <div class="globe" id="globe" role="img" aria-label="Карта: от Москвы по очереди подсвечиваются страны, куда можно уехать">
-      <canvas tabindex="0" aria-label="Карта. Стрелки двигают, плюс и минус приближают"></canvas>
-      <div class="g-zoom"><button type="button" data-zoom="1.5" aria-label="Приблизить">+</button><button type="button" data-zoom="0.667" aria-label="Отдалить">−</button><button type="button" data-zoom="0" aria-label="Вернуть масштаб">⟲</button></div>
-      <div class="g-label" hidden></div>
-      <p class="g-legend"><span class="lg go"></span>есть пути <span class="lg shut"></span>закрыто <span class="lg home"></span>Россия</p>
-    </div>
-  </section>
-
   <main>
-    <section id="match" class="band quiz">
-      <form id="form" autocomplete="off">
+    <section class="rs band" id="route">
+      <div class="rs-top">
+        <div class="rs-head">
+          <h1>Ни денег, ни связей? <mark>Соберите маршрут.</mark></h1>
+          <p class="rs-lead">Для граждан России 17–25 лет. <a href="srochno.html">Уехать завтра →</a> · <a href="bezopasnost.html#sledy">Как не оставить следов</a></p>
+        </div>
+      <form id="form" class="rs-form" autocomplete="off">
         <div class="q">
           <label>Мне лет<input id="age" type="number" inputmode="numeric" min="14" max="60" value="19"><small class="hint">У многих программ есть предел по возрасту.</small></label>
           <label>Накоплено, €<input id="savings" type="number" inputmode="numeric" min="0" step="100" value="300"><small class="hint">Что будет на руках к отъезду. <a href="raschet.html#zero">Сколько нужно?</a></small><span class="quick-sum" role="group" aria-label="Быстрый выбор суммы"><button type="button" data-sum="0">0</button><button type="button" data-sum="500">до 500 €</button><button type="button" data-sum="1500">до 1500 €</button></span></label>
@@ -69,20 +58,23 @@
             </select>
             <small class="hint" id="zagran-hint"></small>
           </label>
-          <label>Что ищу
+        </div>
+        <details class="more">
+          <summary>Ещё: цель, срочность, доход, языки, особые риски</summary>
+          <div class="q">
+            <label>Что ищу
             <select id="goal">
               <option value="all">всё подряд</option><option value="nomad">жить за еду и крышу, волонтёрство</option>
               <option value="study">учёбу и стипендии</option><option value="live">просто переехать</option><option value="work">работу</option>
             </select>
             <small class="hint" id="goal-hint"></small>
           </label>
-        </div>
+          </div>
         <div class="toggles">
           <label class="toggle ground-t"><input type="checkbox" id="ground"><span></span><em class="t-txt" id="ground-txt">Еду по земле — дешевле</em></label>
           <label class="toggle urgent-t"><input type="checkbox" id="urgent"><span></span><em class="t-txt">Нужно уехать срочно или дома небезопасно</em></label>
         </div>
-        <details class="more">
-          <summary>Уточнить: доход, образование, другие языки</summary>
+
           <div class="q">
             <label>Откладываю в месяц, €<input id="save" type="number" inputmode="numeric" min="0" step="50" value="300"></label>
             <label>На жизнь в месяц, €<input id="income" type="number" inputmode="numeric" min="0" step="50" value="900"></label>
@@ -106,13 +98,38 @@
           <label class="toggle"><input type="checkbox" id="onlyEnRu"><span></span>Учиться только на английском или русском</label>
         </details>
       </form>
+      </div>
+      <div class="rs-grid">
+        <section class="rs-col"><p class="rs-h s0"><span>1</span>Подготовка в России<small>отметьте нужное</small></p><div class="rs-list" id="rs-1"></div></section>
+        <section class="rs-col"><p class="rs-h s1"><span>2</span>Куда сначала<small>выберите одно</small></p><div class="rs-list" id="rs-2"></div></section>
+        <section class="rs-col"><p class="rs-h s2"><span>3</span>Как остаться<small>выберите одно</small></p><div class="rs-list" id="rs-3"></div></section>
+        <aside class="rs-col rs-sum" id="rs-sum" aria-live="polite"></aside>
+      </div>
+      <div class="rs-bar noprint" id="rs-bar"></div>
     </section>
 
-    <section class="band results" style="padding-top:12px">
+    <section class="band results" id="all">
+      <h2 class="sec-h">Все пути подробно</h2>
       <div class="tabs" id="tabs" role="tablist"></div>
       <div id="results"></div>
       <p class="share"><a class="btn2 main" id="tg" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 7 3-4 5 4z M9 13l8-6"/></svg>Отправить в Telegram</a><button type="button" id="share" class="btn2 quiet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Скопировать ссылку</button><a class="btn2 quiet" id="to-builder" href="marshrut.html">Собрать из этого маршрут</a><span class="small" id="share-note">Ваши ответы будут в самой ссылке, на сервер они не уходят.</span></p>
     </section>
+    <section class="hero band" id="top">
+    <div class="hero-text">
+      <h2 class="hero-h">Куда можно уехать</h2>
+      <p class="lead"><b>Гайд для граждан России 17–25 лет:</b> только законные и проверенные пути, с источниками.</p>
+      <ul class="facts" id="stats"></ul>
+      <div class="cta"><a class="btn2 hot" href="srochno.html">Уехать завтра: куда без визы →</a><a class="btn2" href="marshrut.html">Сравнить 2–3 плана →</a><a class="btn2" href="strany.html">Все страны →</a></div>
+    </div>
+    <div class="globe" id="globe" role="img" aria-label="Карта: от Москвы по очереди подсвечиваются страны, куда можно уехать">
+      <canvas tabindex="0" aria-label="Карта. Стрелки двигают, плюс и минус приближают"></canvas>
+      <div class="g-zoom"><button type="button" data-zoom="1.5" aria-label="Приблизить">+</button><button type="button" data-zoom="0.667" aria-label="Отдалить">−</button><button type="button" data-zoom="0" aria-label="Вернуть масштаб">⟲</button></div>
+      <div class="g-label" hidden></div>
+      <p class="g-legend"><span class="lg go"></span>есть пути <span class="lg shut"></span>закрыто <span class="lg home"></span>Россия</p>
+    </div>
+    </section>
+
+
     <section class="band home-buddy">
       <h2>Не обязательно уезжать одному</h2>
       <div id="buddy"></div>
@@ -121,8 +138,9 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612211633"></script>
-  <script src="globe.js?v=202612211633"></script>
-  <script src="app.js?v=202612211633"></script>
+  <script src="common.js?v=202612211640"></script>
+  <script src="globe.js?v=202612211640"></script>
+  <script src="app.js?v=202612211640"></script>
+  <script src="route.js?v=202612211640"></script>
 </body>
 </html>

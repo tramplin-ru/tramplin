@@ -14,8 +14,8 @@ window.T = (() => {
   const MONTHS = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
   const monthOf = (iso) => { const [y, m] = String(iso).split("-"); return m ? `${MONTHS[+m - 1]} ${y}` : ""; };
   const PAGES = [
-    ["index", "./", "Подбор"],
-    ["builder", "marshrut.html", "Мой маршрут"],
+    ["index", "./", "Маршрут"],
+    ["builder", "marshrut.html", "Сравнить планы"],
     ["countries", "strany.html", "Страны"],
     ["calc", "raschet.html", "Расчёт"],
     ["prep", "podgotovka.html", "Подготовка"],

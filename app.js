@@ -62,6 +62,8 @@
     const rk = [...document.querySelectorAll("#risks input:checked")].map((i) => i.value);
     if (rk.length) q.set("r", rk.join("."));
     if (done) q.set("done", done);
+    const plan = new URLSearchParams(location.hash.slice(1)).get("a"); // выбор маршрута на главной
+    if (plan) q.set("a", plan);
     history.replaceState(null, "", "#" + q);
   }
   function fromHash() {
@@ -76,6 +78,7 @@
     if ([...$("form").querySelectorAll("#save,#income,.langs input:not(#ru),#onlyEnRu")].some((i) => i.type === "checkbox" ? i.checked : i.value !== i.defaultValue)) $("form").querySelector(".more").open = true;
   }
   fromHash();
+  T.profile = readProfile; // для экрана маршрута
 
   let tab = "now";
   function render(d) {
