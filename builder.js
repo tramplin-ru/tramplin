@@ -160,7 +160,7 @@
             <li><span>Выехать можно</span><b>${when(k)}</b></li>
             <li><span>Риск</span><b class="risk ${rc}">${rl}</b></li>
           </ul>
-          ${k.special.length ? `<div class="pits special"><p><b>Особые риски</b></p><ul>${k.special.map((x) => `<li><b class="risk ${T.LEVEL[x.c.level]?.[1]}">${esc(x.name)} · ${esc(x.k.short)}:</b> ${esc(x.c.text)}</li>`).join("")}</ul><p class="small"><a href="bezopasnost.html#riski">Источники и что проверить →</a></p></div>` : ""}
+          ${k.special.length ? `<div class="pits special"><p><b>Особые риски</b></p><ul>${k.special.map((x) => `<li><b class="risk ${T.LEVEL[x.c.level]?.[1]}">${esc(x.name)} · ${esc(x.k.short)}:</b> ${esc(x.c.text)}</li>`).join("")}</ul><p class="small"><a href="bezopasnost.html#riski">Источники и что проверить →</a> · <a href="bezopasnost.html#pomosh">Кто помогает</a></p></div>` : ""}
           ${k.warn.length ? `<div class="pits"><p><b>Подводные камни</b></p><ul>${k.warn.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : `<p class="small ok">Явных пробелов не видно. Всё равно перепроверьте правила по источникам.</p>`}`}
         </div>
       </section>`;

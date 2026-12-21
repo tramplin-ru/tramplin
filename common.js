@@ -253,7 +253,7 @@ window.T = (() => {
   }
   function riskBlock(notes) {
     if (!notes.length) return "";
-    return `<div class="risk-box">${notes.map(({ k, c }) => `<p><b class="risk ${LEVEL[c.level]?.[1] || "mid"}">${esc(k.short)}: ${esc(LEVEL[c.level]?.[0] || "")}.</b> ${esc(c.text)}</p>`).join("")}<p class="small"><a href="bezopasnost.html#riski">Что проверить до выезда и источники →</a></p></div>`;
+    return `<div class="risk-box">${notes.map(({ k, c }) => `<p><b class="risk ${LEVEL[c.level]?.[1] || "mid"}">${esc(k.short)}: ${esc(LEVEL[c.level]?.[0] || "")}.</b> ${esc(c.text)}</p>`).join("")}<p class="small"><a href="bezopasnost.html#riski">Что проверить до выезда и источники →</a> · <a href="bezopasnost.html#pomosh">Кто помогает</a></p></div>`;
   }
 
   function card(d, e) {
