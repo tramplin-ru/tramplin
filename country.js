@@ -31,6 +31,7 @@
       </dl>
       ${c.groundNote ? `<p class="note-line"><b>Без самолёта.</b> ${esc(c.groundNote.charAt(0).toUpperCase() + c.groundNote.slice(1))}.</p>` : ""}
       ${c.workNote ? `<p class="note-line"><b>Работа.</b> ${esc(c.workNote)}</p>` : ""}
+      ${window.T.army(d, c.cc) && c.status === "open" ? (({ word, cls, text }) => `<p class="note-line"><b>Призывнику: <span class="risk ${cls}">${word}</span>.</b> ${esc(text)} <a href="bezopasnost.html#riski">Подробнее о рисках</a></p>`)(window.T.army(d, c.cc)) : ""}
       ${c.pitfalls ? `<h2>Подводные камни</h2><ul class="pits">${c.pitfalls.map((x) => `<li>${gloss(esc(x))}</li>`).join("")}</ul>` : ""}
       ${c.except ? `<h2>Кого всё-таки пускают</h2><ul class="pits ok">${c.except.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p class="small">Правила могут поменяться в любой момент. Перед поездкой проверьте на официальном сайте страны.</p>` : ""}
       ${c.sources ? `<h2>Источники</h2><ul class="src">${c.sources.map((x) => `<li><a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">${esc(x.title)}</a></li>`).join("")}</ul>` : ""}

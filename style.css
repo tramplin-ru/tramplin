@@ -1829,3 +1829,19 @@ body:not([data-page=index]) .top { background: color-mix(in srgb, light-dark(#f0
 /* ===== Страны по частям света ===== */
 .cg { margin: 26px 0 10px; font-size: 22px; } .cg:first-child { margin-top: 10px; } .cg sup { font: 500 14px Onest, system-ui, sans-serif; color: var(--muted); }
 .cg-more { margin-top: 12px; } .rk-c { display: block; } .rk-c + .rk-c { margin-top: 4px; }
+
+/* ===== Риск для призывников: карта и карточки ===== */
+.lg.low { background: light-dark(#3f9f7c, #2f9e77); } .lg.mid { background: light-dark(#efbb55, #d79a2b); } .lg.high { background: light-dark(#c5281c, #c8372d); }
+.g-label .g-r { display: block; margin-top: 2px; } .g-label .g-r b { display: inline; font: inherit; font-weight: 700; } .g-label .g-r b::before { content: ""; display: inline-block; width: 9px; height: 9px; margin: 0 5px 0 2px; border-radius: 50%; background: #3f9f7c; } .g-label .g-r b.mid::before { background: #efbb55; } .g-label .g-r b.hi::before { background: #e0483c; }
+.arm { display: block; font-size: 14.5px; color: var(--muted); } .vf .arm { color: var(--muted); font-weight: 400; font-size: 14.5px; }
+
+/* ===== Подбор: строка на страну ===== */
+.rc { display: flex; align-items: center; gap: 12px; padding: 8px 14px; min-height: 54px; } .rc .fl { flex: none; margin: 0; }
+.rc-n { flex: 1; min-width: 0; } .rc-s { flex: none; text-align: right; } .rc-n b, .rc-s b, .rc-n small, .rc-s small { display: block; } .rc b { font-size: 16px; line-height: 1.25; } .rc small { font-size: 13.5px; line-height: 1.3; } .rc-s small.enough { color: var(--go); font-weight: 600; } .rc .rt-r { margin: 0; font-style: normal; font-size: inherit; }
+.rc-g { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--hair); border-radius: 16px; background: var(--soft); } .rc-h { display: flex; align-items: center; gap: 12px; margin: 0 4px 2px; } .rc-h .fl { margin: 0; } .rc-h small { margin-left: auto; color: var(--muted); font-size: 13.5px; } .rc-g .rt-c { display: none; }
+.rc-reg { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 4px; } .rc-reg button { font: 500 14px/1.2 Onest, system-ui, sans-serif; color: var(--ink); background: var(--bg); border: 1px solid var(--hair); border-radius: 999px; padding: 8px 12px; min-height: 36px; cursor: pointer; } .rc-reg button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+@media (min-width: 768px) { .rs-work > .rs-routes { position: sticky; top: calc(var(--top, 68px) + 10px); max-height: calc(100vh - var(--top, 68px) - 24px); overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; padding-right: 6px; } .rc-reg { position: sticky; top: 0; z-index: 2; background: var(--card, var(--bg)); } }
+@media print { .rs-routes > .rc-g, .rc-reg { display: none !important; } }
+.risk.hi { color: light-dark(#c5281c, #ff7a6b); }
+@media (min-width: 901px) { .hero .g-legend { font-size: 12.5px; gap: 4px 10px; } }
+.hero .g-label.up { bottom: auto; top: 62px; }

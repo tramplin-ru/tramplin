@@ -1,6 +1,6 @@
 "use strict";
 {
-  const { $, esc, eur, data, flag } = window.T;
+  const { $, esc, eur, data, flag, army } = window.T;
   const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
 
   data().then((d) => {
@@ -8,6 +8,7 @@
     const shut = (c) => c.status === "closed" || (c.status === "restricted" && !routesOf(c.cc).length);
     // Закрытые страны: одна строка на каждую причину
     const shutList = (cs) => [...new Set(cs.map((c) => c.entry))].map((why) => `<p><span>${esc(why)}</span>${cs.filter((c) => c.entry === why).map((c) => `<a href="strana.html?c=${esc(c.cc)}">${flag(c.cc)}${esc(c.name)}</a>`).join("")}</p>`).join("");
+    const mark = (cc) => { const a = army(d, cc); return a ? `<span class="arm">Призывнику: <b class="risk ${a.cls}">${a.word}</b></span>` : ""; };
     const card = (c) => {
       const n = routesOf(c.cc).length;
       const free = c.visaFreeText ? `без визы, ${esc(c.visaFreeText)}` : c.visaFreeDays >= 365 ? "год без визы" : c.visaFreeDays ? `${c.visaFreeDays} ${plural(c.visaFreeDays, "день", "дня", "дней")} без визы` : "нужна виза";
@@ -17,6 +18,7 @@
           <span class="ccard-b">
             <span class="ccard-n">${flag(c.cc)}${esc(c.name)}</span>
             <b class="${c.visaFreeDays ? "ok" : ""}">${free}${c.doc === "internal" ? " · по паспорту РФ" : ""}</b>
+            ${mark(c.cc)}
             <span class="ccard-m"><span>жизнь ~${eur(c.livingEUR)}</span><span>комната от ${eur(c.rentEUR)}</span><span>${n} ${plural(n, "путь", "пути", "путей")}</span></span>
           </span>
         </a>`;
@@ -47,7 +49,7 @@
       $("countries").innerHTML = !d.countries.length ? T.REBUILD : list.length ? (sort === "routes" ? groups(list, on.size) : `<div class="ccards">${list.map(card).join("")}</div>`)
         : `<p class="empty">Таких стран нет. Снимите одну из кнопок выше.</p>`;
     };
-    $("vf").innerHTML = (d.visaFree?.list || []).map((x) => `<li>${flag(x.cc)}<div><b>${esc(x.name)}</b> <span>${esc(x.term)}${x.internal ? " · по паспорту РФ" : ""}</span><small>${esc(x.note)} <a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">Источник</a></small></div></li>`).join("");
+    $("vf").innerHTML = (d.visaFree?.list || []).map((x) => `<li>${flag(x.cc)}<div><b>${esc(x.name)}</b> <span>${esc(x.term)}${x.internal ? " · по паспорту РФ" : ""}</span>${mark(x.cc)}<small>${esc(x.note)} <a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">Источник</a></small></div></li>`).join("");
     $("closed").innerHTML = shutList(d.countries.filter(shut));
     $("refusals").innerHTML = d.visaRefusals.map((x) => `<li>${esc(x)}</li>`).join("");
     $("countries").addEventListener("click", (e) => {

@@ -123,6 +123,17 @@
       </button>`;
     }
 
+    // Одна строка на страну; варианты раскрываются внутри выбранной
+    const REG = [["near", "Поближе"], ["eu", "Европа"], ["asia", "Азия"], ["latam", "Латинская Америка"]];
+    const regOf = (e) => e.c.region || "near";
+    let region = "";
+    function countryRow(es, p) {
+      const e = es[0], r = e.r, on = es.some((x) => x.r.id === main);
+      if (on && es.length > 1) return `<div class="rc-g"><p class="rc-h">${flag(r.cc)}<b>${esc(e.c.name)}</b><small>${T.army(d, r.cc)?.level === "high" ? `<i class="rt-r hi">призывнику не ехать</i> · ` : ""}${es.length} ${plural(es.length, "путь", "пути", "путей")}</small></p>${es.map((x) => routeCard(x, p)).join("")}</div>`;
+      const gap = r.startEUR - p.savings, hi = e.risk.some((x) => x.c.level === "high");
+      return `<button type="button" class="rt rc${on ? " on" : ""}" data-main="${esc(r.id)}" ${narrow.matches ? `aria-haspopup="dialog"` : `aria-pressed="${on}"`}>${flag(r.cc)}<span class="rc-n"><b>${esc(e.c.name)}</b><small>${e.risk.length ? `<i class="rt-r ${hi ? "hi" : "mid"}">${hi ? "высокий риск" : "есть риски"}</i> · ` : ""}${es.length > 1 ? `${es.length} ${plural(es.length, "путь", "пути", "путей")}` : esc(r.short.toLowerCase())}${!e.risk.length && T.army(d, r.cc)?.level === "high" ? ` · <i class="rt-r hi">призывнику не ехать</i>` : ""}</small></span><span class="rc-s"><b>от ${eur(r.startEUR)}</b><small class="${gap > 0 ? "lack" : "enough"}">${gap > 0 ? `не хватает ${eur(gap)}` : "хватает"}</small></span></button>`;
+    }
+
     // ---------- План ----------
     const steps = (r) => T.plan(r.id, r.steps, r.id === main ? "Шаги" : r.title);
     function radio(kind, e) {
@@ -237,10 +248,19 @@
       sheet();
       // Выбранный путь мог уйти из вкладки или перестать подходить: показываем его первым, чтобы план не остался без карточки
       const M = all.find((e) => e.r.id === main), lost = !cur.list.includes(M);
-      const few = narrow.matches ? 4 : 8;
-      const shown = !allRoutes && cur.list.length > few + 1 && cur.list.indexOf(M) < few ? cur.list.slice(0, few) : cur.list, rest = cur.list.length - shown.length;
-      $("rs-list").innerHTML = (lost ? `<p class="rt-l">Ваш выбор</p>${routeCard(M, p)}<p class="rt-l">В этой вкладке</p>` : "") + shown.map((e) => routeCard(e, p)).join("")
-        + (rest ? `<button type="button" class="btn2 quiet rt-more" data-all>Показать ещё ${rest} ${plural(rest, "путь", "пути", "путей")}</button>` : "");
+      const regs = REG.filter(([id]) => cur.list.some((e) => regOf(e) === id));
+      if (region && !regs.some(([id]) => id === region)) region = "";
+      const byC = new Map();
+      for (const e of cur.list) if (!region || regOf(e) === region) byC.has(e.r.cc) ? byC.get(e.r.cc).push(e) : byC.set(e.r.cc, [e]);
+      const rows = [...byC.values()], few = 8;
+      // На телефоне длинный список сворачиваем, на компьютере он листается внутри себя
+      const cut = narrow.matches && !allRoutes && rows.length > few + 1 && rows.findIndex((es) => es.some((e) => e === M)) < few;
+      const shown = cut ? rows.slice(0, few) : rows, rest = rows.length - shown.length;
+      const y = $("rs-list").scrollTop;
+      $("rs-list").innerHTML = (regs.length > 1 ? `<div class="rc-reg" role="group" aria-label="Часть света">${[["", "Все"], ...regs].map(([id, n]) => `<button type="button" data-reg="${id}" aria-pressed="${id === region}">${n}</button>`).join("")}</div>` : "")
+        + (lost ? `<p class="rt-l">Ваш выбор</p>${routeCard(M, p)}<p class="rt-l">В этой вкладке</p>` : "") + shown.map((es) => countryRow(es, p)).join("")
+        + (rest ? `<button type="button" class="btn2 quiet rt-more" data-all>Показать ещё ${rest} ${plural(rest, "страну", "страны", "стран")}</button>` : "");
+      $("rs-list").scrollTop = y;
       plan.innerHTML = planHTML(p, all);
       links(p, summary(p, all));
     }
@@ -283,8 +303,9 @@
       if (!t) return;
       if (t.id === "pl-back") { closeSheet(); return; }
       if ("moreOpen" in t.dataset) { open = false; sheet(); return; } // дальше панель откроет app.js
-      if (t.dataset.tab) { tab = t.dataset.tab; allRoutes = false; redraw(); return; }
-      if ("all" in t.dataset) { allRoutes = true; render(); $("rs-list").querySelectorAll(".rt")[4]?.focus({ preventScroll: true }); return; }
+      if (t.dataset.tab) { tab = t.dataset.tab; allRoutes = false; $("rs-list").scrollTop = 0; redraw(); return; }
+      if ("reg" in t.dataset) { region = t.dataset.reg; allRoutes = false; $("rs-list").scrollTop = 0; render(); $("rs-list").querySelector(`[data-reg="${region}"]`)?.focus({ preventScroll: true }); return; }
+      if ("all" in t.dataset) { allRoutes = true; render(); $("rs-list").querySelectorAll(":scope > .rt, :scope > .rc-g")[8]?.focus?.({ preventScroll: true }); return; }
       if (t.dataset.main) {
         const id = t.dataset.main;
         if (id !== main) { choose(id, last); more = false; }

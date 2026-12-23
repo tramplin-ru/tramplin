@@ -6,7 +6,7 @@
   if (box) init(box);
 
   async function init(box) {
-    const { data, esc } = window.T;
+    const { data, esc, army } = window.T;
     const [d, world, free] = await Promise.all([data(), fetch("data/world.json", { cache: "no-cache" }).then((r) => r.json()), fetch("data/freedom.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => null)]);
     const canvas = box.querySelector("canvas");
     const label = box.querySelector(".g-label");
@@ -15,7 +15,9 @@
     const HOME = [37.6, 55.75]; // Москва
     const byCc = Object.fromEntries(d.countries.map((c) => [c.cc, c]));
     const withRoutes = new Set(d.routes.map((r) => r.cc));
-    const ORDER = d.countries.map((c) => c.cc).filter((cc) => withRoutes.has(cc));
+    const more = Object.fromEntries((d.visaFree?.list || []).map((x) => [x.cc, x])); // без полных путей, только правила въезда
+    // Туда, где призывнику опасно, дугу не ведём
+    const ORDER = d.countries.map((c) => c.cc).filter((cc) => withRoutes.has(cc) && army(d, cc)?.level !== "high");
     // Контуры, которые пересекают 180-й меридиан (Чукотка, Фиджи), «разворачиваем»:
     // вместо прыжка 180 → −180 продолжаем 181, 182… Иначе через всю карту тянутся полосы.
     const unwrap = (flat) => {
@@ -29,7 +31,7 @@
       return off === 0 ? out : flat; // не замкнулось (Антарктида) — оставляем как есть
     };
     const south = (flat) => { for (let i = 1; i < flat.length; i += 2) if (flat[i] > -55) return false; return true; };
-    const shapes = world.map((w) => ({ cc: w.c || (byCc[w.i] ? w.i : ""), iso: w.i, rings: w.r.filter((f) => !south(f)).map(unwrap) })).filter((s) => s.rings.length);
+    const shapes = world.map((w) => ({ cc: w.c || (byCc[w.i] || more[w.i] ? w.i : ""), iso: w.i, rings: w.r.filter((f) => !south(f)).map(unwrap) })).filter((s) => s.rings.length);
 
     // Центр страны: среднее по точкам самого большого кольца
     const centers = {};
@@ -44,7 +46,8 @@
 
     // Вид: центр карты (lon0, lat0) и масштаб в пикселях на градус
     const START = { lon: 42, lat: 48, span: 95 }; // по ширине видно ~95° долготы
-    let lon0 = START.lon, lat0 = START.lat, zoom = 1, K = 1, cx = 0, cy = 0, dpr = 1, W = 0, H = 0;
+    const WORLD = { lon: 14, lat: 22, span: 270 }; // общий план: от Мексики до Вьетнама
+    let lon0 = WORLD.lon, lat0 = WORLD.lat, zoom = 0, K = 1, cx = 0, cy = 0, dpr = 1, W = 0, H = 0;
     function resize() {
       dpr = Math.min(devicePixelRatio || 1, 2);
       W = box.clientWidth; H = box.clientHeight;
@@ -54,9 +57,11 @@
       cx = W * dpr * (wide ? 0.58 : 0.5); cy = H * dpr * 0.5;
       setZoom(zoom);
     }
+    let whole = 0; // масштаб, при котором видны все страны
     function setZoom(z) {
-      zoom = Math.max(1, Math.min(6, z));
-      K = (Math.max(W, 320) * dpr / START.span) * zoom * (W > H * 0.9 ? 1 : 1.6);
+      const wide = W > H * 0.9, one = (Math.max(W, 320) * dpr / START.span) * (wide ? 1 : 1.6);
+      whole = Math.min((W * dpr * (wide ? 0.8 : 1)) / WORLD.span, (H * dpr) / 175) / one;
+      zoom = Math.max(whole, Math.min(6, z)); K = one * zoom;
     }
     const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + (Math.max(-80, Math.min(84, lat)) * rad) / 2)) / rad;
     const unmerc = (y) => (2 * Math.atan(Math.exp(y * rad)) - Math.PI / 2) / rad;
@@ -64,6 +69,7 @@
     const invert = (px, py) => [lon0 + (px - cx) / K, unmerc(merc(lat0) - (py - cy) / K)];
     const clampView = () => { lon0 = Math.max(-150, Math.min(150, lon0)); lat0 = Math.max(-50, Math.min(72, lat0)); };
     resize();
+    const toWorld = () => { lon0 = WORLD.lon; lat0 = WORLD.lat; setZoom(0); };
     addEventListener("resize", () => { resize(); draw(); });
 
     function inside(lon, lat, flat) {
@@ -77,8 +83,8 @@
 
     const dark = () => document.documentElement.classList.contains("is-dark");
     const colors = () => dark()
-      ? { sea: "#14262e", land: "#2b2e3a", edge: "#0f1014", home: "#2a2c35", lim: "#2f7f99", go: "#e2652f", now: "#74c3dd", shut: "#4a4950", ink: "#efede6" }
-      : { sea: "#d3e8ef", land: "#f4f2ec", edge: "#121212", home: "#e9e5dc", lim: "#8cc3d4", go: "#e2652f", now: "#1f6f8b", shut: "#b3aea6", ink: "#121212" };
+      ? { sea: "#14262e", land: "#2b2e3a", edge: "#0f1014", home: "#2a2c35", now: "#74c3dd", low: "#2f9e77", mid: "#d79a2b", high: "#c8372d", shut: "#4a4950", ink: "#efede6" }
+      : { sea: "#d3e8ef", land: "#f4f2ec", edge: "#121212", home: "#e9e5dc", now: "#1f6f8b", low: "#3f9f7c", mid: "#efbb55", high: "#c5281c", shut: "#b3aea6", ink: "#121212" };
 
     // Слой «уровень свобод»: категории индекса, цвета от красного к зелёному
     let mode = "routes";
@@ -93,11 +99,10 @@
     let target = 0, arcT = 0, hover = "";
     function fillOf(cc, k) {
       if (!cc) return k.land;
-      if ((cc === ORDER[target] && arcT > 0.95) || cc === hover) return k.now;
       if (cc === "ru") return k.home;
-      if (byCc[cc]?.status === "closed") return k.shut;
-      if (withRoutes.has(cc) && d.routes.every((r) => r.cc !== cc || r.type === "asylum")) return k.lim;
-      if (withRoutes.has(cc)) return k.go;
+      if (byCc[cc] && !withRoutes.has(cc)) return k.shut;
+      const a = army(d, cc);
+      if (a) return k[a.level];
       return k.land;
     }
 
@@ -106,7 +111,7 @@
       ctx.fillStyle = k.sea; ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.lineJoin = "round";
       const [wl] = invert(0, 0), [el] = invert(canvas.width, 0);
-      for (const s of shapes) {
+      const path = (s) => {
         ctx.beginPath();
         let any = false;
         for (const flat of s.rings) {
@@ -121,10 +126,16 @@
           }
           ctx.closePath();
         }
-        if (!any) continue;
+        return any;
+      };
+      for (const s of shapes) {
+        if (!path(s)) continue;
         ctx.fillStyle = mode === "free" ? freeFill(s.iso, k) : fillOf(s.cc, k); ctx.fill("evenodd");
         ctx.strokeStyle = k.edge; ctx.lineWidth = 0.6 * dpr; ctx.stroke();
       }
+      // Выбранная страна: цвет риска остаётся, добавляем толстый контур
+      const act = mode === "routes" ? hover || (arcT > 0.95 ? ORDER[target] : "") : "";
+      for (const s of shapes) if (act && s.cc === act && path(s)) { ctx.strokeStyle = k.ink; ctx.lineWidth = 2.4 * dpr; ctx.stroke(); }
       // Москва
       const [hx, hy] = proj(...HOME);
       ctx.beginPath(); ctx.arc(hx, hy, 4.5 * dpr, 0, Math.PI * 2); ctx.fillStyle = k.ink; ctx.fill();
@@ -149,6 +160,7 @@
     }
 
     function showFree(iso) {
+      label.classList.remove("up");
       const v = free?.scores?.[iso], c = catOf(iso);
       if (!iso) { label.hidden = true; return; }
       let n = iso; try { n = names?.of(iso.toUpperCase()) || iso; } catch {}
@@ -156,43 +168,52 @@
       label.hidden = false;
     }
     function showLabel(cc) {
-      const c = byCc[cc];
+      // Страна внизу карты — подпись сверху, чтобы её не закрыть
+      if (centers[cc]) label.classList.toggle("up", proj(...centers[cc])[1] > canvas.height * 0.55);
+      const c = byCc[cc], x = more[cc], a = army(d, cc);
+      const risk = a && (x || withRoutes.has(cc)) ? `<span class="g-r">Призывнику: <b class="${a.cls}">${a.word}</b></span>` : "";
+      if (x) { label.innerHTML = `<b>${esc(x.name)}</b><span>${esc(x.term)}</span>${risk}`; label.hidden = false; return; }
+      if (c && !withRoutes.has(cc)) { label.innerHTML = `<b>${esc(c.name)}</b><span>${esc(c.entry)}</span>`; label.hidden = false; return; }
       if (!c) { label.hidden = true; return; }
       const free = c.visaFreeText ? `без визы, ${esc(c.visaFreeText)}` : c.visaFreeDays >= 365 ? "год без визы" : c.visaFreeDays ? `${c.visaFreeDays} дней без визы` : "нужна виза";
       const n = d.routes.filter((r) => r.cc === cc).length;
-      label.innerHTML = `<b>${esc(c.name)}</b><span>${free}${c.doc === "internal" ? " · по паспорту РФ" : ""} · путей: ${n}</span>`;
+      label.innerHTML = `<b>${esc(c.name)}</b><span>${free}${c.doc === "internal" ? " · по паспорту РФ" : ""} · путей: ${n}</span>${risk}`;
       label.hidden = false;
     }
 
     // Автопилот: плавно сдвигаем карту к стране → дуга → пауза → следующая. Без стран карта стоит.
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let phase = "move", t0 = performance.now(), from = [lon0, lat0], running = false, manualUntil = 0, zFrom = 1;
+    let phase = "world", t0 = performance.now(), from = [lon0, lat0], running = false, manualUntil = 0, zFrom = zoom;
     const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
     function aim(cc) {
-      const [lon, lat] = centers[cc];
-      return [(lon + HOME[0]) / 2 + 4, Math.max(35, Math.min(58, (lat + HOME[1]) / 2))];
+      const [lon, lat] = centers[cc], far = Math.abs(lon - HOME[0]), my = (merc(lat) + merc(HOME[1])) / 2;
+      if (far < 45) return [(lon + HOME[0]) / 2 + 4, Math.max(35, Math.min(58, (lat + HOME[1]) / 2)), 1];
+      // Далёкая страна: отъезжаем так, чтобы Москва и она были видны вместе
+      const one = K / zoom, z = Math.min((W * dpr) / (far * 1.75), (H * dpr) / (Math.abs(merc(lat) - merc(HOME[1])) * 1.75)) / one;
+      return [(lon + HOME[0]) / 2, unmerc(my + 8), Math.min(1, z)];
     }
     function frame(now) {
       if (!running) return;
       if (now < manualUntil || mode === "free") { requestAnimationFrame(frame); return; }
       if (manualUntil) { manualUntil = 0; phase = "move"; t0 = now; from = [lon0, lat0]; zFrom = zoom; target = (target + 1) % ORDER.length; label.hidden = true; }
       const cc = ORDER[target], to = aim(cc);
+      if (phase === "world") { if (now - t0 > 3500) { phase = "move"; t0 = now; from = [lon0, lat0]; zFrom = zoom; } else { requestAnimationFrame(frame); return; } }
       if (phase === "move") {
         const t = Math.min(1, (now - t0) / 1400), e = ease(t);
         lon0 = from[0] + (to[0] - from[0]) * e; lat0 = from[1] + (to[1] - from[1]) * e; arcT = 0;
-        if (zFrom !== 1) setZoom(zFrom + (1 - zFrom) * e);
-        if (t >= 1) { phase = "jump"; t0 = now; zFrom = 1; }
+        setZoom(zFrom + (to[2] - zFrom) * e);
+        if (t >= 1) { phase = "jump"; t0 = now; }
       } else if (phase === "jump") {
         arcT = Math.min(1, (now - t0) / 1100);
-        if (arcT >= 1) { phase = "hold"; t0 = now; }
+        if (arcT >= 1) { phase = "hold"; t0 = now; if (!hover) showLabel(cc); }
       } else if (now - t0 > 2600) {
-        phase = "move"; t0 = now; from = [lon0, lat0]; target = (target + 1) % ORDER.length; if (!hover) label.hidden = true;
+        phase = "move"; t0 = now; from = [lon0, lat0]; zFrom = zoom; target = (target + 1) % ORDER.length; if (!hover) label.hidden = true;
       }
       draw();
       requestAnimationFrame(frame);
     }
     draw();
-    if (ORDER.length && still) { target = 0; arcT = 1; draw(); showLabel(ORDER[0]); }
+    if (still) draw();
     else if (ORDER.length) {
       new IntersectionObserver(([e]) => {
         if (e.isIntersecting && !running) { running = true; t0 = performance.now(); requestAnimationFrame(frame); }
@@ -205,7 +226,7 @@
       const r = canvas.getBoundingClientRect();
       const [lon, lat] = invert((ev.clientX - r.left) * dpr, (ev.clientY - r.top) * dpr);
       if (mode === "free") { for (const s of shapes) if (s.iso && s.rings.some((f) => inside(lon, lat, f))) return s.iso; return ""; }
-      for (const s of shapes) if (s.cc && withRoutes.has(s.cc) && s.rings.some((f) => inside(lon, lat, f))) return s.cc;
+      for (const s of shapes) if (s.cc && s.cc !== "ru" && s.rings.some((f) => inside(lon, lat, f))) return s.cc;
       return "";
     }
     const pts = new Map();
@@ -253,7 +274,7 @@
       zoomAt(zoom * Math.exp(-ev.deltaY * 0.0015), (ev.clientX - r.left) * dpr, (ev.clientY - r.top) * dpr); touched(); draw();
     }, { passive: false });
     box.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => {
-      if (b.dataset.zoom === "0") { lon0 = START.lon; lat0 = START.lat; setZoom(1); } else zoomAt(zoom * +b.dataset.zoom);
+      if (b.dataset.zoom === "0") toWorld(); else zoomAt(zoom * +b.dataset.zoom);
       touched(); draw();
     }));
     canvas.addEventListener("keydown", (ev) => {
@@ -268,7 +289,7 @@
     canvas.addEventListener("click", (ev) => { if (moved >= 4) return; const cc = pick(ev); if (mode === "free") { showFree(cc); return; } 
       // На телефоне первое касание показывает подпись, второе открывает страну
       if (ev.pointerType === "touch" && cc !== tapped) { tapped = cc; cc ? showLabel(cc) : (label.hidden = true); touched(); return; }
-      if (cc) location.href = `strana.html?c=${cc}`; });
+      if (cc) location.href = more[cc] ? "strany.html#bez-vizy" : `strana.html?c=${cc}`; });
     canvas.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") { hover = ""; label.hidden = true; draw(); } });
     // Переключатель слоёв
     const legend = box.querySelector(".g-legend"), routesLegend = legend.innerHTML;

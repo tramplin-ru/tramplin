@@ -331,6 +331,9 @@ window.T = (() => {
 
   // ---------- Особые риски (воинский учёт, преследование, ЛГБТ) ----------
   // В ссылке хранятся только нейтральные коды: r=1.3
+  // Риск для призывников одной короткой фразой: карта, карточки стран, страница страны
+  const ARMY = { high: ["не ехать", "hi"], mid: ["осторожно", "mid"], low: ["риск ниже", "ok"] };
+  const army = (d, cc) => { const c = (d.risks || []).find((k) => k.code === "1")?.countries?.[cc]; return c && ARMY[c.level] ? { level: c.level, text: c.text, word: ARMY[c.level][0], cls: ARMY[c.level][1] } : null; };
   const LEVEL = { high: ["высокий риск", "hi"], mid: ["есть риски", "mid"], low: ["риск ниже", "ok"] };
   function riskNotes(d, flags, cc) {
     return (d.risks || []).filter((k) => flags.includes(k.code)).map((k) => ({ k, c: k.countries?.[cc] })).filter((x) => x.c);
@@ -430,5 +433,5 @@ window.T = (() => {
     const lvl = special.some((x) => x.c.level === "high") ? ["высокий", "hi"] : !special.some((x) => x.c.level === "mid") && warn.length + special.length <= 1 ? ["невысокий", "ok"] : ["средний", "mid"];
     return { warn, lvl };
   }
-  return { $, esc, lead, planRisk, tabs, riskNotes, riskChips, riskBlock, LEVEL, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, canLand, byLand, card, facts, proof, TYPE, LANG, board, gloss, STATUS };
+  return { $, esc, lead, planRisk, tabs, riskNotes, riskChips, riskBlock, LEVEL, army, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, canLand, byLand, card, facts, proof, TYPE, LANG, board, gloss, STATUS };
 })();
