@@ -15,7 +15,7 @@
     ["year", "Через 7–12 месяцев", (e) => !e.ready && e.months > 6 && e.months <= 12],
     ["far", "Позже", (e) => !e.ready && e.months > 12],
   ];
-  const narrow = matchMedia("(max-width: 900px)");
+  const narrow = matchMedia("(max-width: 767px)"); // план выезжает шторкой снизу
 
   data().then((d) => {
     if (!d.routes.length) { $("rs-list").innerHTML = T.REBUILD; return; }
@@ -23,21 +23,20 @@
     const prepList = (d.builder?.prep || []).map((b) => ({ ...b, eur: Math.round(b.rub / rate) }));
     const has = (id) => d.routes.some((r) => r.id === id);
     const plan = $("rs-plan");
-    let sel = { prep: [], entry: null, next: null }, main = null, auto = true, prepAuto = true;
+    let sel = { entry: null, next: null }, main = null, auto = true;
     let tab = null;          // вкладка, которую выбрали руками
     let allRoutes = false;   // на телефоне сначала 4 пути, остальные по кнопке
-    let open = false;        // на телефоне план раскрывается под карточкой
+    let open = false;        // на телефоне план открыт шторкой
 
     // ---------- Адрес ----------
     const q0 = new URLSearchParams(location.hash.slice(1));
     if (q0.has("a")) {
-      const [, p = "", e = "", n = ""] = q0.get("a").split("~");
-      sel = { prep: p.split(".").filter((id) => prepList.some((x) => x.id === id)), entry: has(e) ? e : null, next: has(n) ? n : null };
+      const [, , e = "", n = ""] = q0.get("a").split("~");
+      sel = { entry: has(e) ? e : null, next: has(n) ? n : null };
       main = [q0.get("m"), sel.next, sel.entry].find((id) => id && (id === sel.entry || id === sel.next)) || null;
-      auto = prepAuto = !main;
-      open = !!main;
+      auto = !main;
     }
-    const code = () => ["Мой план", sel.prep.join("."), sel.entry || "", sel.next || ""].join("~");
+    const code = () => ["Мой план", docsLeft(T.profile()).map((b) => b.id).join("."), sel.entry || "", sel.next || ""].join("~");
     function save() {
       const q = new URLSearchParams(location.hash.slice(1));
       if (auto) { q.delete("a"); q.delete("m"); } else { q.set("a", code()); q.set("m", main); }
@@ -65,41 +64,43 @@
       main = id;
       if (ENTRY.includes(e.r.type)) sel = { ...sel, entry: id, next: null };
       else {
-        const kept = all.find((x) => x.r.id === sel.entry && x.r.cc === e.r.cc);
-        const way = kept || all.filter((x) => ENTRY.includes(x.r.type) && x.r.cc === e.r.cc && !x.fatal).sort((a, b) => a.r.startEUR - b.r.startEUR)[0];
+        // Берём самый доступный вход, чтобы сумма плана совпала с карточкой; другой можно выбрать в шаге 2
+        const way = all.filter((x) => ENTRY.includes(x.r.type) && x.r.cc === e.r.cc && !x.fatal).sort((a, b) => a.r.startEUR - b.r.startEUR)[0];
         sel = { ...sel, next: id, entry: way?.r.id || null };
       }
     }
-    function autoPrep(all, p) {
-      // Сами отмечаем только то, без чего не впустят. Остальное подсказываем, чтобы сумма и срок совпадали с карточкой
-      const abroad = all.some((x) => (x.r.id === sel.entry || x.r.id === sel.next) && x.c.doc === "foreign");
-      sel.prep = p.zagran === "no" && abroad && prepList.some((x) => x.id === "p-zagran") ? ["p-zagran"] : [];
+    // Документы: что нужно именно для этого плана и что уже готово. Отметки «готово» живут в адресе, как и шаги
+    function need(p) {
+      const moves = last.filter((x) => x.r.id === sel.entry || x.r.id === sel.next);
+      const done = (new URLSearchParams(location.hash.slice(1)).get("done") || "").split(",");
+      return prepList.map((b) => {
+        const why = b.id === "p-zagran" && p.zagran === "no" ? (moves.some((m) => m.c.doc === "foreign") ? "без него не впустят" : "для банка и регистрации")
+          : b.id === "p-apost" && moves.some((m) => ["study", "scholarship"].includes(m.r.type)) ? "для учёбы" : "";
+        return { ...b, why, have: b.id === "p-zagran" && p.zagran !== "no", done: done.includes("doc." + b.id) };
+      }).filter((b) => (b.done = b.done || b.have, true)).map((b) => ({ ...b, needed: !!b.why }));
     }
+    const docsLeft = (p) => need(p).filter((b) => b.needed && !b.done);
 
     // ---------- Итог ----------
     function summary(p, all) {
       const E = all.find((x) => x.r.id === sel.entry), N = all.find((x) => x.r.id === sel.next);
-      const prep = prepList.filter((x) => sel.prep.includes(x.id) && !(x.id === "p-zagran" && p.zagran === "yes"));
       const moves = [E, N].filter(Boolean);
       // Стартовая сумма пути уже включает дорогу: в одной стране берём наибольшую, а не складываем
       const byC = new Map();
       for (const m of moves) if (!byC.has(m.r.cc) || m.r.startEUR > byC.get(m.r.cc).r.startEUR) byC.set(m.r.cc, m);
       const counted = new Set([...byC.values()].map((m) => m.r.id));
-      const prepRUB = prep.reduce((a, b) => a + b.rub, 0);
-      const total = [...byC.values()].reduce((a, m) => a + m.r.startEUR, 0) + Math.round(prepRUB / rate);
-      // Срок загранпаспорта уже учтён в сроке пути, если страна без него не пускает
-      const slow = prep.filter((x) => !(x.id === "p-zagran" && moves.some((m) => m.c.doc === "foreign")));
-      const prepDays = slow.length ? Math.max(...slow.map((x) => x.days[1])) : 0;
+      const total = [...byC.values()].reduce((a, m) => a + m.r.startEUR, 0);
+      const docsRUB = docsLeft(p).reduce((a, b) => a + b.rub, 0);
       const never = moves.some((m) => !m.fatal && !isFinite(m.months));
       const wait = Math.max(0, ...moves.filter((m) => !m.ready && isFinite(m.months)).map((m) => m.months));
       // Нехватка денег — одна строка, по самому дорогому пути; остальное (язык, возраст) — как есть
       const lack = moves.flatMap((m) => m.g.filter((x) => !x.soft));
       const money = lack.filter((x) => x.text.startsWith("Ещё")).sort((a, b) => (b.months || 0) - (a.months || 0))[0];
-      const gaps = [...new Set([...(money ? [money.text] : []), ...lack.filter((x) => !x.text.startsWith("Ещё")).map((x) => x.text)])];
+      const saved = $("save").value !== $("save").defaultValue; // срок называем, только если человек сам сказал, сколько откладывает
+      const short = total - p.savings;
+      const gaps = [...new Set([...(money && short > 0 ? [`Нужно ещё ${eur(short)} до минимального бюджета${saved && isFinite(money.months) ? `: примерно ${mon(money.months)}, если откладывать ${eur(p.save)}` : ""}`] : []), ...lack.filter((x) => !x.text.startsWith("Ещё")).map((x) => x.text)])];
       const warn = [];
-      const hasZ = p.zagran !== "no" || sel.prep.includes("p-zagran");
-      if (!hasZ && moves.some((m) => m.c.doc === "foreign")) warn.push(`Нужен загранпаспорт: ${[...new Set(moves.filter((m) => m.c.doc === "foreign").map((m) => m.c.name))].join(", ")} не пускает по внутреннему. Отметьте его в шаге 1.`);
-      if (!hasZ && moves.some((m) => m.c.doc === "internal")) warn.push("Въехать можно по внутреннему паспорту, но для банка, регистрации и ВНЖ нужен загранпаспорт: лучше оформить до выезда.");
+      if (p.zagran === "no" && !moves.some((m) => m.c.doc === "foreign")) warn.push("Въехать можно по внутреннему паспорту, но для банка, регистрации и ВНЖ нужен загранпаспорт: лучше оформить до выезда.");
       if (p.zagran === "short") warn.push("Загранпаспорт скоро истекает: проверьте, сколько он должен действовать после въезда.");
       if (E && E.c.visaFreeDays && E.c.visaFreeDays < 90 && !(N && N.r.cc === E.r.cc)) warn.push(`${E.c.name}: без визы только ${days(E.c.visaFreeDays)} — выберите, как остаться, в шаге 3.`);
       if (N && E && N.r.cc !== E.r.cc) warn.push(`Шаг 3 в другой стране (${N.c.name}): это второй переезд, его стоимость добавлена.`);
@@ -107,25 +108,24 @@
       const special = moves.flatMap((m) => m.risk.map((x) => ({ ...x, name: m.c.name }))).filter((x, i, a) => a.findIndex((y) => y.k.code === x.k.code && y.name === x.name) === i);
       const before = (d.risks || []).filter((k) => (p.risks || []).includes(k.code) && k.before);
       const lvl = special.some((x) => x.c.level === "high") ? ["высокий", "hi"] : !special.some((x) => x.c.level === "mid") && warn.length + special.length <= 1 ? ["невысокий", "ok"] : ["средний", "mid"];
-      const when = never ? "когда появятся накопления" : wait && wait * 30 >= prepDays ? `через ~${mon(wait)}` : prepDays ? `через ~${days(prepDays)}` : "хоть завтра";
-      return { E, N, prep, total, prepRUB, counted, when, gaps, warn, special, before, lvl, reserve: E?.c.flightEUR || N?.c.flightEUR || 0 };
+      const when = never ? "когда появятся накопления" : wait ? `через ~${mon(wait)}` : "хоть сейчас";
+      const term = never ? "нужны накопления" : wait ? `~${mon(wait)}` : "можно ехать";
+      const pace = wait && money && isFinite(money.months) && money.months === wait && p.save > 0 ? `если откладывать ${eur(p.save)} в месяц` : "";
+      return { E, N, total, docsRUB, counted, when, term, pace, gaps, warn, special, before, lvl, reserve: E?.c.flightEUR || N?.c.flightEUR || 0 };
     }
 
-    // Приём не круглый год: показываем его и в карточке, и в плане
+    // Приём не круглый год: показываем его в плане и коротко в карточке
     const intake = (r) => NEXT.includes(r.type) && r.window && !/круглый год|в любой/i.test(r.window) ? r.window : "";
 
     // ---------- Список путей ----------
-    const badge = (e) => e.fatal ? `<span class="badge no">не подходит</span>` : e.ready ? `<span class="badge ok">можно сейчас</span>` : `<span class="badge wait">${isFinite(e.months) ? "через " + mon(e.months) : "нужны накопления"}</span>`;
-    function routeCard(e) {
-      const r = e.r, on = r.id === main && (open || !narrow.matches);
-      const hard = e.g.filter((x) => !x.soft);
-      const hi = e.risk.some((x) => x.c.level === "high");
-      return `<button type="button" class="rt${on ? " on" : ""}" data-main="${esc(r.id)}" ${narrow.matches ? `aria-expanded="${on}"` : `aria-pressed="${on}"`}>
+    function routeCard(e, p) {
+      const r = e.r, on = r.id === main, gap = r.startEUR - p.savings, hi = e.risk.some((x) => x.c.level === "high");
+      // Денег хватает, но мешает другое: говорим что, иначе зелёное «хватает» обманет
+      const other = p.age < r.age[0] ? `с ${r.age[0]} лет` : p.zagran === "no" && e.c.doc === "foreign" ? "нужен загранпаспорт" : intake(r) ? "приём по срокам" : "";
+      return `<button type="button" class="rt${on ? " on" : ""}" data-main="${esc(r.id)}" ${narrow.matches ? `aria-haspopup="dialog"` : `aria-pressed="${on}"`}>
         <span class="rt-c">${flag(r.cc)}${esc(e.c.name || "")}${e.risk.length ? `<span class="rt-r ${hi ? "hi" : "mid"}">${hi ? "высокий риск" : "есть риски"}</span>` : ""}</span>
         <b>${esc(r.title)}</b>
-        <span class="rt-m"><span>от ${eur(r.startEUR)}${r.byLand ? " по земле" : ""}</span>${badge(e)}</span>
-        ${intake(r) ? `<small>Приём: ${esc(intake(r))}</small>` : ""}
-        ${hard.length ? `<small>${esc(hard[0].text.startsWith("Ещё") ? hard[0].text.replace(/^Ещё/, "Не хватает").split(" на старт")[0] : hard[0].text)}</small>` : ""}
+        <span class="rt-m"><span>от ${eur(r.startEUR)}${r.byLand ? " по земле" : ""}</span><span class="${gap > 0 ? "lack" : "enough"}">${gap > 0 ? `не хватает ${eur(gap)}` : "хватает"}</span>${other ? `<span class="lack">${other}</span>` : ""}</span>
       </button>`;
     }
 
@@ -135,10 +135,11 @@
       const on = sel[kind] === e.r.id;
       return `<button type="button" class="pk" data-pick="${kind}" data-id="${esc(e.r.id)}" aria-pressed="${on}"><i aria-hidden="true"></i><span><b>${esc(e.r.title)}</b><small>${e.r.cc !== all0(main)?.r.cc ? esc(e.c.name) + " · " : ""}от ${eur(e.r.startEUR)} · ${e.ready ? "можно сейчас" : e.fatal ? "не подходит" : isFinite(e.months) ? "через " + mon(e.months) : "нужны накопления"}</small></span></button>`;
     }
-    function prepOpt(b, p) {
-      const study = b.id === "p-apost" && last.some((x) => x.r.id === sel.next && ["study", "scholarship"].includes(x.r.type));
-      const have = b.id === "p-zagran" && p.zagran === "yes", on = have || sel.prep.includes(b.id);
-      return `<button type="button" class="pk box" data-pick="prep" data-id="${esc(b.id)}" aria-pressed="${on}"${have ? " disabled" : ""}><i aria-hidden="true"></i><span><b>${esc(b.title)}</b><small>${have ? "уже есть" : `${b.rub ? b.rub.toLocaleString("ru-RU") + " ₽" : "бесплатно"} · до ${days(b.days[1])}`}${study ? " · понадобится для учёбы" : ""}</small></span></button>`;
+    // Документы в том же виде, что и шаги: галочка — «готово», справа цена и срок
+    function docs(p) {
+      const list = need(p), n = list.filter((b) => b.done).length;
+      return `<div class="plan docs"><p class="plan-h"><b>Документы</b> <span class="plan-n">готово ${n} из ${list.length}</span></p><span class="plan-bar"><i style="width:${(100 * n) / list.length}%"></i></span>
+        <ol>${list.map((b) => `<li><label><input type="checkbox" value="doc.${esc(b.id)}"${b.done ? " checked" : ""}${b.have ? " disabled" : ""}><span class="dc"><span>${esc(b.title)}${b.why && !b.done ? ` <em>${b.why}</em>` : ""}</span><small>${b.have ? "уже есть" : `${b.rub ? b.rub.toLocaleString("ru-RU") + " ₽" : "бесплатно"} · до ${days(b.days[1])}`}</small></span></label></li>`).join("")}</ol></div>`;
     }
     let last = [];
     const all0 = (id) => last.find((x) => x.r.id === id);
@@ -149,14 +150,15 @@
       const nexts = all.filter((x) => NEXT.includes(x.r.type) && ((x.r.cc === cc && !x.fatal) || x.r.id === sel.next));
       const orgs = (d.orgs || []).filter((o) => o.for.some((f) => (p.risks || []).includes(f)));
       return `
+        ${narrow.matches ? `<div class="pl-top"><i aria-hidden="true"></i><button type="button" id="pl-back">← Назад к списку</button></div>` : ""}
         <header class="pl-h">
           <p class="pl-c">${flag(cc)}<a href="strana.html?c=${esc(cc)}">${esc(M.c.name || "")}</a></p>
           <h3>${esc(M.r.title)}</h3>
-          <dl class="pl-k"><div><dt>На старт</dt><dd>${eur(s.total)}</dd></div><div><dt>Выехать</dt><dd>${s.when}</dd>${s.N && intake(s.N.r) ? `<dd class="pl-w">приём: ${esc(intake(s.N.r))}</dd>` : ""}</div><div><dt>Риск</dt><dd class="risk ${s.lvl[1]}">${s.lvl[0]}</dd></div></dl>
+          <dl class="pl-k"><div><dt>На старт</dt><dd>${eur(s.total)}</dd></div><div><dt>Срок подготовки</dt><dd>${s.term}</dd>${s.N && intake(s.N.r) ? `<dd class="pl-w">приём ${esc(intake(s.N.r))}</dd>` : s.pace ? `<dd class="pl-w calm">${s.pace.replace(" €", "\u00a0€")}</dd>` : ""}</div><div><dt>Риск</dt><dd class="risk ${s.lvl[1]}">${s.lvl[0]}</dd></div></dl>
         </header>
-        ${s.gaps.length ? `<div class="pl-gap"><b>Чего не хватает:</b><ul>${s.gaps.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+        ${s.gaps.length ? `<div class="pl-gap"><b>Чего не хватает</b><ul>${s.gaps.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
         <section class="pl-s s0"><h4><span>1</span>Что сделать в России</h4>
-          <div class="pks">${prepList.map((b) => prepOpt(b, p)).join("")}</div>
+          ${docs(p)}
         </section>
         <section class="pl-s s1"><h4><span>2</span>Как уехать</h4>
           ${isNext && entries.length > 1 ? `<div class="pks">${entries.map((e) => radio("entry", e)).join("")}</div>` : ""}
@@ -168,9 +170,9 @@
         </section>
         <section class="pl-b"><h4>Бюджет и риски</h4>
           <ul class="sum-l">
-            ${s.prep.length ? `<li><span>Документы в России</span><b>${s.prepRUB.toLocaleString("ru-RU")} ₽</b></li>` : ""}
             ${[s.E, s.N].filter(Boolean).map((m) => `<li><span>${esc(m.r.title)}</span><b>${s.counted.has(m.r.id) ? eur(m.r.startEUR) : "уже учтено"}</b></li>`).join("")}
             <li class="tot"><span>Итого на старт</span><b>${eur(s.total)}<small>≈ ${Math.round((s.total * rate) / 1000).toLocaleString("ru-RU")} тыс. ₽</small></b></li>
+            ${s.docsRUB ? `<li class="res"><span>Отдельно: документы в России</span><b>${s.docsRUB.toLocaleString("ru-RU")} ₽</b></li>` : ""}
             ${s.reserve ? `<li class="res"><span>Отдельно: запас на билет обратно</span><b>${eur(s.reserve)}</b></li>` : ""}
           </ul>
           ${s.before.length || s.special.length ? `<div class="pits special"><p><b>Особые риски</b></p><ul>${s.before.map((k) => `<li><b>${esc(k.short)}, до выезда:</b> ${esc(k.before)}</li>`).join("")}${s.special.map((x) => `<li><b class="risk ${T.LEVEL[x.c.level]?.[1]}">${esc(x.name)} · ${esc(x.k.short)}:</b> ${esc(x.c.text)}</li>`).join("")}</ul><p class="small"><a href="bezopasnost.html#riski">Источники и что проверить</a></p></div>` : ""}
@@ -194,7 +196,7 @@
       const extra = new URLSearchParams();
       extra.set("a", code());
       extra.set("b", "План Б~~~");
-      if (p.zagran === "yes") extra.set("zg", "1");
+      if (p.zagran !== "no") extra.set("zg", "1");
       if (p.ground) extra.set("land", "1");
       if (p.risks?.length) extra.set("r", p.risks.join("."));
       $("rs-cmp").href = "marshrut.html#" + extra;
@@ -228,53 +230,76 @@
       if (act) $("tabs").scrollLeft = act.offsetLeft - 20;
       if (!cur) {
         $("rs-list").innerHTML = `<div class="empty"><p>По этим ответам совпадений нет. Выберите «всё подряд» в поле «Что ищу» или проверьте возраст.</p><p><button type="button" class="btn2" data-reset>Сбросить ответы</button></p></div>`;
-        plan.hidden = true;
+        open = false; sheet(); plan.hidden = true;
         return;
       }
-      if (auto) { sel = { prep: [], entry: null, next: null }; choose(cur.list[0].r.id, all); }
-      if (prepAuto) autoPrep(all, p);
-      const show = !narrow.matches || open;
-      plan.hidden = !show;
-      if (plan.parentNode !== $("rs-list").parentNode) $("rs-list").after(plan);
+      if (auto) { sel = { entry: null, next: null }; choose(cur.list[0].r.id, all); }
+      const home = narrow.matches ? document.body : $("rs-list").parentNode;
+      if (plan.parentNode !== home) { home === document.body ? home.insertBefore(plan, $("qexit")) : home.append(plan); }
+      sheet();
       // Выбранный путь мог уйти из вкладки или перестать подходить: показываем его первым, чтобы план не остался без карточки
       const M = all.find((e) => e.r.id === main), lost = !cur.list.includes(M);
       const shown = narrow.matches && !allRoutes && cur.list.indexOf(M) < 4 ? cur.list.slice(0, 4) : cur.list, rest = cur.list.length - shown.length;
-      $("rs-list").innerHTML = (lost ? `<p class="rt-l">Ваш выбор</p>${routeCard(M)}<p class="rt-l">В этой вкладке</p>` : "") + shown.map(routeCard).join("")
+      $("rs-list").innerHTML = (lost ? `<p class="rt-l">Ваш выбор</p>${routeCard(M, p)}<p class="rt-l">В этой вкладке</p>` : "") + shown.map((e) => routeCard(e, p)).join("")
         + (rest ? `<button type="button" class="btn2 quiet rt-more" data-all>Показать ещё ${rest} ${plural(rest, "путь", "пути", "путей")}</button>` : "");
-      if (!show) return;
       plan.innerHTML = planHTML(p, all);
       links(p, summary(p, all));
-      if (narrow.matches) $("rs-list").querySelector(`[data-main="${main}"]`).after(plan);
     }
+    // Шторка на телефоне. «Быстрый выход» остаётся поверх неё, поэтому это не <dialog>.
+    // Запись в историю не добавляем: иначе после быстрого выхода «Назад» вернул бы сюда
+    const shade = document.createElement("div");
+    shade.className = "pl-shade"; shade.hidden = true;
+    document.body.append(shade);
+    function sheet() {
+      const up = narrow.matches && open;
+      plan.classList.toggle("sheet", narrow.matches);
+      plan.hidden = narrow.matches && !open;
+      shade.hidden = !up;
+      document.body.classList.toggle("sheet-on", up);
+      for (const el of [$("bar"), $("top"), document.querySelector("main"), $("foot")]) el.inert = up;
+      if (narrow.matches) { plan.setAttribute("role", "dialog"); plan.setAttribute("aria-modal", "true"); } else { plan.removeAttribute("role"); plan.removeAttribute("aria-modal"); }
+    }
+    function closeSheet() {
+      if (!open) return;
+      open = false; sheet();
+      $("rs-list").querySelector(`[data-main="${main}"]`)?.focus({ preventScroll: true });
+    }
+    shade.addEventListener("click", closeSheet);
+    // Смахнуть вниз за верхний край
+    let y0 = null;
+    plan.addEventListener("touchstart", (ev) => { y0 = ev.target.closest(".pl-top") ? ev.touches[0].clientY : null; }, { passive: true });
+    plan.addEventListener("touchmove", (ev) => { if (y0 != null) plan.style.transform = `translateY(${Math.max(0, ev.touches[0].clientY - y0)}px)`; }, { passive: true });
+    plan.addEventListener("touchend", (ev) => { if (y0 == null) return; const dy = ev.changedTouches[0].clientY - y0; y0 = null; plan.style.transform = ""; if (dy > 70) closeSheet(); });
+
     // Перерисовка не должна сбрасывать фокус клавиатуры
     function redraw() {
-      const f = document.activeElement?.closest?.("#route [data-main], #route [data-pick], #route [data-tab]");
+      const f = document.activeElement?.closest?.("[data-main], [data-pick], [data-tab]");
       const key = f && ["main", "tab"].filter((k) => f.dataset[k]).map((k) => `[data-${k}="${f.dataset[k]}"]`)[0] || (f && `[data-pick="${f.dataset.pick}"][data-id="${f.dataset.id}"]`);
       render();
-      if (key) $("route").querySelector(key)?.focus({ preventScroll: true });
+      if (key) document.querySelector(key)?.focus({ preventScroll: true });
     }
 
-    $("route").addEventListener("click", (ev) => {
-      const t = ev.target.closest("button, summary");
+    document.addEventListener("click", (ev) => {
+      const t = ev.target.closest("#route button, #rs-plan button");
       if (!t) return;
-      if (t.dataset.tab) { tab = t.dataset.tab; allRoutes = false; if (narrow.matches) open = false; redraw(); return; }
+      if (t.id === "pl-back") { closeSheet(); return; }
+      if ("moreOpen" in t.dataset) { open = false; sheet(); return; } // дальше панель откроет app.js
+      if (t.dataset.tab) { tab = t.dataset.tab; allRoutes = false; redraw(); return; }
       if ("all" in t.dataset) { allRoutes = true; render(); $("rs-list").querySelectorAll(".rt")[4]?.focus({ preventScroll: true }); return; }
       if (t.dataset.main) {
-        const id = t.dataset.main, same = id === main;
-        if (narrow.matches) open = !(same && open);
-        if (!same) { choose(id, last); more = false; }
-        auto = false;
+        const id = t.dataset.main;
+        if (id !== main) { choose(id, last); more = false; }
+        auto = false; open = narrow.matches;
         save(); redraw();
-        const el = narrow.matches ? $("rs-list").querySelector(`[data-main="${id}"]`) : plan;
-        const top = el.getBoundingClientRect().top, bar = $("bar").offsetHeight;
-        if ((open || !narrow.matches) && (top < bar || top > innerHeight * .6)) el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        if (narrow.matches) { plan.scrollTop = 0; $("pl-back").focus({ preventScroll: true }); return; }
+        const top = plan.getBoundingClientRect().top;
+        if (top < $("bar").offsetHeight || top > innerHeight * .6) plan.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         return;
       }
       if (t.dataset.pick) {
         const { pick, id } = t.dataset;
         auto = false;
-        if (pick === "prep") { prepAuto = false; sel.prep = sel.prep.includes(id) ? sel.prep.filter((x) => x !== id) : [...sel.prep, id]; }
-        else if (pick === "entry") sel.entry = id;
+        if (pick === "entry") sel.entry = id;
         else sel.next = sel.next === id ? null : id;
         save(); redraw();
         return;
@@ -286,18 +311,27 @@
     });
     plan.addEventListener("toggle", (ev) => { if (ev.target.classList.contains("pl-d")) more = ev.target.open; }, true);
     // Отметки шагов попадают в адрес: обновляем и ссылку для Telegram
-    plan.addEventListener("change", () => setTimeout(() => links(T.profile(), summary(T.profile(), last)), 0));
+    plan.addEventListener("change", (ev) => setTimeout(() => {
+      if (ev.target.value === "doc.p-zagran") { // паспорт появился: это меняет и ответ выше
+        $("zagran").value = "yes";
+        $("zagran").dispatchEvent(new Event("change", { bubbles: true }));
+        return;
+      }
+      if (ev.target.value.startsWith("doc.")) { save(); render(); plan.querySelector(`[value="${ev.target.value}"]`)?.focus({ preventScroll: true }); }
+      else links(T.profile(), summary(T.profile(), last));
+    }, 0));
 
     // app.js переписывает адрес при каждом ответе, поэтому сохраняем выбор после него
     const again = () => setTimeout(() => { save(); redraw(); }, 0);
-    $("form").addEventListener("reset", () => { auto = prepAuto = true; tab = null; open = more = false; main = null; });
+    $("form").addEventListener("reset", () => { auto = true; tab = null; open = more = false; main = null; });
     $("form").addEventListener("input", again);
     $("form").addEventListener("change", again);
     document.querySelector(".quick-sum").addEventListener("click", again);
-    narrow.addEventListener("change", render);
-    addEventListener("beforeprint", () => { if (plan.hidden) { open = true; render(); } });
+    narrow.addEventListener("change", () => { open = false; render(); });
+    addEventListener("beforeprint", () => { plan.hidden = false; });
     const fit = () => document.documentElement.style.setProperty("--top", $("bar").offsetHeight + "px");
     addEventListener("resize", fit); fit();
+    addEventListener("afterprint", sheet);
     setTimeout(render, 0); // после app.js: флажки рисков из ссылки уже на месте
   });
 }

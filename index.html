@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612230840">
+  <link rel="stylesheet" href="style.css?v=202612230848">
 </head>
 <body data-page="index">
   <header id="bar" class="top band"></header>
@@ -75,32 +75,35 @@
       <button type="button" class="linklike sit-more" id="sit-more" aria-expanded="false" aria-controls="sit-grid">Показать ещё: мне меньше 18, уже уехал(а)</button>
     </section>
     <section class="rs band" id="route">
-      <div class="rs-top">
-        <div class="rs-head">
-          <h2 class="rs-h1">Соберите свой <mark>маршрут</mark></h2>
-          <p class="rs-lead">Для граждан России 17–25 лет. <a href="srochno.html">Уехать&nbsp;завтра&nbsp;→</a> · <a href="bezopasnost.html#sledy">Как не оставить следов</a></p>
-        </div>
       <form id="form" class="rs-form" autocomplete="off">
-        <div class="q">
-          <label>Мне лет<input id="age" type="number" inputmode="numeric" min="14" max="60" value="19"><small class="hint">У многих программ есть предел по возрасту.</small></label>
-          <label>Накоплено, €<input id="savings" type="number" inputmode="numeric" min="0" step="100" value="300"><small class="hint">Что будет на руках к отъезду. <a href="raschet.html#zero">Сколько нужно?</a></small><span class="quick-sum" role="group" aria-label="Быстрый выбор суммы"><button type="button" data-sum="0">0</button><button type="button" data-sum="500">до 500 €</button><button type="button" data-sum="1500">до 1500 €</button></span></label>
-          <label>Английский
-            <select id="en">
-              <option value="A0">не знаю</option><option value="A1">A1, начальный</option>
-              <option value="A2" selected>A2, базовый</option><option value="B1">B1, средний</option>
-              <option value="B2">B2, хороший</option><option value="C1">C1, свободный</option>
-            </select>
-            <small class="hint" id="en-hint"></small>
-          </label>
-          <label>Загранпаспорт
-            <select id="zagran">
-              <option value="yes">есть</option><option value="short">есть, но истекает в ближайший год</option><option value="no">нет</option>
-            </select>
-            <small class="hint" id="zagran-hint"></small>
-          </label>
+        <div class="fh">
+          <h2 class="rs-h1">Соберите свой <mark>маршрут</mark></h2>
+          <button type="button" class="m-pill" id="more-btn" aria-expanded="false" aria-controls="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Ещё параметры<b class="m-n" id="more-n" hidden></b><i class="m-v" aria-hidden="true"></i></button>
         </div>
-        <details class="more" id="more">
-          <summary><span class="m-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Ещё параметры<b class="m-n" id="more-n" hidden></b><i class="m-v" aria-hidden="true"></i></span><span class="m-sub" id="more-sub">цель, дорога, доход, языки, особые риски</span></summary>
+        <div class="fs">
+          <div class="fc"><label for="age">Мне лет</label>
+            <input id="age" type="number" inputmode="numeric" min="14" max="60" value="19">
+            <input class="rng" id="age-r" type="range" min="16" max="30" step="1" value="19" aria-label="Возраст, ползунок">
+            <p class="rng-l" aria-hidden="true"><span>16</span><span>30+</span></p>
+          </div>
+          <div class="fc"><label for="savings">Накоплено, €</label>
+            <input id="savings" type="number" inputmode="numeric" min="0" step="50" value="300">
+            <input class="rng" id="savings-r" type="range" min="0" max="320" step="1" value="48" aria-label="Накоплено, ползунок">
+            <p class="quick-sum" role="group" aria-label="Быстрый выбор суммы"><button type="button" data-sum="0">0</button><button type="button" data-sum="350">350</button><button type="button" data-sum="1000">1000</button><button type="button" data-sum="3000">3000</button></p>
+          </div>
+          <fieldset class="fc"><legend>Английский</legend>
+            <div class="seg" data-for="en"><label><input type="radio" name="en-s" value="A0"><span>Нет</span></label><label><input type="radio" name="en-s" value="A2" checked><span>Базовый</span></label><label><input type="radio" name="en-s" value="B2"><span>B2+</span></label></div>
+            <select id="en" hidden><option>A0</option><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option></select>
+            <small class="fc-h" id="en-hint"></small>
+          </fieldset>
+          <fieldset class="fc"><legend>Загранпаспорт</legend>
+            <div class="seg" data-for="zagran"><label><input type="radio" name="zagran-s" value="yes" checked><span>Есть</span></label><label><input type="radio" name="zagran-s" value="no"><span>Нет</span></label></div>
+            <select id="zagran" hidden><option>yes</option><option>short</option><option>no</option></select>
+            <small class="fc-h" id="zagran-hint"></small>
+          </fieldset>
+        </div>
+        <p class="m-sub" id="more-sub" hidden></p>
+        <div class="more" id="more" hidden>
           <div class="m-in">
             <fieldset><legend>Цель и дорога</legend>
               <div class="q"><label>Что ищу <select id="goal">
@@ -109,6 +112,7 @@
             </select><small class="hint" id="goal-hint"></small></label></div>
               <label class="toggle ground-t"><input type="checkbox" id="ground"><span></span><em class="t-txt" id="ground-txt">Еду по земле — дешевле</em></label>
               <label class="toggle urgent-t"><input type="checkbox" id="urgent"><span></span><em class="t-txt">Нужно уехать срочно</em></label>
+              <label class="toggle"><input type="checkbox" id="zshort"><span></span><em class="t-txt">Загранпаспорт истекает в ближайший год</em></label>
             </fieldset>
             <fieldset><legend>Деньги и образование</legend>
               <div class="q two-in">
@@ -135,10 +139,10 @@
               <p class="m-note">Покажем, где для вас опаснее и что проверить до выезда. В ссылке хранятся только номера.</p>
             </fieldset>
           </div>
+          <p class="m-info">Для граждан России 17–25 лет. <a href="srochno.html">Уехать завтра&nbsp;→</a> · <a href="bezopasnost.html#sledy">Как не оставить следов</a></p>
           <p class="m-act"><button type="button" class="linklike" id="more-reset">Сбросить ответы</button><button type="button" class="btn2 m-done" id="more-done">Готово</button></p>
-        </details>
+        </div>
       </form>
-      </div>
       <div id="rs-notes"></div>
       <div class="tabs rs-tabs" id="tabs" role="group" aria-label="Когда можно уехать"></div>
       <div class="rs-work">
@@ -169,11 +173,11 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612230840"></script>
-  <script src="search.js?v=202612230840"></script>
-  <script src="globe.js?v=202612230840"></script>
-  <script src="app.js?v=202612230840"></script>
-  <script src="home.js?v=202612230840"></script>
-  <script src="route.js?v=202612230840"></script>
+  <script src="common.js?v=202612230848"></script>
+  <script src="search.js?v=202612230848"></script>
+  <script src="globe.js?v=202612230848"></script>
+  <script src="app.js?v=202612230848"></script>
+  <script src="home.js?v=202612230848"></script>
+  <script src="route.js?v=202612230848"></script>
 </body>
 </html>

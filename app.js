@@ -27,14 +27,7 @@
     nomad: ["nomad", "volunteer"], live: ["live"], study: ["study", "scholarship"], work: ["work"],
     scholarship: ["scholarship"], volunteer: ["volunteer", "nomad"],
   };
-  const EN_HINT = {
-    A0: "Учить придётся с нуля, это нормально. Пока проще там, где понимают русский.",
-    A1: "Знаете отдельные слова и фразы.",
-    A2: "Объяснитесь в магазине и в простом разговоре.",
-    B1: "Поддержите разговор и поймёте простой текст.",
-    B2: "Сможете учиться на английском. Обычно это нужно вузам.",
-    C1: "Свободно читаете, пишете и говорите.",
-  };
+  const EN_HINT = { A0: "Есть пути, где хватит русского", A1: "Объяснитесь в магазине и в дороге", A2: "Объяснитесь в магазине и в дороге", B1: "Поддержите простой разговор", B2: "Хватит для учёбы на английском", C1: "Хватит для учёбы на английском" };
   const GOAL_HINT = {
     all: "Покажем все варианты.",
     live: "Переехать туда, где можно жить без визы, и работать удалённо.",
@@ -44,11 +37,7 @@
     volunteer: "Проект на 2–12 месяцев с жильём и карманными.",
     work: "Работа по договору или своё ИП.",
   };
-  const ZAGRAN_HINT = {
-    yes: "Многим странам нужен паспорт, который действует ещё полгода после въезда.",
-    short: "Проверьте требования страны к сроку паспорта. Новый оформляют до 1 месяца.",
-    no: "Без него — только туда, куда пускают по внутреннему. Оформление до 1 месяца по прописке.",
-  };
+  const ZAGRAN_HINT = { yes: "Нужен почти для всех стран", short: "Проверьте, сколько он должен действовать", no: "Пустят по внутреннему только в часть стран" };
   // Ответы хранятся только в адресе после #: браузер не отправляет эту часть на сервер
   const FIELDS = ["age", "savings", "en", "zagran", "goal", "save", "income", "edu"];
   function toHash() {
@@ -81,9 +70,53 @@
   fromHash();
   T.profile = readProfile; // для экрана маршрута
 
+  // Ползунок денег нелинейный: половина шкалы — до 1000 € по 50, вторая — до 5000 € по 250
+  const HALF = 160;
+  const toEUR = (x) => x <= HALF ? Math.round(x / 8) * 50 : 1000 + Math.round((x - HALF) / 10) * 250;
+  const toPos = (v) => v <= 1000 ? Math.round(v / 50) * 8 : Math.min(2 * HALF, HALF + Math.round((v - 1000) / 250) * 10);
+  const paint = (r) => r.style.setProperty("--p", `${(100 * (r.value - r.min)) / (r.max - r.min)}%`);
+  // Кнопки и ползунки повторяют настоящие поля: из ссылки, карточек ситуаций и сброса тоже
+  function controls() {
+    const age = $("age-r"), sum = $("savings-r"), v = Number($("savings").value) || 0;
+    age.value = $("age").value; sum.value = toPos(v);
+    sum.setAttribute("aria-valuetext", `${v} €`);
+    paint(age); paint(sum);
+    document.querySelectorAll(".quick-sum button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.sum) === v)));
+    const en = { A1: "A2", B1: "A2", C1: "B2" }[$("en").value] || $("en").value, z = $("zagran").value === "no" ? "no" : "yes";
+    document.querySelector(`[name=en-s][value=${en}]`).checked = true;
+    document.querySelector(`[name=zagran-s][value=${z}]`).checked = true;
+    $("zshort").checked = $("zagran").value === "short";
+    $("zshort").disabled = z === "no";
+  }
+  // Пока ползунок тянут, меняем только цифру; пересчёт — когда рука остановилась
+  let wait = 0;
+  for (const [r, f, val] of [["age-r", "age", (x) => x], ["savings-r", "savings", toEUR]]) {
+    $(r).addEventListener("input", (ev) => {
+      ev.stopPropagation();
+      $(f).value = val(Number($(r).value));
+      paint($(r)); $(r).setAttribute("aria-valuetext", $(f).value);
+      clearTimeout(wait);
+      wait = setTimeout(() => $(f).dispatchEvent(new Event("change", { bubbles: true })), 140);
+    });
+    $(r).addEventListener("change", (ev) => ev.stopPropagation());
+  }
+  // Стрелки на клавиатуре двигают деньги сразу на один шаг суммы
+  $("savings-r").addEventListener("keydown", (ev) => {
+    const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[ev.key];
+    if (!dir) return;
+    ev.preventDefault();
+    const r = $("savings-r"), x = Number(r.value);
+    r.value = x + dir * (x < HALF || (x === HALF && dir < 0) ? 8 : 10);
+    r.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  document.querySelectorAll(".seg").forEach((g) => g.addEventListener("change", (ev) => { $(g.dataset.for).value = ev.target.value; }));
+  $("zshort").addEventListener("change", () => { $("zagran").value = $("zshort").checked ? "short" : "yes"; });
+
   function hints(d) {
+    controls();
     moreState();
-    $("en-hint").textContent = EN_HINT[$("en").value] || "";
+    // Пока ни один путь не требует английского, говорим об этом прямо
+    $("en-hint").textContent = d.routes.some((r) => r.languages.some((l) => l.lang === "en")) ? EN_HINT[$("en").value] || "" : "Для путей ниже хватит русского";
     $("goal-hint").textContent = GOAL_HINT[$("goal").value] || "";
     $("zagran-hint").textContent = ZAGRAN_HINT[$("zagran").value] || "";
     const save = d.countries.filter((c) => c.groundEUR && c.flightEUR).map((c) => c.flightEUR - c.groundEUR);
@@ -103,6 +136,7 @@
     if ($("goal").value !== "all") out.push(text("goal"));
     if ($("ground").checked) out.push("по земле");
     if ($("urgent").checked) out.push("срочно");
+    if ($("zagran").value === "short") out.push("паспорт истекает");
     if ($("save").value !== $("save").defaultValue) out.push(`откладываю ${$("save").value || 0} €`);
     if ($("income").value !== $("income").defaultValue) out.push(`доход ${$("income").value || 0} €`);
     if ($("edu").value !== "college") out.push(text("edu"));
@@ -110,18 +144,23 @@
     if ($("onlyEnRu").checked) out.push("только русский и английский");
     $("more-n").hidden = !out.length;
     $("more-n").textContent = out.length;
-    $("more-sub").textContent = out.length ? out.join(" · ") : "цель, дорога, доход, языки, особые риски";
+    $("more-sub").hidden = !out.length;
+    $("more-sub").textContent = out.join(" · ");
   }
   $("more-reset").addEventListener("click", resetAll);
-  $("more-done").addEventListener("click", () => { $("more").open = false; $("more").querySelector("summary").focus({ preventScroll: true }); $("route").scrollIntoView({ block: "start" }); });
-  // Ссылка-подсказка из итога открывает панель сразу на рисках
+  const openMore = (on) => { $("more").hidden = !on; $("more-btn").setAttribute("aria-expanded", String(on)); };
+  $("more-btn").addEventListener("click", () => openMore($("more").hidden));
+  $("more-done").addEventListener("click", () => { openMore(false); $("more-btn").focus({ preventScroll: true }); $("route").scrollIntoView({ block: "start" }); });
+  // Ссылка-подсказка из плана открывает параметры сразу на рисках
   document.addEventListener("click", (ev) => {
     if (!ev.target.closest("[data-more-open]")) return;
-    $("more").open = true;
-    $("risks").closest("fieldset").scrollIntoView({ block: "center" });
-    $("risks").querySelector("input")?.focus({ preventScroll: true });
+    openMore(true);
+    // после route.js: на телефоне он сначала закрывает шторку
+    setTimeout(() => {
+      $("risks").closest("fieldset").scrollIntoView({ block: "center" });
+      $("risks").querySelector("input")?.focus({ preventScroll: true });
+    }, 0);
   });
-
   document.addEventListener("click", (ev) => { if (ev.target.closest("[data-reset]")) resetAll(); });
 
   data().then((d) => {
