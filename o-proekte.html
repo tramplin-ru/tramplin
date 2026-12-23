@@ -28,18 +28,21 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612230626">
+  <link rel="stylesheet" href="style.css?v=202612230649">
 </head>
 <body data-page="about">
   <header id="bar" class="top band"></header>
 
-  <main class="band page">
+  <main class="band page about">
     <img class="page-art" src="img/o-proekte.svg" alt="" width="400" height="280">
     <h1>О проекте</h1>
     <p class="intro">Трамплин — независимый некоммерческий справочник. Мы собираем пути, которые реально работают для граждан РФ после 2022 года, и у каждого факта ставим дату проверки и источник.</p>
-    <section id="how" class="how-box">
+    <section>
       <h2>Только законные пути</h2>
       <p id="legal"></p>
+    </section>
+
+    <section id="how">
       <h2>Как Трамплин считает</h2>
       <ol class="nums-list">
         <li><b>Вы рассказываете</b> про возраст, деньги и языки. Ответы не покидают браузер.</li>
@@ -50,17 +53,17 @@
     </section>
 
 
-    <section id="privatnost" class="how-box">
+    <section id="privatnost" class="facts-box">
       <h2>Ваши данные и безопасность сайта</h2>
-      <ol class="nums-list">
+      <ul class="privacy-list">
         <li><b>Нет регистрации и аккаунтов.</b> Мы не просим почту, телефон или имя и не можем вас узнать.</li>
         <li><b>Нет трекеров и аналитики.</b> Ни счётчиков, ни cookies, ни рекламы, ни сторонних шрифтов и скриптов: всё грузится только с этого сайта.</li>
         <li><b>Ответы остаются у вас.</b> Возраст, деньги и риски, которые вы отмечаете, хранятся только в адресе страницы. Сервер их не получает: сайт статический, на GitHub Pages, обработки на нашей стороне нет.</li>
         <li><b>Поиск — тоже в браузере.</b> Запрос не уходит ни нам, ни поисковикам.</li>
-        <li><b>Что видит хостинг.</b> GitHub, как любой хостинг, может видеть технические журналы: IP-адрес и какую страницу открыли. Если это для вас риск — открывайте сайт через VPN или Tor.</li>
+        <li class="note"><b>Что видит хостинг.</b> GitHub, как любой хостинг, может видеть технические журналы: IP-адрес и какую страницу открыли. Если это для вас риск — открывайте сайт через VPN или Tor.</li>
         <li><b>Быстрый выход.</b> Кнопка в углу или клавиша Esc сразу уводят на нейтральный сайт и стирают то, что сайт хранил в браузере: тему и офлайн-копию. <a href="bezopasnost.html#sledy">Как не оставить других следов</a>.</li>
         <li><b>Код открыт.</b> Любой может <a href="https://github.com/tramplin-ru/tramplin" rel="noopener noreferrer" target="_blank">проверить</a>, что сайт ничего не собирает.</li>
-      </ol>
+      </ul>
     </section>
 
     <section id="closed" class="closed">
@@ -105,8 +108,8 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612230626"></script>
-  <script src="search.js?v=202612230626"></script>
-  <script src="about.js?v=202612230626"></script>
+  <script src="common.js?v=202612230649"></script>
+  <script src="search.js?v=202612230649"></script>
+  <script src="about.js?v=202612230649"></script>
 </body>
 </html>

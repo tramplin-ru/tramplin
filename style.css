@@ -243,7 +243,6 @@ a.crow:hover .c-n { color: var(--accent); }
 .nums-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px 32px; counter-reset: n; }
 .nums-list li { counter-increment: n; font-size: 16px; border-top: 1px solid var(--rule); padding-top: 12px; }
 .nums-list li::before { content: counter(n); display: block; font: 800 40px/1 var(--head); color: var(--ink); margin-bottom: 10px; }
-.nums-list li:first-child::before { color: #fff; background: var(--yellow); width: max-content; padding: 2px 10px; }
 
 /* О проекте: закрыто */
 .closed ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
@@ -1276,7 +1275,7 @@ main [id] { scroll-margin-top: 84px; }
 
 /* ===== Мобильное меню ===== */
 .burger, .mnav { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .top { flex-wrap: nowrap; gap: 8px; }
   .top > nav { display: none; }
   .top .logo { margin-right: auto; }
@@ -1300,7 +1299,7 @@ main [id] { scroll-margin-top: 84px; }
 }
 @keyframes mnav-in { from { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .mnav { animation: none !important; } .burger span { transition: none; } }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .mnav:not([hidden]) { top: var(--bar-h, 63px); }
 }
 @media (max-width: 380px) { .top .tg-top { display: none; } }
@@ -1372,3 +1371,46 @@ main.page > .intro, .hero .lead { animation-delay: .08s; }
 .toc-c .sit-c.warm[aria-current=true] { border-color: var(--help); box-shadow: inset 0 0 0 1px var(--help); background: color-mix(in srgb, var(--help) 10%, var(--card)); }
 .toc-c .sit-c[aria-current=true]::after { content: "↓"; color: var(--ink); }
 .tab-p > .phase:first-child > h2 { margin-top: 0; }
+
+/* ===== Шапка: главное на виду, остальное в «Ещё» ===== */
+.more-nav { position: relative; }
+.more-nav summary { list-style: none; cursor: pointer; white-space: nowrap; color: var(--muted); font-weight: 500; padding: 10px 0; }
+.more-nav summary::-webkit-details-marker { display: none; }
+.more-nav summary::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 2px 3px 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.more-nav summary:hover, .more-nav[open] summary { color: var(--ink); }
+.more-nav.on summary { color: var(--ink); box-shadow: inset 0 -2px 0 var(--yellow); }
+.more-nav > div { position: absolute; right: -14px; top: calc(100% + 8px); min-width: 200px; padding: 6px; background: var(--card); border: 1px solid var(--hair); border-radius: 14px; box-shadow: var(--shadow); }
+.more-nav > div a { display: block; padding: 10px 12px; border-radius: 9px; }
+.more-nav > div a:hover { background: var(--brand-soft); }
+.more-nav > div a[aria-current=page] { box-shadow: none; background: var(--brand-soft); }
+@media (max-width: 900px) { .tg-top span { display: none; } .tg-top { padding: 0; justify-content: center; } }
+@media (min-width: 901px) and (max-width: 1060px) {
+  .top { flex-wrap: nowrap; gap: 14px; }
+  .top nav { order: 0; width: auto; margin-left: auto; overflow: visible; }
+  .theme { margin-left: 0; }
+  .tg-top span { display: none; } .tg-top { width: 44px; padding: 0; justify-content: center; }
+}
+
+/* ===== Быстрый выход: заметен всегда ===== */
+.qexit { background: #b42318; color: #fff; border: 1px solid #b42318; box-shadow: 0 4px 16px rgb(0 0 0 / .22); font-weight: 700; font-size: 15px; min-height: 46px; padding: 10px 18px; border-radius: 999px; }
+.qexit:hover, .qexit:focus-visible { background: #8f1a11; color: #fff; border-color: #8f1a11; }
+.qexit:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.qexit kbd { color: #fff; border-color: rgb(255 255 255 / .6); }
+
+/* ===== О проекте: иерархия, воздух, разные блоки ===== */
+.about > section { margin-top: clamp(56px, 6vw, 88px); }
+.about > .intro + section { margin-top: clamp(40px, 4vw, 56px); }
+.about > section > h2 { font-size: clamp(26px, 2.7vw, 36px); margin: 0 0 22px; }
+.about .nums-list li::before { font-size: 26px; color: var(--accent); }
+.privacy-list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 56px; }
+.privacy-list li { position: relative; break-inside: avoid; padding: 0 0 20px 34px; }
+.privacy-list li::before { content: ""; position: absolute; left: 4px; top: 3px; width: 8px; height: 14px; border: solid var(--go); border-width: 0 3px 3px 0; transform: rotate(42deg); }
+.privacy-list li.note::before { content: "i"; left: 0; top: 2px; width: 20px; height: 20px; display: grid; place-items: center; border: 2px solid var(--wait); border-radius: 50%; transform: none; font: 700 12px/1 Onest, system-ui, sans-serif; color: var(--wait); }
+.privacy-list b { display: block; font-size: 17px; margin-bottom: 2px; }
+.about > .facts-box { background: var(--brand-soft); border-radius: 24px; padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.4vw, 44px) clamp(8px, 1.6vw, 24px); }
+@media (max-width: 760px) { .privacy-list { columns: 1; } }
+@media (min-width: 900px) {
+  .about > .page-art { width: clamp(250px, 25vw, 350px); top: 20px; }
+  .about:has(> .page-art) > h1, .about:has(> .page-art) > .intro { max-width: calc(100% - clamp(290px, 29vw, 410px)); }
+  .about:has(> .page-art) > .intro { min-height: clamp(110px, 11vw, 165px); }
+}

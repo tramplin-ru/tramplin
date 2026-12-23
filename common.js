@@ -24,6 +24,8 @@ window.T = (() => {
     ["about", "o-proekte.html", "О проекте"],
   ];
 
+  const MORE = ["builder", "calc", "about"]; // в шапке эти разделы спрятаны под «Ещё»
+
   const $ = (id) => document.getElementById(id);
   const lvl = (l) => LEVELS.indexOf(l);
   const eur = (n) => Math.round(n).toLocaleString("ru-RU") + " €";
@@ -70,9 +72,10 @@ window.T = (() => {
   };
   function chrome() {
     const page = document.body.dataset.page;
+    const navA = ([id, href, name]) => `<a href="${href}"${id === page ? ' aria-current="page"' : ""}>${name}</a>`;
     $("bar").innerHTML = `
       <a class="logo" href="./" aria-label="Трамплин, на главную">${logo}</a>
-      <nav>${PAGES.map(([id, href, name]) => `<a href="${href}"${id === page ? ' aria-current="page"' : ""}>${name}</a>`).join("")}</nav>
+      <nav aria-label="Главное меню">${PAGES.filter((p) => !MORE.includes(p[0])).map(navA).join("")}<details class="more-nav${MORE.includes(page) ? " on" : ""}" id="more-nav"><summary>Ещё</summary><div>${PAGES.filter((p) => MORE.includes(p[0])).map(navA).join("")}</div></details></nav>
       <button id="sbtn" class="sbtn" type="button" aria-label="Поиск по сайту" title="Поиск: Ctrl+K или /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Поиск</span></button>
       <a class="tg-top" href="${CHANNEL}" rel="noopener noreferrer" target="_blank" aria-label="Канал Трамплина в Telegram">${TG_ICO}<span>Канал</span></a>
       <button id="theme" class="theme" type="button" aria-label="Переключить тему">
@@ -97,9 +100,11 @@ window.T = (() => {
     };
     const barH = () => document.documentElement.style.setProperty("--bar-h", $("bar").offsetHeight + "px");
     barH(); addEventListener("resize", barH);
+    document.addEventListener("click", (e) => { if (!e.target.closest("#more-nav")) $("more-nav").open = false; });
+    $("more-nav").addEventListener("focusout", (e) => { if (e.relatedTarget && !$("more-nav").contains(e.relatedTarget)) $("more-nav").open = false; });
     $("burger").addEventListener("click", () => setMenu($("mnav").hidden));
     $("mnav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-    matchMedia("(min-width: 761px)").addEventListener("change", (m) => m.matches && setMenu(false));
+    matchMedia("(min-width: 901px)").addEventListener("change", (m) => m.matches && setMenu(false));
     $("foot").innerHTML = `
       <div class="f-cols">
         <div><a class="logo" href="./">${logo}</a>
