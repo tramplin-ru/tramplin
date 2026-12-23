@@ -13,18 +13,12 @@ window.T = (() => {
   const CONF = { high: "Проверено по официальным правилам", medium: "Частично проверено по официальным источникам", low: "Ориентир по опыту людей — проверьте перед поездкой" };
   const MONTHS = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
   const monthOf = (iso) => { const [y, m] = String(iso).split("-"); return m ? `${MONTHS[+m - 1]} ${y}` : ""; };
+  // В шапке только главное, остальное — в панели «Все разделы»
   const PAGES = [
     ["index", "./", "Маршрут"],
-    ["builder", "marshrut.html", "Сравнить планы"],
-    ["countries", "strany.html", "Страны"],
     ["calc", "raschet.html", "Расчёт"],
-    ["prep", "podgotovka.html", "Подготовка"],
-    ["urgent", "srochno.html", "Срочно"],
-    ["housing", "zhilyo.html", "Где жить"],
-    ["about", "o-proekte.html", "О проекте"],
+    ["countries", "strany.html", "Страны"],
   ];
-
-  const MORE = ["prep", "housing", "about"]; // в шапке эти разделы спрятаны под «Ещё»
 
   const $ = (id) => document.getElementById(id);
   const lvl = (l) => LEVELS.indexOf(l);
@@ -75,36 +69,52 @@ window.T = (() => {
     const navA = ([id, href, name]) => `<a href="${href}"${id === page ? ' aria-current="page"' : ""}>${name}</a>`;
     $("bar").innerHTML = `
       <a class="logo" href="./" aria-label="Трамплин, на главную">${logo}</a>
-      <nav aria-label="Главное меню">${PAGES.filter((p) => !MORE.includes(p[0])).map(navA).join("")}<details class="more-nav${MORE.includes(page) ? " on" : ""}" id="more-nav"><summary>Ещё</summary><div>${PAGES.filter((p) => MORE.includes(p[0])).map(navA).join("")}</div></details></nav>
+      <nav aria-label="Главное меню">${PAGES.map(navA).join("")}</nav>
+      <button id="burger" class="burger${PAGES.some((p) => p[0] === page) ? "" : " on"}" type="button" aria-label="Все разделы" aria-expanded="false" aria-controls="mnav"><b><span class="b-o">Все разделы</span><span class="b-c" aria-hidden="true">Закрыть</span></b><i><span></span><span></span><span></span></i></button>
       <button id="sbtn" class="sbtn" type="button" aria-label="Поиск по сайту" title="Поиск: Ctrl+K или /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Поиск</span></button>
-      <a class="tg-top" href="${CHANNEL}" rel="noopener noreferrer" target="_blank" aria-label="Канал Трамплина в Telegram">${TG_ICO}<span>Канал</span></a>
       <button id="theme" class="theme" type="button" aria-label="Переключить тему">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-      </button>
-      <button id="burger" class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>`;
+      </button>`;
     $("bar").insertAdjacentHTML("afterend", `<div id="mnav" class="mnav" hidden></div>`);
     const FOOT_NAV = [["./", "Подбор путей"], ["marshrut.html", "Собрать маршрут"], ["strany.html", "Все страны"], ["raschet.html", "Калькулятор переезда"], ["podgotovka.html", "План подготовки"], ["shablony.html", "Шаблоны писем"], ["srochno.html", "Уехать срочно"], ["bezopasnost.html", "Если дома небезопасно"], ["bezopasnost.html#pomosh", "Кто помогает"], ["zhilyo.html", "Где жить дёшево"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]];
     const here = location.pathname.split("/").pop() || "./";
-    const MNAV = [["Главное", [["./", "Собрать маршрут"], ["strany.html", "Все страны"], ["raschet.html", "Сколько стоит переезд"], ["podgotovka.html", "План подготовки"], ["marshrut.html", "Сравнить планы"]]],
-      ["Если трудно", [["srochno.html", "Уехать срочно"], ["bezopasnost.html", "Если дома небезопасно"], ["bezopasnost.html#pomosh", "Кто помогает бесплатно"]]],
-      ["Ещё", [["zhilyo.html", "Где жить дёшево"], ["shablony.html", "Шаблоны писем"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]]]];
-    $("mnav").innerHTML = MNAV.map(([h, l]) => `<div class="mnav-g"><h3>${h}</h3>${l.map(([href, t]) => `<a href="${href}"${href === here || (here === "index.html" && href === "./") ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</div>`).join("")
-      + `<a class="mnav-tg" href="${CHANNEL}" rel="noopener noreferrer" target="_blank">${TG_ICO} Канал с обновлениями</a>`;
+    const LOCK = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>', PIN = '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';
+    const MNAV = [
+      ["Инструменты", "", [
+        ["./", "Маршрут", "Пошаговый план переезда под вашу ситуацию", PIN],
+        ["raschet.html", "Расчёт", "Бюджет на дорогу и первые месяцы"],
+        ["marshrut.html", "Сравнить планы", "Два плана рядом: деньги, сроки, риски"]]],
+      ["База знаний", "", [
+        ["strany.html", "Страны", "Условия въезда, легализация и цены"],
+        ["podgotovka.html", "Подготовка", "Документы, деньги и чек-лист до отъезда"],
+        ["zhilyo.html", "Где жить", "Жильё за помощь, хостелы и комнаты"]]],
+      ["Экстренное и о проекте", " warm", [
+        ["srochno.html", "Срочно", "Если уехать нужно прямо сейчас", "", "SOS"],
+        ["bezopasnost.html", "Если дома небезопасно", "Как уйти, не оставить следов и кто поможет"],
+        ["o-proekte.html", "О проекте", "Как работает Трамплин и откуда данные"],
+        ["o-proekte.html#privatnost", "Безопасность данных", "Что сайт знает о вас: почти ничего", LOCK]]]];
+    const cur = (href) => href === here || (here === "index.html" && href === "./") ? ' aria-current="page"' : "";
+    $("mnav").innerHTML = `<nav class="mnav-in" aria-label="Все разделы">${MNAV.map(([h, cls, l]) => `<div class="mnav-g${cls}"><h3>${h}</h3>${l.map(([href, t, sub, ico, tag]) => `<a href="${href}"${cur(href)}${tag ? ' class="sos"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${ico || ICONS[href] || ""}</svg><b>${t}${tag ? `<em>${tag}</em>` : ""}</b><small>${sub}</small></a>`).join("")}</div>`).join("")}
+      <div class="mnav-f"><a class="mnav-tg" href="${CHANNEL}" rel="noopener noreferrer" target="_blank">${TG_ICO} Канал в Telegram: обновления правил въезда</a>
+        <a href="shablony.html"${cur("shablony.html")}>Шаблоны писем</a><a href="istochniki.html"${cur("istochniki.html")}>Источники</a>
+        <button type="button" class="mnav-x" id="mnav-x">Быстрый выход <kbd>Esc</kbd></button></div></nav>`;
+    $("mnav-x").addEventListener("click", quickExit);
     const setMenu = (open) => {
       barH();
       $("mnav").hidden = !open;
       $("burger").setAttribute("aria-expanded", open);
       $("bar").classList.toggle("open", open);
+      if (open) document.documentElement.classList.toggle("has-bar", innerWidth > document.documentElement.clientWidth); // чтобы шапка не прыгала
       document.documentElement.classList.toggle("menu-open", open);
+      $("burger").setAttribute("aria-label", open ? "Закрыть меню" : "Все разделы");
     };
     const barH = () => document.documentElement.style.setProperty("--bar-h", $("bar").offsetHeight + "px");
     barH(); addEventListener("resize", barH);
-    document.addEventListener("click", (e) => { if (!e.target.closest("#more-nav")) $("more-nav").open = false; });
-    $("more-nav").addEventListener("focusout", (e) => { if (e.relatedTarget && !$("more-nav").contains(e.relatedTarget)) $("more-nav").open = false; });
     $("burger").addEventListener("click", () => setMenu($("mnav").hidden));
-    $("mnav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-    matchMedia("(min-width: 961px)").addEventListener("change", (m) => m.matches && setMenu(false));
+    $("mnav").addEventListener("click", (e) => { if (e.target.closest("a") || e.target === $("mnav")) setMenu(false); }); // клик по затемнению закрывает
+    $("bar").addEventListener("click", (e) => { if (!$("mnav").hidden && e.target.closest("#sbtn, a")) setMenu(false); });
+    $("mnav").addEventListener("focusout", (e) => { if (e.relatedTarget && !$("mnav").contains(e.relatedTarget) && !$("bar").contains(e.relatedTarget)) setMenu(false); });
     $("foot").innerHTML = `
       <div class="f-cols">
         <div><a class="logo" href="./">${logo}</a>
