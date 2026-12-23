@@ -4,8 +4,6 @@
   const COLORS = ["#121212", "#e2652f", "#1f6f8b", "#8fa0ff", "#0b8a47", "#e5533a", "#7a5af8", "#9b9b9b"];
 
   data().then((d) => {
-    if (d.zeroPlan) $("zero-plan").innerHTML = T.plan("z", d.zeroPlan, "План на 8 недель");
-    $("saveup").innerHTML = d.saveUp.map(([t, x]) => `<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("");
     const list = d.countries.filter((c) => c.flightEUR);
     if (!list.length) {
       document.querySelector(".calc").innerHTML = `<p class="empty">Страны пока не добавлены: мы проверяем цены и правила и вносим страны по одной. Загляните позже — а пока <a href="podgotovka.html">план подготовки</a> и <a href="zhilyo.html">где жить дёшево</a>.</p>`;
@@ -96,7 +94,7 @@
         ? `<b class="ok">Хватает.</b> В запасе останется около ${eur(have - total)}${inc ? `, если доход ${eur(inc)} будет все ${m} мес` : ""}.`
         
         : c.proofEUR ? `<b class="no">Не хватает около ${eur(total - have)}.</b> Для визы в эту страну сумму на счёте уменьшить нельзя.`
-        : `<b class="no">Не хватает около ${eur(total - have)}.</b> ${tips.length ? `Дешевле, если ${tips.join(" или ")}. ` : ""}<a href="#zero" data-zero>Как собрать первые деньги</a>.`;
+        : `<b class="no">Не хватает около ${eur(total - have)}.</b> ${tips.length ? `Дешевле, если ${tips.join(" или ")}. ` : ""}<a href="s-nulya.html">Как собрать первые деньги</a>.`;
       $("c-bar").innerHTML = rows.map((r, i) => `<span style="flex:${r[1]};background:${COLORS[i]}"></span>`).join("");
       $("c-rows").innerHTML = rows.map((r, i) => `
         <div class="c-row"><i style="background:${COLORS[i]}"></i><span><b>${esc(r[0])}</b><small>${esc(r[2])}</small></span><span class="c-sum">${eur(r[1])}</span></div>`).join("")
@@ -117,8 +115,6 @@
       pick("home", b.dataset.h); pick("m", b.dataset.m); draw();
       $("c-sc").querySelector(`[data-h="${b.dataset.h}"][data-m="${b.dataset.m}"]`).focus({ preventScroll: true });
     });
-    // Без перехода по #: в адресе лежит сам расчёт
-    $("c-verdict").addEventListener("click", (ev) => { if (ev.target.closest("[data-zero]")) { ev.preventDefault(); $("zero").scrollIntoView({ block: "start" }); } });
     $("cform").addEventListener("change", (ev) => {
       if (ev.target.name === "home") homeAuto = false;
       if (ev.target.name === "cc" && homeAuto) pick("home", cheapHome(ev.target.value));
@@ -126,8 +122,6 @@
     $("c-rate").addEventListener("input", draw);
     $("cform").addEventListener("input", draw);
     $("cform").addEventListener("change", draw);
-    const toZero = location.hash === "#zero";
     draw();
-    if (toZero) requestAnimationFrame(() => $("zero").scrollIntoView({ block: "start" }));
   });
 }

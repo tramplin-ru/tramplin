@@ -88,7 +88,7 @@
       if (land) q.set("ground", "1");
       if (flags.length) q.set("r", flags.join("."));
       if (ready.length) q.set("done", ready.map((x) => "doc." + x).join(","));
-      return "./#" + q;
+      return "podbor.html#" + q;
     }
     const cell = (i, kind, html) => `<button type="button" class="b3-p" data-plan="${i}" data-kind="${kind}" aria-haspopup="true" aria-expanded="false"><span>${html}</span><i aria-hidden="true"></i></button>`;
     function table(ks) {

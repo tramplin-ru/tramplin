@@ -6,8 +6,6 @@
   data().then((d) => {
     const routesOf = (cc) => d.routes.filter((r) => r.cc === cc);
     const shut = (c) => c.status === "closed" || (c.status === "restricted" && !routesOf(c.cc).length);
-    // Закрытые страны: одна строка на каждую причину
-    const shutList = (cs) => [...new Set(cs.map((c) => c.entry))].map((why) => `<p><span>${esc(why)}</span>${cs.filter((c) => c.entry === why).map((c) => `<a href="strana.html?c=${esc(c.cc)}">${flag(c.cc)}${esc(c.name)}</a>`).join("")}</p>`).join("");
     const mark = (cc) => { const a = army(d, cc); return a ? `<span class="arm">Призывнику: <b class="risk ${a.cls}">${a.word}</b></span>` : ""; };
     const card = (c) => {
       const n = routesOf(c.cc).length;
@@ -49,9 +47,6 @@
       $("countries").innerHTML = !d.countries.length ? T.REBUILD : list.length ? (sort === "routes" ? groups(list, on.size) : `<div class="ccards">${list.map(card).join("")}</div>`)
         : `<p class="empty">Таких стран нет. Снимите одну из кнопок выше.</p>`;
     };
-    $("vf").innerHTML = (d.visaFree?.list || []).map((x) => `<li>${flag(x.cc)}<div><b>${esc(x.name)}</b> <span>${esc(x.term)}${x.internal ? " · по паспорту РФ" : ""}</span>${mark(x.cc)}<small>${esc(x.note)} <a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">Источник</a></small></div></li>`).join("");
-    $("closed").innerHTML = shutList(d.countries.filter(shut));
-    $("refusals").innerHTML = d.visaRefusals.map((x) => `<li>${esc(x)}</li>`).join("");
     $("countries").addEventListener("click", (e) => {
       const id = e.target.closest("[data-more]")?.dataset.more; if (!id) return;
       opened.add(id); draw(); document.querySelectorAll(`[data-g="${id}"] a`)[FEW]?.focus();

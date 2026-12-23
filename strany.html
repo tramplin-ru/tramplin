@@ -3,6 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    { const h = location.hash, s = location.search; // разделы, которые стали отдельными страницами
+      if (h === "#sravnit" || /[?&]c=/.test(s)) location.replace("sravnit.html" + s);
+      else if (h === "#bez-vizy" || h === "#closed") location.replace("vezd.html" + h); }
+  </script>
   <title>Страны — Трамплин</title>
   <!-- og -->
   <link rel="canonical" href="https://tramplin-ru.github.io/tramplin/strany.html">
@@ -28,7 +33,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612231116">
+  <link rel="stylesheet" href="style.css?v=202612231324">
 </head>
 <body data-page="countries">
   <header id="bar" class="top band"></header>
@@ -56,32 +61,22 @@
       </select>
     </div>
     <div id="countries" class="table"></div>
-
-    <section id="bez-vizy" class="vf-s">
-      <h2>Ещё страны без визы</h2>
-      <p>Полных путей по ним у нас пока нет, только проверенные правила въезда. Без визы — не значит с правом жить и работать. Нужен загранпаспорт, если не указано другое. Оценки безопасности — из списков <a href="https://kovcheg.live/cards/nebezopasnye-strany-dlya-rossiyan/" rel="noopener noreferrer" target="_blank">«Ковчега»</a>, проверено в декабре 2026.</p>
-      <ul id="vf" class="vf"></ul>
-    </section>
-    <section class="shut"><h2>Куда сейчас почти не пускают</h2><div id="closed"></div></section>
-    <section class="scam">
-      <h2>Почему отказывают в визе</h2>
-      <ul id="refusals"></ul>
-    </section>
-    <section id="sravnit">
-      <h2>Сравнить рядом</h2>
-      <p>Выберите до трёх стран. Ссылкой на сравнение можно поделиться.</p>
-      <div class="chips flags" id="cmp-pick"></div>
-      <div id="cmp" class="cmp"></div>
-    </section>
     <p class="small note">Стоимость жизни и аренды — примерная оценка на одного человека.</p>
+    <nav class="next-c" aria-label="Что дальше">
+      <h2 class="sec-h">Что дальше</h2>
+      <div class="sit-grid auto">
+        <a class="sit-c" href="sravnit.html"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 20h12M5 8h14M5 8l-2.5 6h5zM19 8l-2.5 6h5z"/></svg><b>Сравнить страны</b><span>До трёх стран в одной таблице</span></a>
+        <a class="sit-c" href="vezd.html"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg><b>Без визы и запреты</b><span>Ещё 8 стран без визы и куда не пускают</span></a>
+        <a class="sit-c" href="podbor.html"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="6" r="2"/><circle cx="18.5" cy="18" r="2"/><path d="M7.5 6h8a3 3 0 0 1 0 6h-7a3 3 0 0 0 0 6h8"/></svg><b>Собрать маршрут</b><span>План под ваши деньги и сроки</span></a>
+      </div>
+    </nav>
     </div>
   </main>
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612231116"></script>
-  <script src="search.js?v=202612231116"></script>
-  <script src="countries.js?v=202612231116"></script>
-  <script src="compare.js?v=202612231116"></script>
+  <script src="common.js?v=202612231324"></script>
+  <script src="search.js?v=202612231324"></script>
+  <script src="countries.js?v=202612231324"></script>
 </body>
 </html>

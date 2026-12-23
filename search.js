@@ -3,12 +3,14 @@
 {
   const { esc, data } = window.T;
   const PAGES = [
-    ["./#route", "Собрать маршрут", "подбор план путь возраст деньги сбережения загранпаспорт английский"],
+    ["podbor.html", "Собрать маршрут", "подбор план путь возраст деньги сбережения загранпаспорт английский"],
     ["marshrut.html", "Сравнить планы", "два плана сравнение"],
     ["strany.html", "Все страны", "куда уехать без визы список стран"],
-    ["strany.html#sravnit", "Сравнить страны рядом", "сравнение стран"],
-    ["strany.html#closed", "Куда не пускают граждан РФ", "закрыто отказ шенген латвия литва эстония польша финляндия"],
+    ["sravnit.html", "Сравнить страны рядом", "сравнение стран"],
+    ["vezd.html#closed", "Куда не пускают граждан РФ", "закрыто отказ шенген латвия литва эстония польша финляндия"],
     ["raschet.html", "Сколько стоит переезд", "калькулятор деньги денег бюджет билет хостел накопить сумма"],
+    ["s-nulya.html", "Если сейчас 0 ₽", "нет денег ноль рублей накопить заработать первые деньги"],
+    ["vezd.html#v-no", "Почему отказывают в визе", "отказ виза причины"],
     ["podgotovka.html", "План подготовки", "чек-лист документы паспорт загранпаспорт апостиль доверенность справка копии сим-карта банк карта"],
     ["srochno.html", "Нужно уехать срочно", "срочно сегодня завтра без визы поезд граница верхний ларс"],
     ["bezopasnost.html", "Если дома небезопасно", "насилие семья опасно уйти из дома 112 шелтер"],
@@ -33,7 +35,7 @@
     const d = await data();
     index = PAGES.map(([href, title, kw]) => ({ href, title, sub: "Раздел", text: title + " " + kw }));
     for (const c of d.countries) index.push({ href: `strana.html?c=${c.cc}`, title: c.name, sub: c.entry, text: `${c.name} ${c.entry} ${c.about || ""} ${CITIES[c.cc] || ""}` });
-    for (const x of d.visaFree?.list || []) index.push({ href: "strany.html#bez-vizy", title: x.name, sub: `Без визы: ${x.term}`, text: `${x.name} без визы ${x.term} ${x.note}` });
+    for (const x of d.visaFree?.list || []) index.push({ href: "vezd.html#bez-vizy", title: x.name, sub: `Без визы: ${x.term}`, text: `${x.name} без визы ${x.term} ${x.note}` });
     for (const r of d.routes) index.push({ href: `strana.html?c=${r.cc}`, title: r.title, sub: r.country, text: `${r.title} ${r.country} ${r.visaNote || ""} ${CITIES[r.cc] || ""}` });
     for (const o of d.orgs || []) index.push({ href: "bezopasnost.html#pomosh", title: o.name, sub: "Кто помогает", text: `${o.name} ${o.what} ${o.for.map((f) => TOPIC[f] || "").join(" ")}` });
     for (const h of d.housing || []) index.push({ href: "zhilyo.html", title: h.title, sub: "Где жить", text: `${h.title} ${h.who} ${h.how}` });
@@ -67,7 +69,7 @@
     const list = find(q.value);
     sel = 0;
     res.innerHTML = q.value.trim() && !list.length
-      ? `<li class="sres-e">Ничего не нашли. Попробуйте другое слово или <a href="./#route">соберите маршрут</a>.</li>`
+      ? `<li class="sres-e">Ничего не нашли. Попробуйте другое слово или <a href="podbor.html">соберите маршрут</a>.</li>`
       : list.map((x, i) => `<li><a href="${esc(x.href)}"${i === 0 ? ' class="on"' : ""}><b>${esc(x.title)}</b><span>${esc(x.sub)}</span></a></li>`).join("");
   };
   const open = async () => {

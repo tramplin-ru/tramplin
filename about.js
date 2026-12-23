@@ -7,5 +7,6 @@
     if ($("closed-list")) $("closed-list").innerHTML = d.countries.filter((c) => c.status === "closed").map(li).join("");
     $("glossary").innerHTML = Object.entries(d.glossary).map(([t, x]) => `<div><dt>${esc(t)}</dt><dd>${esc(x)}</dd></div>`).join("");
     if ($("limited-list")) $("limited-list").innerHTML = d.countries.filter((c) => c.status === "restricted").map(li).join("");
+    T.tabs("otabs");
   });
 }

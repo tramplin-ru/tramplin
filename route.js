@@ -1,5 +1,5 @@
 "use strict";
-// Главная: один инструмент. Слева пути по срокам, справа план выбранного пути: Россия → дорога → как остаться → деньги и риски.
+// Подбор: один инструмент. Слева пути по срокам, справа план выбранного пути: Россия → дорога → как остаться → деньги и риски.
 // Выбор хранится в адресе после #: a — шаги плана (тот же формат, что в «Сравнить планы»), m — выбранная карточка.
 {
   const { $, esc, eur, data, flag, country, evaluate } = window.T;
@@ -275,7 +275,7 @@
       plan.hidden = narrow.matches && !open;
       shade.hidden = !up;
       document.body.classList.toggle("sheet-on", up);
-      for (const el of [$("bar"), $("top"), document.querySelector("main"), $("foot")]) el.inert = up;
+      for (const el of [$("bar"), document.querySelector("main"), $("foot")]) el.inert = up;
       if (narrow.matches) { plan.setAttribute("role", "dialog"); plan.setAttribute("aria-modal", "true"); } else { plan.removeAttribute("role"); plan.removeAttribute("aria-modal"); }
     }
     function closeSheet() {

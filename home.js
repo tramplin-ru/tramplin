@@ -1,20 +1,8 @@
 "use strict";
-// Главная: «С чего начать», «Кто помогает», «Поделиться сайтом»
+// Главная: «Кто помогает», чат попутчиков, «Поделиться сайтом»
 {
   const { data, esc } = window.T;
-  const go = () => document.getElementById("route").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  const fire = (el) => el.dispatchEvent(new Event("change", { bubbles: true }));
-  document.querySelectorAll(".sit-c[data-set]").forEach((b) => b.addEventListener("click", () => {
-    const [k, v] = b.dataset.set.split("=");
-    if (k === "risk") {
-      const i = document.querySelector(`#risks input[value="${v}"]`);
-      if (i && !i.checked) { i.checked = true; fire(i); }
-    } else {
-      const el = document.getElementById(k);
-      if (el) { if (el.type === "checkbox") el.checked = true; else el.value = v; fire(el); el.dispatchEvent(new Event("input", { bubbles: true })); }
-    }
-    go();
-  }));
+  document.getElementById("buddy").innerHTML = T.companions("Общий чат для всех, кто собирается уезжать: в любую страну, учиться, волонтёрить или просто жить.");
 
   data().then((d) => {
     const orgs = d.orgs || [], box = document.getElementById("home-orgs"), bar = document.getElementById("org-f");

@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612231116">
+  <link rel="stylesheet" href="style.css?v=202612231324">
 </head>
 <body data-page="urgent">
   <header id="bar" class="top band"></header>
@@ -40,11 +40,21 @@
     <p class="intro" id="u-intro"></p>
     </header>
     <div class="sheet">
+    <div class="ztabs" id="utabs" role="tablist" aria-label="Разделы">
+      <button type="button" role="tab" data-p="u-go">Куда пустят</button>
+      <button type="button" role="tab" data-p="u-take">Что взять</button>
+      <button type="button" role="tab" data-p="u-bad">Если план сорвался</button>
+    </div>
+    <section class="tab-p" id="u-go" role="tabpanel">
     <div id="u-places" class="table"></div>
+    </section>
+    <section class="tab-p" id="u-take" role="tabpanel" hidden>
     <h2>Что взять и проверить перед выездом</h2>
     <p class="noprint"><button type="button" class="btn2 quiet" onclick="print()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Распечатать или сохранить PDF</button></p>
     <div id="u-check"></div>
     <p class="small note">Правила въезда меняются. Перед покупкой билета проверьте их на сайте посольства или авиакомпании.</p>
+    </section>
+    <section class="tab-p" id="u-bad" role="tabpanel" hidden>
     <h2>Если план сорвался</h2>
     <p class="intro">Так бывает почти у всех, и это поправимо. Главное — не паниковать и не нарушать правила пребывания.</p>
     <ul id="u-fail" class="tips"></ul>
@@ -52,6 +62,7 @@
     <div id="buddy"></div>
     <p><a href="zhilyo.html#if-wrong">Кончились деньги, негде ночевать, отобрали паспорт — что делать →</a></p>
     <p><a href="bezopasnost.html">Не можете рассчитывать на семью или дома небезопасно: документы, деньги, связь →</a></p>
+    </section>
     <nav class="next-c" aria-label="Что дальше">
       <h2 class="sec-h">Что дальше</h2>
       <div class="sit-grid auto">
@@ -65,8 +76,8 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612231116"></script>
-  <script src="search.js?v=202612231116"></script>
-  <script src="urgent.js?v=202612231116"></script>
+  <script src="common.js?v=202612231324"></script>
+  <script src="search.js?v=202612231324"></script>
+  <script src="urgent.js?v=202612231324"></script>
 </body>
 </html>

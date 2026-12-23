@@ -48,10 +48,10 @@
       ${c.status !== "closed" ? `<h2>Попутчики</h2>${T.companions(`Если едете в страну «${c.name}» впервые, не обязательно одному.`)}` : ""}
       ${c.flightEUR ? `<div class="sit-grid auto c-next">
         <a class="sit-c" href="raschet.html?c=${esc(c.cc)}"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2"/><path d="M6 6l9-3 1.5 3"/></svg><b>Посчитать переезд</b><span>Дорога, жильё и первые месяцы в стране «${esc(c.name)}»</span></a>
-        <a class="sit-c" href="strany.html?c=am,ge,${esc(c.cc)}#sravnit"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 20h12M5 8h14M5 8l-2.5 5h5zM19 8l-2.5 5h5z"/></svg><b>Сравнить с другими</b><span>Цены, въезд и пути рядом</span></a>
+        <a class="sit-c" href="sravnit.html?c=am,ge,${esc(c.cc)}"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 20h12M5 8h14M5 8l-2.5 5h5zM19 8l-2.5 5h5z"/></svg><b>Сравнить с другими</b><span>Цены, въезд и пути рядом</span></a>
         <a class="sit-c" href="zhilyo.html"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg><b>Где жить дёшево</b><span>Обмен трудом, хостелы, комнаты</span></a>
       </div>` : ""}
-      <p class="small">Подобрать пути под свои деньги и языки можно на странице <a href="./">подбора</a>. Знаете полезный чат или сайт для этой страны? <a href="https://github.com/tramplin-ru/tramplin/issues" rel="noopener noreferrer" target="_blank">Пришлите нам</a>.</p></div>`;
+      <p class="small">Подобрать пути под свои деньги и языки можно на странице <a href="podbor.html">подбора</a>. Знаете полезный чат или сайт для этой страны? <a href="https://github.com/tramplin-ru/tramplin/issues" rel="noopener noreferrer" target="_blank">Пришлите нам</a>.</p></div>`;
     // Ряд фактов без дыр: первая ячейка забирает лишние колонки
     const kv = document.querySelector(".kv");
     kv.style.setProperty("--first", 4 - ((kv.children.length - 1) % 4));

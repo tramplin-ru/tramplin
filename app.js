@@ -59,7 +59,7 @@
   }
   function fromHash() {
     const q = new URLSearchParams(location.hash.slice(1));
-    if (!q.has("age") && !q.has("zagran")) return;
+    if (![...FIELDS, "r", "urgent", "ground"].some((k) => q.has(k))) return; // с главной приходит один ответ: #savings=0
     for (const f of FIELDS) if (q.has(f)) $(f).value = q.get(f);
     const langs = (q.get("langs") || "").split(".");
     for (const i of document.querySelectorAll(".langs input")) if (q.has("langs")) i.checked = langs.includes(i.value);
@@ -176,10 +176,9 @@
     });
     $("form").addEventListener("input", upd);
     $("form").addEventListener("change", upd);
-    hints(d); links();
+    if (location.hash.length > 1) upd(); else { hints(d); links(); }
   }).catch((err) => {
     $("rs-list").innerHTML = `<p class="empty">Не удалось загрузить данные. Проверьте интернет и обновите страницу.</p>`;
     console.error(err);
   });
-  $("buddy").innerHTML = T.companions("Общий чат для всех, кто собирается уезжать: в любую страну, учиться, волонтёрить или просто жить.");
 }

@@ -15,9 +15,10 @@ window.T = (() => {
   const monthOf = (iso) => { const [y, m] = String(iso).split("-"); return m ? `${MONTHS[+m - 1]} ${y}` : ""; };
   // В шапке только главное, остальное — в панели «Все разделы»
   const PAGES = [
-    ["index", "./", "Маршрут"],
+    ["route", "podbor.html", "Маршрут"],
     ["calc", "raschet.html", "Расчёт"],
     ["countries", "strany.html", "Страны"],
+    ["compare", "sravnit.html", "Сравнение"],
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -77,16 +78,20 @@ window.T = (() => {
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       </button>`;
     $("bar").insertAdjacentHTML("afterend", `<div id="mnav" class="mnav" hidden></div>`);
-    const FOOT_NAV = [["./", "Подбор путей"], ["marshrut.html", "Сравнить планы"], ["strany.html", "Все страны"], ["raschet.html", "Калькулятор переезда"], ["podgotovka.html", "План подготовки"], ["shablony.html", "Шаблоны писем"], ["srochno.html", "Уехать срочно"], ["bezopasnost.html", "Если дома небезопасно"], ["bezopasnost.html#pomosh", "Кто помогает"], ["zhilyo.html", "Где жить дёшево"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]];
+    const FOOT_NAV = [["podbor.html", "Подбор путей"], ["marshrut.html", "Сравнить планы"], ["strany.html", "Все страны"], ["sravnit.html", "Сравнить страны"], ["vezd.html", "Без визы и запреты"], ["raschet.html", "Калькулятор переезда"], ["s-nulya.html", "Если сейчас 0 ₽"], ["podgotovka.html", "План подготовки"], ["shablony.html", "Шаблоны писем"], ["srochno.html", "Уехать срочно"], ["bezopasnost.html", "Если дома небезопасно"], ["bezopasnost.html#pomosh", "Кто помогает"], ["zhilyo.html", "Где жить дёшево"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]];
     const here = location.pathname.split("/").pop() || "./";
     const LOCK = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>', PIN = '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';
+    const RUB = '<path d="M9 20V4h5.5a4.5 4.5 0 0 1 0 9H6M6 16.5h8"/>', BAN = '<circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/>';
     const MNAV = [
       ["Инструменты", "", [
-        ["./", "Маршрут", "Пошаговый план переезда под вашу ситуацию", PIN],
+        ["podbor.html", "Маршрут", "Пошаговый план переезда под вашу ситуацию", PIN],
         ["raschet.html", "Расчёт", "Бюджет на дорогу и первые месяцы"],
+        ["s-nulya.html", "Если сейчас 0 ₽", "Как собрать первые деньги за 8 недель", RUB],
         ["marshrut.html", "Сравнить планы", "Два плана рядом: деньги, сроки, риски"]]],
       ["База знаний", "", [
         ["strany.html", "Страны", "Условия въезда, легализация и цены"],
+        ["sravnit.html", "Сравнить страны", "До трёх стран в одной таблице"],
+        ["vezd.html", "Без визы и запреты", "Где виза не нужна и куда не пускают", BAN],
         ["podgotovka.html", "Подготовка", "Документы, деньги и чек-лист до отъезда"],
         ["zhilyo.html", "Где жить", "Жильё за помощь, хостелы и комнаты"]]],
       ["Экстренное и о проекте", " warm", [
@@ -137,6 +142,10 @@ window.T = (() => {
     const file = location.pathname.split("/").pop() || "index.html";
     const h1 = document.querySelector(".ph > h1");
     if (h1 && ICONS[file]) h1.insertAdjacentHTML("afterbegin", `<span class="h-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[file]}</svg></span>`);
+
+    // Соседние страницы раздела: переключатель под заголовком
+    const near = [[["strany.html", "Все страны"], ["sravnit.html", "Сравнить"], ["vezd.html", "Без визы и запреты"]], [["raschet.html", "Расчёт"], ["s-nulya.html", "Если сейчас 0 ₽"]]].find((g) => g.some(([h]) => h === file));
+    if (near) document.querySelector(".ph")?.insertAdjacentHTML("beforeend", `<nav class="subnav" aria-label="Страницы раздела">${near.map(([h, t]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`);
 
     const media = matchMedia("(prefers-color-scheme: dark)");
     const apply = () => {

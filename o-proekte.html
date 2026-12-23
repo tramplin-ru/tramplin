@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612231116">
+  <link rel="stylesheet" href="style.css?v=202612231324">
 </head>
 <body data-page="about">
   <header id="bar" class="top band"></header>
@@ -40,6 +40,13 @@
     <p class="intro">Трамплин — независимый некоммерческий справочник. Мы собираем пути, которые реально работают для граждан РФ после 2022 года, и у каждого факта ставим дату проверки и источник.</p>
     </header>
     <div class="sheet">
+    <div class="ztabs" id="otabs" role="tablist" aria-label="Разделы">
+      <button type="button" role="tab" data-p="o-nas">Как мы работаем</button>
+      <button type="button" role="tab" data-p="privatnost">Ваши данные</button>
+      <button type="button" role="tab" data-p="slovar">Словарь</button>
+      <button type="button" role="tab" data-p="pravila">Правила чата</button>
+    </div>
+    <div class="tab-p" id="o-nas" role="tabpanel">
     <section>
       <h2>Только законные пути</h2>
       <p id="legal"></p>
@@ -56,7 +63,21 @@
     </section>
 
 
-    <section id="privatnost" class="facts-box">
+    <section class="next">
+      <div>
+        <h2>Нашли ошибку или знаете рабочую программу?</h2>
+        <p>Правила меняются каждый месяц, поэтому любая поправка помогает. Напишите в разделе Issues на GitHub: для этого нужен только аккаунт GitHub, а свой можно завести на отдельную почту, без имени и телефона.</p>
+        <p><a class="btn2" href="https://github.com/tramplin-ru/tramplin/issues/new" rel="noopener noreferrer" target="_blank">Сообщить об ошибке или предложить путь →</a></p>
+      </div>
+      <div>
+        <h2>Попробовать</h2>
+        <p>Четыре вопроса, и вы увидите, что подходит уже сейчас, а что откроется через год.</p>
+        <p><a class="btn2 hot" href="podbor.html">Подобрать путь →</a></p>
+      </div>
+    </section>
+    </div>
+
+    <section id="privatnost" class="facts-box tab-p" role="tabpanel" hidden>
       <h2>Ваши данные и безопасность сайта</h2>
       <ul class="privacy-list">
         <li><b>Нет регистрации и аккаунтов.</b> Мы не просим почту, телефон или имя и не можем вас узнать.</li>
@@ -69,30 +90,13 @@
       </ul>
     </section>
 
-    <section id="closed" class="closed">
-      <h2>Куда не пускают граждан РФ</h2>
-      <p>Список закрытых стран и стран с ограничениями — <a href="strany.html#closed">на странице «Страны»</a>. Обновляем его, когда меняются правила.</p>
-    </section>
-
-    <section>
+    <section id="slovar" class="tab-p" role="tabpanel" hidden>
       <h2>Словарь</h2>
       <p class="intro">Эти слова на сайте подчёркнуты пунктиром: наведите или нажмите, чтобы увидеть объяснение.</p>
       <dl id="glossary" class="gl"></dl>
     </section>
 
-    <section class="next">
-      <div>
-        <h2>Нашли ошибку или знаете рабочую программу?</h2>
-        <p>Правила меняются каждый месяц, поэтому любая поправка помогает. Напишите в разделе Issues на GitHub: для этого нужен только аккаунт GitHub, а свой можно завести на отдельную почту, без имени и телефона.</p>
-        <p><a class="btn2" href="https://github.com/tramplin-ru/tramplin/issues/new" rel="noopener noreferrer" target="_blank">Сообщить об ошибке или предложить путь →</a></p>
-      </div>
-      <div>
-        <h2>Попробовать</h2>
-        <p>Четыре вопроса, и вы увидите, что подходит уже сейчас, а что откроется через год.</p>
-        <p><a class="btn2 hot" href="./">Подобрать путь →</a></p>
-      </div>
-    </section>
-    <section id="pravila" class="how-box">
+    <section id="pravila" class="how-box tab-p" role="tabpanel" hidden>
       <h2>Правила чата попутчиков</h2>
       <p>Чат — для тех, кто собирается уезжать или уже уехал: ищем попутчиков и соседей, делимся опытом с документами, жильём и дорогой.</p>
       <ol class="rules">
@@ -112,8 +116,8 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612231116"></script>
-  <script src="search.js?v=202612231116"></script>
-  <script src="about.js?v=202612231116"></script>
+  <script src="common.js?v=202612231324"></script>
+  <script src="search.js?v=202612231324"></script>
+  <script src="about.js?v=202612231324"></script>
 </body>
 </html>

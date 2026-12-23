@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Собрать маршрут — Трамплин</title>
+  <!-- og -->
+  <link rel="canonical" href="https://tramplin-ru.github.io/tramplin/podbor.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Трамплин">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Собрать маршрут — Трамплин">
+  <meta property="og:description" content="Ответьте на четыре вопроса и получите пошаговый план переезда из России: страны, деньги, сроки и риски.">
+  <meta property="og:url" content="https://tramplin-ru.github.io/tramplin/podbor.html">
+  <meta property="og:image" content="https://tramplin-ru.github.io/tramplin/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /og -->
+  <meta name="description" content="Ответьте на четыре вопроса и получите пошаговый план переезда из России: страны, деньги, сроки и риски.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23e2652f'/%3E%3Cpath d='M7 23h9l9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    { const d = document.documentElement, t = localStorage.getItem("theme");
+      if (t) d.dataset.theme = t;
+      if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) d.classList.add("is-dark"); }
+  </script>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f6f8b">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=202612231324">
+</head>
+<body data-page="route">
+  <header id="bar" class="top band"></header>
+
+  <main>
+    <section class="rs band" id="route">
+      <form id="form" class="rs-form" autocomplete="off">
+        <div class="fh">
+          <h1 class="rs-h1">Соберите свой <mark>маршрут</mark></h1>
+          <button type="button" class="m-pill" id="more-btn" aria-expanded="false" aria-controls="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="m-t">Ещё<span> параметры</span></span><b class="m-n" id="more-n" hidden></b><i class="m-v" aria-hidden="true"></i></button>
+        </div>
+        <div class="fs">
+          <div class="fc"><label for="age">Мне лет</label>
+            <input id="age" type="number" inputmode="numeric" min="14" max="60" value="19">
+            <input class="rng" id="age-r" type="range" min="16" max="30" step="1" value="19" aria-label="Возраст, ползунок">
+            <p class="rng-l" aria-hidden="true"><span>16</span><span>30+</span></p>
+          </div>
+          <div class="fc"><label for="savings">Накоплено, €</label>
+            <input id="savings" type="number" inputmode="numeric" min="0" step="50" value="300">
+            <input class="rng" id="savings-r" type="range" min="0" max="320" step="1" value="48" aria-label="Накоплено, ползунок">
+            <p class="quick-sum" role="group" aria-label="Быстрый выбор суммы"><button type="button" data-sum="0">0</button><button type="button" data-sum="350">350</button><button type="button" data-sum="1000">1000</button><button type="button" data-sum="3000">3000</button></p>
+          </div>
+          <fieldset class="fc"><legend>Английский</legend>
+            <div class="seg" data-for="en"><label><input type="radio" name="en-s" value="A0"><span>Нет</span></label><label><input type="radio" name="en-s" value="A2" checked><span>Базовый</span></label><label><input type="radio" name="en-s" value="B2"><span>B2+</span></label></div>
+            <select id="en" hidden><option>A0</option><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option></select>
+            <small class="fc-h" id="en-hint"></small>
+          </fieldset>
+          <fieldset class="fc"><legend>Загранпаспорт</legend>
+            <div class="seg" data-for="zagran"><label><input type="radio" name="zagran-s" value="yes" checked><span>Есть</span></label><label><input type="radio" name="zagran-s" value="no"><span>Нет</span></label></div>
+            <select id="zagran" hidden><option>yes</option><option>short</option><option>no</option></select>
+            <small class="fc-h" id="zagran-hint"></small>
+          </fieldset>
+        </div>
+        <p class="m-sub" id="more-sub" hidden></p>
+        <div class="more" id="more" hidden>
+          <div class="m-in">
+            <fieldset><legend>Цель и дорога</legend>
+              <div class="q"><label>Что ищу <select id="goal">
+              <option value="all">всё подряд</option><option value="nomad">жить за еду и крышу, волонтёрство</option>
+              <option value="study">учёбу</option><option value="live">просто переехать</option><option value="work">работу</option>
+            </select><small class="hint" id="goal-hint"></small></label></div>
+              <label class="toggle ground-t"><input type="checkbox" id="ground"><span></span><em class="t-txt" id="ground-txt">Еду по земле — дешевле</em></label>
+              <label class="toggle urgent-t"><input type="checkbox" id="urgent"><span></span><em class="t-txt">Нужно уехать срочно</em></label>
+              <label class="toggle"><input type="checkbox" id="zshort"><span></span><em class="t-txt">Загранпаспорт истекает в ближайший год</em></label>
+            </fieldset>
+            <fieldset><legend>Деньги и образование</legend>
+              <div class="q two-in">
+                <label>Откладываю в месяц, €<input id="save" type="number" inputmode="numeric" min="0" step="50" value="300"></label>
+                <label>Доход после переезда, €<input id="income" type="number" inputmode="numeric" min="0" step="50" value="900"></label>
+                <label class="wide">Образование к отъезду <select id="edu">
+                <option value="nine">9 классов</option><option value="school">школа, 11 классов</option><option value="college" selected>колледж</option>
+                <option value="uni">1–2 курса вуза</option><option value="bachelor">бакалавриат</option>
+              </select></label>
+              </div>
+            </fieldset>
+            <fieldset><legend>Свободно говорю</legend>
+              <div class="chips langs">
+            <label><input type="checkbox" value="es"><span>испанский</span></label>
+            <label><input type="checkbox" value="de"><span>немецкий</span></label>
+            <label><input type="checkbox" value="tr"><span>турецкий</span></label>
+            <label><input type="checkbox" value="sr"><span>сербский</span></label>
+            <label><input type="checkbox" value="ko"><span>корейский</span></label>
+          </div>
+              <label class="toggle"><input type="checkbox" id="onlyEnRu"><span></span><em class="t-txt">Только пути на русском или английском</em></label>
+            </fieldset>
+            <fieldset class="m-risk"><legend>Особые риски</legend>
+              <div class="chips" id="risks"></div>
+              <p class="m-note">Покажем, где для вас опаснее и что проверить до выезда. В ссылке хранятся только номера.</p>
+            </fieldset>
+          </div>
+          <p class="m-info">Для граждан России 17–25 лет. <a href="srochno.html">Уехать завтра&nbsp;→</a> · <a href="bezopasnost.html#sledy">Как не оставить следов</a></p>
+          <p class="m-act"><button type="button" class="linklike" id="more-reset">Сбросить ответы</button><button type="button" class="btn2 m-done" id="more-done">Готово</button></p>
+        </div>
+      </form>
+      <div id="rs-notes"></div>
+      <div class="tabs rs-tabs" id="tabs" role="group" aria-label="Когда можно уехать"></div>
+      <div class="rs-work">
+        <div class="rs-routes" id="rs-list"></div>
+        <article class="rs-plan" id="rs-plan" aria-label="План переезда"></article>
+      </div>
+    </section>
+    <section class="band sit" aria-label="Что дальше">
+      <h2 class="sec-h">Что дальше</h2>
+      <div class="sit-grid auto">
+        <a class="sit-c" href="marshrut.html"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="6" r="2"/><circle cx="18.5" cy="18" r="2"/><path d="M7.5 6h8a3 3 0 0 1 0 6h-7a3 3 0 0 0 0 6h8"/></svg><b>Сравнить два плана</b><span>Деньги, сроки и риски рядом</span></a>
+        <a class="sit-c" href="sravnit.html"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 20h12M5 8h14M5 8l-2.5 6h5zM19 8l-2.5 6h5z"/></svg><b>Сравнить страны</b><span>До трёх стран в одной таблице</span></a>
+        <a class="sit-c" href="raschet.html"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg><b>Посчитать бюджет</b><span>Дорога и первые месяцы</span></a>
+        <a class="sit-c" href="podgotovka.html"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2L6.8 11M3.5 18l1.2 1.2 2.1-2.2"/></svg><b>План подготовки</b><span>Что оформить до отъезда</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="foot" class="band foot"></footer>
+
+  <script src="common.js?v=202612231324"></script>
+  <script src="search.js?v=202612231324"></script>
+  <script src="app.js?v=202612231324"></script>
+  <script src="route.js?v=202612231324"></script>
+</body>
+</html>

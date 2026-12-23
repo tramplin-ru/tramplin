@@ -289,7 +289,7 @@
     canvas.addEventListener("click", (ev) => { if (moved >= 4) return; const cc = pick(ev); if (mode === "free") { showFree(cc); return; } 
       // На телефоне первое касание показывает подпись, второе открывает страну
       if (ev.pointerType === "touch" && cc !== tapped) { tapped = cc; cc ? showLabel(cc) : (label.hidden = true); touched(); return; }
-      if (cc) location.href = more[cc] ? "strany.html#bez-vizy" : `strana.html?c=${cc}`; });
+      if (cc) location.href = more[cc] ? "vezd.html#bez-vizy" : `strana.html?c=${cc}`; });
     canvas.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") { hover = ""; label.hidden = true; draw(); } });
     // Переключатель слоёв
     const legend = box.querySelector(".g-legend"), routesLegend = legend.innerHTML;
