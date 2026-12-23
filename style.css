@@ -1686,3 +1686,11 @@ span.win, .board .r-m .win { background: none; color: var(--wait); fill: none; f
 .docs input:checked + .dc { text-decoration: none; }
 .docs input:checked:not(:disabled) + .dc > span { text-decoration: line-through; }
 .docs input:disabled + .dc > span { color: var(--ink); }
+@media print {
+  body[data-page=index] { background: #fff !important; }
+  body[data-page=index] #route { border: 0; padding: 0 !important; margin: 0; width: auto; box-shadow: none; }
+  body[data-page=index]:has(> .rs-plan) main { display: none; }
+  .rs-plan, .rs-plan[hidden], .rs-plan.sheet { display: block !important; position: static; max-height: none; overflow: visible; border: 0; padding: 0; animation: none; transform: none; box-shadow: none; }
+  .rs-plan .linklike, #rs-notes { display: none; }
+  .pl-s, .pl-b { break-inside: avoid; }
+}

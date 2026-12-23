@@ -327,11 +327,13 @@
     $("form").addEventListener("input", again);
     $("form").addEventListener("change", again);
     document.querySelector(".quick-sum").addEventListener("click", again);
-    narrow.addEventListener("change", () => { open = false; render(); });
-    addEventListener("beforeprint", () => { plan.hidden = false; });
+    // При печати лист узкий, как телефон: план при этом не прячем и не переносим
+    let printing = false;
+    narrow.addEventListener("change", () => { if (printing || matchMedia("print").matches) return; open = false; render(); });
+    addEventListener("beforeprint", () => { printing = true; });
     const fit = () => document.documentElement.style.setProperty("--top", $("bar").offsetHeight + "px");
     addEventListener("resize", fit); fit();
-    addEventListener("afterprint", sheet);
+    addEventListener("afterprint", () => { printing = false; });
     setTimeout(render, 0); // после app.js: флажки рисков из ссылки уже на месте
   });
 }
