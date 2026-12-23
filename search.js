@@ -8,7 +8,7 @@
     ["strany.html", "Все страны", "куда уехать без визы список стран"],
     ["strany.html#sravnit", "Сравнить страны рядом", "сравнение стран"],
     ["strany.html#closed", "Куда не пускают граждан РФ", "закрыто отказ шенген латвия литва эстония польша финляндия"],
-    ["raschet.html", "Сколько стоит переезд", "калькулятор деньги бюджет билет хостел накопить сумма"],
+    ["raschet.html", "Сколько стоит переезд", "калькулятор деньги денег бюджет билет хостел накопить сумма"],
     ["podgotovka.html", "План подготовки", "чек-лист документы паспорт загранпаспорт апостиль доверенность справка копии сим-карта банк карта"],
     ["srochno.html", "Нужно уехать срочно", "срочно сегодня завтра без визы поезд граница верхний ларс"],
     ["bezopasnost.html", "Если дома небезопасно", "насилие семья опасно уйти из дома 112 шелтер"],
@@ -35,13 +35,14 @@
     for (const c of d.countries) index.push({ href: `strana.html?c=${c.cc}`, title: c.name, sub: c.entry, text: `${c.name} ${c.entry} ${c.about || ""} ${CITIES[c.cc] || ""}` });
     for (const r of d.routes) index.push({ href: `strana.html?c=${r.cc}`, title: r.title, sub: r.country, text: `${r.title} ${r.country} ${r.visaNote || ""} ${CITIES[r.cc] || ""}` });
     for (const o of d.orgs || []) index.push({ href: "bezopasnost.html#pomosh", title: o.name, sub: "Кто помогает", text: `${o.name} ${o.what} ${o.for.map((f) => TOPIC[f] || "").join(" ")}` });
+    for (const h of d.housing || []) index.push({ href: "zhilyo.html", title: h.title, sub: "Где жить", text: `${h.title} ${h.who} ${h.how}` });
     for (const [k, v] of Object.entries(d.glossary || {})) index.push({ href: "o-proekte.html#glossary", title: k, sub: "Словарь", text: `${k} ${v}` });
     for (const l of d.templates?.letters || []) index.push({ href: `shablony.html#tpl-${l.id}`, title: l.title, sub: "Шаблон письма", text: l.title });
     for (const x of index) x.n = norm(x.text), x.t = norm(x.title);
     return index;
   }
   function find(q) {
-    const words = norm(q).split(/\s+/).filter(Boolean).map((w) => w.length > 4 ? w.slice(0, -2) : w);
+    const words = norm(q).split(/\s+/).filter(Boolean).map((w) => w.length > 4 ? w.slice(0, Math.max(4, w.length - 2)) : w.length === 4 ? w.slice(0, 3) : w);
     if (!words.length) return [];
     return index.map((x) => {
       if (!words.every((w) => x.n.includes(w))) return null;

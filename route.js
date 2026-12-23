@@ -33,7 +33,7 @@
     function rated(p, kinds) {
       return d.routes.filter((r) => kinds.includes(r.type)).map((r) => {
         const c = country(d, r.cc) || {};
-        const e = evaluate({ ...r, doc: c.doc || "foreign" }, p);
+        const e = evaluate(T.byLand(d, { ...r, doc: c.doc || "foreign" }, p), p);
         return { ...e, c, risk: T.riskNotes(d, p.risks || [], r.cc) };
       }).sort((a, b) => (b.ready - a.ready) || (a.fatal - b.fatal) || (a.months - b.months) || (a.r.startEUR - b.r.startEUR));
     }
@@ -73,7 +73,7 @@
       const high = special.some((x) => x.c.level === "high");
       const lvl = high ? ["высокий", "hi"] : warn.length + special.length <= 1 ? ["невысокий", "ok"] : ["средний", "mid"];
       const reserve = E?.c.flightEUR || 0;
-      const when = wait ? `через ~${mon(wait)}` : prepDays ? `через ~${days(prepDays)}` : "хоть завтра";
+      const when = wait && wait * 30 >= prepDays ? `через ~${mon(wait)}` : prepDays ? `через ~${days(prepDays)}` : "хоть завтра";
       return { E, N, prep, total, prepRUB, moveEUR, counted, when, wait, gaps, warn, special, before, lvl, reserve };
     }
 
@@ -132,6 +132,7 @@
       extra.set("a", code());
       extra.set("b", "План Б~~~");
       if (p.zagran === "yes") extra.set("zg", "1");
+      if (p.ground) extra.set("land", "1");
       if (p.risks?.length) extra.set("r", p.risks.join("."));
       $("rs-cmp").href = "marshrut.html#" + extra;
       $("rs-tg").href = "https://t.me/share/url?" + new URLSearchParams({ url: location.href, text: `Мой план переезда: ${eur(s.total)}, выехать ${s.when}. Проверьте, нет ли подводных камней` });
@@ -156,6 +157,7 @@
       }
     });
     // Ответы анкеты меняют оценки; app.js переписывает адрес, поэтому сохраняем выбор после него
+    $("form").addEventListener("reset", () => { auto = true; });
     const again = () => setTimeout(() => { save(); render(); }, 0);
     $("form").addEventListener("input", again);
     $("form").addEventListener("change", again);

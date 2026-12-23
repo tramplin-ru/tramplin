@@ -249,6 +249,14 @@ window.T = (() => {
     if (r.monthlyEUR > p.income) out.push({ soft: true, text: `На жизнь нужно ~${eur(r.monthlyEUR)} в месяц, у вас ${eur(p.income)}` });
     return out;
   }
+  // Дорога по земле: вместо авиабилета считаем поезд или автобус (кроме стипендий, где билет оплачивают).
+  // В Армению по земле едут через Грузию: без загранпаспорта этот вариант не подходит.
+  const canLand = (c, p) => !!(c?.groundEUR && c.flightEUR) && !(p.zagran === "no" && c.doc === "internal" && c.groundDoc === "foreign");
+  function byLand(d, r, p) {
+    const c = country(d, r.cc);
+    if (!p.ground || r.type === "scholarship" || !canLand(c, p)) return r;
+    return { ...r, startEUR: Math.max(0, r.startEUR - (c.flightEUR - c.groundEUR)), byLand: true };
+  }
   function evaluate(r, p) {
     const g = gaps(r, p);
     const hard = g.filter((x) => !x.soft);
@@ -394,5 +402,5 @@ window.T = (() => {
 
   chrome();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-  return { $, esc, tabs, riskNotes, riskChips, riskBlock, LEVEL, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, card, board, gloss, STATUS };
+  return { $, esc, tabs, riskNotes, riskChips, riskBlock, LEVEL, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, canLand, byLand, card, board, gloss, STATUS };
 })();

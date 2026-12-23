@@ -1425,3 +1425,19 @@ main.page > .intro, .hero .lead { animation-delay: .08s; }
 :root { --s2: light-dark(#0a7540, #4fd58a); }
 :root.is-dark .btn2.hot, :root.is-dark .rs-act .btn2.hot { color: #fff; }
 #results > p > button.btn2 { background: none; border: 1px solid var(--rule); color: var(--accent); font: 600 15.5px/1.2 Onest, system-ui, sans-serif; cursor: pointer; }
+
+/* ---------- Правки по проверке на телефоне (23.12) ---------- */
+.lgi { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.lgi .lg { margin: 0; flex: none; }
+.u-n ~ .u-h .u-go { margin-right: 18px; }
+.sum-l li { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+input:disabled + span { opacity: .45; cursor: not-allowed; }
+@media (max-width: 760px) {
+  .crow.closed { grid-template-columns: minmax(0, 1fr); }
+  .crow.closed .c-e { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .lane-n { font-size: 17px; font-family: Onest, system-ui, sans-serif; }
+  .rs-form select, .rs-form .f select { font: 600 16px/1.3 Onest, system-ui, sans-serif !important; letter-spacing: 0; }
+  .rs-h small { margin-left: 0; padding-left: 34px; flex-basis: 100%; }
+}

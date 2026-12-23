@@ -29,11 +29,11 @@
         c.docsEUR ? ["документы: переводы, страховка, справки", eur(c.docsEUR)] : null,
         c.rentEUR && r.type !== "nomad" ? ["залог за комнату", eur(c.rentEUR)] : null,
       ].filter(Boolean);
-      blocks.set(r.id, { id: r.id, kind, route: r, cc: r.cc, title: r.title, eur: r.startEUR, hidden, what: r.deadlines, doc: c.doc, c });
+      blocks.set(r.id, { id: r.id, kind, route: r, base: r.startEUR, cc: r.cc, title: r.title, eur: r.startEUR, hidden, what: r.deadlines, doc: c.doc, c });
     }
 
     // ---------- Состояние ----------
-    let plans = [], haveZagran = false, demo = false, flags = [];
+    let plans = [], haveZagran = false, land = false, demo = false, flags = [];
     const example = () => (B.examples || []).map((e) => ({ name: e.name, steps: e.steps.map((st, si) => st.filter((id) => blocks.get(id)?.kind === STEPS[si][0])) }));
     const blank = (i) => ({ name: `План ${LETTERS[i]}`, steps: [[], [], []] });
     function fromHash() {
@@ -46,6 +46,7 @@
         plans.push({ name: name.slice(0, 40) || `План ${LETTERS[i]}`, steps });
       });
       haveZagran = q.get("zg") === "1";
+      land = q.get("land") === "1";
       flags = (q.get("r") || "").split(".").filter((x) => (d.risks || []).some((k) => k.code === x));
       // Первый вход: показываем готовый пример одного плана, чтобы сразу были видны цифры и сроки
       demo = !plans.length && !q.has("add");
@@ -60,6 +61,7 @@
       const q = new URLSearchParams();
       plans.forEach((p, i) => q.set(KEYS[i], [p.name, ...p.steps.map((s) => s.join("."))].join("~")));
       if (haveZagran) q.set("zg", "1");
+      if (land) q.set("land", "1");
       if (flags.length) q.set("r", flags.join("."));
       history.replaceState(null, "", location.pathname + "#" + q);
     }
@@ -87,7 +89,7 @@
       const prepDays = prep.length ? Math.max(...prep.map((b) => b.days[1])) : 0;
       const prepMin = prep.length ? Math.max(...prep.map((b) => b.days[0])) : 0;
       const first = entry[0]?.c;
-      const reserve = first?.groundEUR || first?.flightEUR || 0;
+      const reserve = first?.flightEUR || 0;
       // Подводные камни
       const warn = [];
       const ids = new Set(p.steps.flat());
@@ -183,6 +185,8 @@
         </div>`;
     }
     function draw() {
+      const who = { ground: land, zagran: haveZagran ? "yes" : "no" };
+      for (const b of blocks.values()) if (b.route) b.eur = T.byLand(d, b.route, who).startEUR;
       $("b-pal").innerHTML = STEPS.map(([kind, title], si) => {
         const list = [...blocks.values()].filter((b) => b.kind === kind);
         return `<div class="pal-g"><p class="slot-h s${si}"><span>${si + 1}</span>${title}</p>
@@ -200,6 +204,7 @@
       $("b-reset").style.display = demo || !plans.some((p) => p.steps.flat().length) ? "none" : "";
       $("b-cmp").innerHTML = compare();
       $("b-zg").checked = haveZagran;
+      $("b-land").checked = land;
       if (!$("b-risks").dataset.ready) { $("b-risks").innerHTML = T.riskChips(d, flags, "brisk"); $("b-risks").dataset.ready = "1"; }
       const sum = plans.map((p) => `${p.name}: ${eur(calc(p).total)}`).join(", ");
       $("b-tg").href = "https://t.me/share/url?" + new URLSearchParams({ url: location.href, text: `Мой план переезда (${sum}). Проверьте, нет ли подводных камней` });
@@ -212,11 +217,14 @@
       const a = t.closest("[data-add]");
       if (a) { add(+a.dataset.add, a.closest("[data-id]").dataset.id); update(); return; }
       if (t.closest("[data-del]")) { const c = t.closest(".chip"); remove(+c.dataset.plan, c.dataset.id); update(); return; }
-      if (t.closest("[data-more]") && plans.length < 3) { plans.push(blank(plans.length)); update(); return; }
+      if (t.closest("[data-more]") && plans.length < 3) { 
+        const p = blank(plans.length), free = LETTERS.map((l) => `План ${l}`).find((n) => !plans.some((x) => x.name === n));
+        plans.push({ ...p, name: free || p.name }); update(); return; }
       const dp = t.closest("[data-drop-plan]");
       if (dp) { plans.splice(+dp.dataset.dropPlan, 1); update(); return; }
     });
     $("b-zg").addEventListener("change", () => { haveZagran = $("b-zg").checked; update(); });
+    $("b-land").addEventListener("change", () => { land = $("b-land").checked; update(); });
     $("b-risks").addEventListener("change", () => { flags = [...$("b-risks").querySelectorAll("input:checked")].map((i) => i.value); update(); });
     $("b-lanes").addEventListener("change", (ev) => {
       if (!ev.target.classList.contains("lane-n")) return;
@@ -225,9 +233,12 @@
       update();
     });
     $("b-example").addEventListener("click", () => { plans = example(); if (!plans.length) plans = [blank(0)]; update(); });
-    const reset = () => { plans = [blank(0)]; haveZagran = false; update(); };
-    $("b-reset").addEventListener("click", reset);
-    $("b-clear").addEventListener("click", reset);
+    $("b-reset").addEventListener("click", () => {
+      plans = [blank(0)]; haveZagran = land = false; flags = [];
+      $("b-risks").querySelectorAll("input").forEach((i) => { i.checked = false; });
+      update();
+    });
+    $("b-clear").addEventListener("click", () => { plans = [blank(0)]; update(); });
     $("b-copy").addEventListener("click", () => {
       navigator.clipboard?.writeText(location.href).then(
         () => { $("b-note").textContent = "Ссылка скопирована. В ней весь план — отправьте её тем, кому доверяете."; },

@@ -272,7 +272,7 @@
       box.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", x === b));
       hover = ""; label.hidden = true; arcT = mode === "routes" ? arcT : 0;
       legend.innerHTML = mode === "free" && free
-        ? CATS.map((c) => `<span class="lg" style="background:${dark() ? c.dark : c.light}"></span>${esc(c.name)}`).join(" ") + ` <a href="${esc(free.source_url)}" rel="noopener noreferrer" target="_blank">${esc(free.index)}, ${esc(free.edition)}</a>`
+        ? CATS.map((c) => `<span class="lgi"><span class="lg" style="background:${dark() ? c.dark : c.light}"></span>${esc(c.name)}</span>`).join(" ") + ` <a href="${esc(free.source_url)}" rel="noopener noreferrer" target="_blank">${esc(free.index)}, ${esc(free.edition)}</a>`
         : routesLegend;
       if (mode === "routes") { manualUntil = performance.now(); }
       draw();

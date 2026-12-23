@@ -11,7 +11,9 @@
       document.querySelector(".calc").innerHTML = `<p class="empty">Страны пока не добавлены: мы проверяем цены и правила и вносим страны по одной. Загляните позже — а пока <a href="podgotovka.html">план подготовки</a> и <a href="zhilyo.html">где жить дёшево</a>.</p>`;
       return;
     }
+    // Суммы держим после #: эту часть адреса браузер не отправляет на сервер. Старые ссылки с ? тоже понимаем.
     const q = new URLSearchParams(location.search);
+    for (const [k, v] of new URLSearchParams(location.hash.slice(1))) q.set(k, v);
     const want = q.get("c");
     const first = list.some((c) => c.cc === want) ? want : "am";
     $("c-cc").innerHTML = list.map((c) => `<label><input type="radio" name="cc" value="${esc(c.cc)}"${c.cc === first ? " checked" : ""}><span>${flag(c.cc)}${esc(c.name)}</span></label>`).join("");
@@ -43,6 +45,10 @@
       const inc = Math.max(0, +$("c-inc").value || 0);
       const rent = help ? 0 : Math.round(c.rentEUR * (flat ? 1.8 : 1));
       const life = help ? Math.round((c.livingEUR - c.rentEUR) * 0.4) : c.livingEUR - c.rentEUR + rent;
+      // Нет цены учёбы — не даём выбрать её: иначе итог был бы занижен
+      const paid = document.querySelector("input[name=study][value=paid]");
+      paid.disabled = !c.studyEUR;
+      if (paid.disabled && paid.checked) pick("study", "none");
       const study = document.querySelector("input[name=study]:checked").value === "paid";
       $("c-study-hint").textContent = c.studyNote ? `${c.name}: ${c.studyNote}.` : `${c.name}: стоимость учёбы пока не собрали, смотрите пути на странице страны.`;
       const lifeRow = c.proofEUR
@@ -76,8 +82,9 @@
       $("c-rows").innerHTML = rows.map((r, i) => `
         <div class="c-row"><i style="background:${COLORS[i]}"></i><span><b>${esc(r[0])}</b><small>${esc(r[2])}</small></span><span class="c-sum">${eur(r[1])}</span></div>`).join("")
         + `<div class="c-row c-tot"><span></span><span><b>Итого</b></span><span class="c-sum">${eur(total)}</span></div>`;
-      history.replaceState(null, "", `?c=${c.cc}&home=${home}${ground ? "&way=ground" : ""}&m=${m}&sav=${save}&inc=${inc}&study=${study ? "paid" : "none"}&rate=${rate}${$("c-back").checked ? "&back=1" : ""}`);
-      $("c-tg").href = "https://t.me/share/url?" + new URLSearchParams({ url: location.href, text: `Посчитал переезд в ${c.name} на Трамплине: ${eur(total)}` });
+      const done = new URLSearchParams(location.hash.slice(1)).get("done"); // отметки плана не теряем
+      history.replaceState(null, "", `${location.pathname}#c=${c.cc}&home=${home}${ground ? "&way=ground" : ""}&m=${m}&sav=${save}&inc=${inc}&study=${study ? "paid" : "none"}&rate=${rate}${$("c-back").checked ? "&back=1" : ""}${done ? "&done=" + encodeURIComponent(done) : ""}`);
+      $("c-tg").href = "https://t.me/share/url?" + new URLSearchParams({ url: location.href, text: `Сколько стоит переезд: ${c.name}, ${m} мес. — ${eur(total)}. Расчёт на Трамплине` });
     };
     $("c-share").addEventListener("click", () => {
       navigator.clipboard?.writeText(location.href).then(
@@ -87,6 +94,8 @@
     $("c-rate").addEventListener("input", draw);
     $("cform").addEventListener("input", draw);
     $("cform").addEventListener("change", draw);
+    const toZero = location.hash === "#zero";
     draw();
+    if (toZero) requestAnimationFrame(() => $("zero").scrollIntoView({ block: "start" }));
   });
 }

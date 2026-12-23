@@ -1,7 +1,7 @@
 "use strict";
 // Страница подбора.
 {
-  const { $, esc, data, date, evaluate, card } = window.T;
+  const { $, esc, data, date, evaluate, byLand, canLand, card } = window.T;
 
   function readProfile() {
     const langs = { en: $("en").value, ru: "C2" }; // уезжают из России: русский есть всегда
@@ -113,13 +113,6 @@
       : emptyState(d, groups, all));
   }
 
-  // Дорога по земле: вместо авиабилета считаем поезд или автобус (кроме стипендий, где билет оплачивают)
-  function byLand(d, r, p) {
-    const c = d.countries.find((x) => x.cc === r.cc);
-    if (!p.ground || !c?.groundEUR || !c.flightEUR || r.type === "scholarship") return r;
-    return { ...r, startEUR: Math.max(0, r.startEUR - (c.flightEUR - c.groundEUR)), byLand: true };
-  }
-
   const plural = (n, one, few, many) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? few : many);
 
   // «Почти хватает»: пути, где не хватает только денег, и немного
@@ -130,24 +123,37 @@
     const near = all.filter((e) => NOW.includes(e.r.type) && !e.ready && !e.fatal && e.g.filter((x) => !x.soft).length === 1 && e.r.startEUR - p.savings > 0 && e.r.startEUR - p.savings <= 1000)
       .sort((a, b) => a.r.startEUR - b.r.startEUR).slice(0, 4);
     if (!near.length) return "";
-    const GROUND = ["ge", "am", "kz"];
+    const go = later(groups);
     return `<div class="almost"><p><b>Почти хватает.</b> Не хватает только денег, и немного:</p>
-      <ul>${near.map((e) => `<li>${T.flag(e.r.cc)}<b>${esc(T.country(cached, e.r.cc)?.name || "")}:</b> <a href="strana.html?c=${esc(e.r.cc)}">${esc(e.r.title)}</a> — ещё ${(e.r.startEUR - p.savings).toLocaleString("ru-RU")} €${GROUND.includes(e.r.cc) && !p.ground ? ` · <button type="button" class="linkish" data-ground>посчитать по земле</button>` : e.r.byLand ? " · уже по земле" : ""}</li>`).join("")}</ul>
-      <p><button type="button" class="btn2" data-go="${groups.soon[1].length ? "soon" : "far"}">${groups.soon[1].length ? "Все пути на ближайший год" : "Все остальные пути"}</button></p></div>`;
+      <ul>${near.map((e) => `<li>${T.flag(e.r.cc)}<b>${esc(T.country(cached, e.r.cc)?.name || "")}:</b> <a href="strana.html?c=${esc(e.r.cc)}">${esc(e.r.title)}</a> — ещё ${(e.r.startEUR - p.savings).toLocaleString("ru-RU")} €${!p.ground && canLand(T.country(cached, e.r.cc), p) ? ` · <button type="button" class="linkish" data-ground>посчитать по земле</button>` : e.r.byLand ? " · уже по земле" : ""}</li>`).join("")}</ul>
+      ${go ? `<p><button type="button" class="btn2" data-go="${go}">${go === "soon" ? "Все пути на ближайший год" : "Все остальные пути"}</button></p>` : ""}</div>`;
   }
+
+  // Куда ведёт кнопка «остальные пути»: только в непустую вкладку
+  const later = (groups) => ["soon", "far"].find((k) => groups[k][1].length) || "";
 
   // Пустая вкладка: показываем ближайшие пути и чего им не хватает
   function emptyState(d, groups, all) {
     const p = readProfile();
     const near = all.filter((e) => !e.ready && !e.fatal).sort((a, b) => a.months - b.months || a.r.startEUR - b.r.startEUR).slice(0, 4);
+    if (!near.length && groups.now[1].length) return `<div class="empty"><p>Здесь пусто: всё, что вам подходит, доступно уже сейчас.</p><p><button type="button" class="btn2" data-go="now">Показать эти пути</button></p></div>`;
     if (!near.length) return `<div class="empty"><p>По этим ответам совпадений нет. Попробуйте выбрать «всё подряд» в поле «Что ищу» или проверьте возраст.</p><p><button type="button" class="btn2" id="reset">Сбросить ответы</button></p></div>`;
-    const landHelps = !p.ground && d.countries.some((c) => c.groundEUR);
+    const landHelps = !p.ground && p.zagran !== "no" && d.countries.some((c) => canLand(c, p));
+    const go = later(groups);
     return `<p class="near-h"><b>Прямо сейчас чуть-чуть не хватает. Ближе всего:</b>${landHelps ? ` <button type="button" class="linkish" data-ground>посчитать дорогу по земле</button>` : ""}</p>
       ${T.board(d, near)}
-      <p><button type="button" class="btn2" data-go="${groups.soon[1].length ? "soon" : "far"}">Все пути на потом</button> <button type="button" class="btn2 quiet" id="reset">Сбросить ответы</button></p>`;
+      <p>${go ? `<button type="button" class="btn2" data-go="${go}">Все пути на потом</button>` : ""} <button type="button" class="btn2 quiet" id="reset">Сбросить ответы</button></p>`;
   }
   $("results").addEventListener("click", (ev) => {
-    if (ev.target.id === "reset") { $("form").reset(); history.replaceState(null, "", location.pathname); render(cached); }
+    if (ev.target.id === "reset") {
+      // Сбрасываем всё: ответы, особые риски, вкладку и выбранный маршрут (его слушает route.js)
+      history.replaceState(null, "", location.pathname);
+      $("form").reset();
+      document.querySelectorAll("#risks input").forEach((i) => { i.checked = false; });
+      tab = "now";
+      $("form").dispatchEvent(new Event("change"));
+      return;
+    }
     const go = ev.target.dataset?.go;
     if (go) { tab = go; render(cached); }
   });
@@ -178,13 +184,13 @@
       upd();
     });
     const links = () => {
-      document.querySelectorAll('a[href^="raschet.html"]').forEach((l) => { l.href = `raschet.html?sav=${encodeURIComponent($("savings").value)}${$("ground").checked ? "&way=ground" : ""}`; });
+      document.querySelectorAll('a[href="raschet.html"], a[href^="raschet.html#sav"]').forEach((l) => { l.href = `raschet.html#sav=${encodeURIComponent($("savings").value)}${$("ground").checked ? "&way=ground" : ""}`; });
       // В конструктор уходят пути, которые подходят сейчас: первый — во вход, работа и учёба — в «дальше»
       const ok = all().filter((e) => e.ready).map((e) => e.r.id);
       $("to-builder").href = "marshrut.html" + (ok.length ? "#add=" + ok.slice(0, 3).join(".") : "");
-      $("tg").href = "https://t.me/share/url?" + new URLSearchParams({ url: location.href, text: "Посмотри, куда можно уехать учиться без денег и связей. Посчитал на Трамплине" });
+      $("tg").href = "https://t.me/share/url?" + new URLSearchParams({ url: location.href, text: "Посмотри, куда можно законно уехать без денег и связей. Подбор на Трамплине" });
     };
-    const all = () => { const p = readProfile(); return d.routes.map((r) => evaluate({ ...r, doc: T.country(d, r.cc)?.doc || "foreign" }, p)); };
+    const all = () => { const p = readProfile(); return d.routes.map((r) => evaluate(byLand(d, { ...r, doc: T.country(d, r.cc)?.doc || "foreign" }, p), p)); };
     links();
     $("form").addEventListener("input", upd);
     $("form").addEventListener("change", upd);
