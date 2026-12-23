@@ -10,7 +10,8 @@
   const days = (n) => `${n} ${plural(n, "день", "дня", "дней")}`;
 
   data().then((d) => {
-    const entries = d.routes.filter((r) => ENTRY.includes(r.type)), nexts = d.routes.filter((r) => NEXT.includes(r.type));
+    // direct — на учёбу едут сразу, без «пожить в стране»: такой путь и въезд, и способ остаться
+    const entries = d.routes.filter((r) => ENTRY.includes(r.type) || r.direct), nexts = d.routes.filter((r) => NEXT.includes(r.type));
     if (!entries.length) { $("b-cmp").innerHTML = T.REBUILD; return; }
     const rate = d.meta.rubPerEUR || 100;
     const route = (id) => d.routes.find((r) => r.id === id);
@@ -20,7 +21,7 @@
     // ---------- Состояние ----------
     let plans = [], zg = false, land = false, flags = [], sav = null, ready = [], age = null;
     // Второй план по умолчанию — самый доступный вход в другую страну: сравнение видно сразу
-    const other = (cc) => ({ entry: cheapest(entries.filter((r) => r.cc !== cc && r.type !== "asylum"))?.id || entries[0].id, next: null });
+    const other = (cc) => ({ entry: cheapest(entries.filter((r) => r.cc !== cc && r.type !== "asylum" && !r.direct))?.id || entries[0].id, next: null });
     function fromHash() {
       const q = new URLSearchParams(location.hash.slice(1));
       zg = q.get("zg") === "1"; land = q.get("land") === "1";
@@ -31,12 +32,13 @@
       const make = (e, n) => {
         const pick = (list, ids) => ids.map((id) => list.find((r) => r.id === id)).find(Boolean), E = pick(entries, e), N = pick(nexts, n);
         if (!E && !N) return null;
+        if (!E && N.direct || E && N && E.id === N.id) return { entry: N.id, next: null };
         return { entry: (E || cheapest(entries.filter((r) => r.cc === N.cc)) || entries[0]).id, next: N?.id || null };
       };
       // В старых ссылках шагов могло быть несколько: берём первый подходящий
       plans = KEYS.filter((k) => q.has(k)).map((k) => { const [, , e = "", n = ""] = q.get(k).split("~"); return make(e.split("."), n.split(".")); }).filter(Boolean);
       if (q.has("add")) { const ids = q.get("add").split("."), p = make(ids, ids); if (p) plans = [p]; }
-      if (!plans.length) plans = [{ entry: cheapest(entries).id, next: null }];
+      if (!plans.length) plans = [{ entry: cheapest(entries.filter((r) => !r.direct)).id, next: null }];
       if (plans.length < 2) plans.push(other(route(plans[0].entry).cc));
     }
     function toHash() {
@@ -65,9 +67,12 @@
       const { warn, lvl } = T.planRisk(zg || ready.includes("p-zagran") ? "yes" : "no", E, N, special);
       // Без загранпаспорта в эти страны не впустят; остальные документы выезд не держат
       const pass = foreign && docs.find((b) => b.id === "p-zagran");
-      const window_ = N && N.r.window && !/круглый год|в любой/i.test(N.r.window) ? N.r.window : "";
-      return { E, N, total, docs, docsRUB: docs.reduce((a, b) => a + b.rub, 0), special, warn, lvl, wait: pass ? pass.days[1] : 0,
-        when: pass ? `через ${pass.days[0]}–${days(pass.days[1])}` : "хоть сейчас", window: window_ };
+      const S = N || (E.r.direct ? E : null);
+      const window_ = S && S.r.window && !/круглый год|в любой/i.test(S.r.window) ? S.r.window : "";
+      // На учёбу едут к началу приёма или семестра, а не «хоть сейчас»
+      const till = E.r.direct ? Math.min(...E.r.intake.map((m) => (m - new Date().getMonth() + 11) % 12)) : 0;
+      return { E, N, total, docs, docsRUB: docs.reduce((a, b) => a + b.rub, 0), special, warn, lvl, wait: Math.max(till * 30, pass ? pass.days[1] : 0),
+        when: till > 2 ? `через ~${till} мес.` : pass ? `через ${pass.days[0]}–${days(pass.days[1])}` : "хоть сейчас", window: window_ };
     }
 
     // ---------- Отрисовка ----------
@@ -75,7 +80,7 @@
     let more = false; // раскрыто ли «Почему такой риск»
     // Тот же план на главной: с чек-листом, документами и источниками
     function open(p, k) {
-      const q = new URLSearchParams({ a: ["Мой план", "", p.entry, p.next || ""].join("~"), m: p.next || p.entry, zagran: zg ? "yes" : "no" });
+      const q = new URLSearchParams({ a: ["Мой план", "", ...(route(p.entry).direct && !p.next ? ["", p.entry] : [p.entry, p.next || ""])].join("~"), m: p.next || p.entry, zagran: zg ? "yes" : "no" });
       if (sav != null) q.set("savings", sav);
       if (age) q.set("age", age);
       if (land) q.set("ground", "1");
@@ -94,7 +99,7 @@
         <div class="b3-r b3-h" role="row"><span role="columnheader"></span>${ks.map((_, i) => `<div role="columnheader"><b>${LETTERS[i]}</b>План ${LETTERS[i]}</div>`).join("")}</div>
         ${row("Страна", (k, i) => cell(i, "land", `${flag(k.E.r.cc)}${esc(name(k.E.r.cc))}`), "b3-c")}
         ${row("Как уехать", (k, i) => cell(i, "entry", esc(k.E.r.short || k.E.r.title)), "b3-c")}
-        ${row("Как остаться", (k, i) => cell(i, "next", k.N ? `${k.N.r.cc === k.E.r.cc ? "" : flag(k.N.r.cc)}${esc(k.N.r.short || k.N.r.title)}` : "Решу на месте"), "b3-c b3-last")}
+        ${row("Как остаться", (k, i) => cell(i, "next", k.N ? `${k.N.r.cc === k.E.r.cc ? "" : flag(k.N.r.cc)}${esc(k.N.r.short || k.N.r.title)}` : k.E.r.direct ? "По этой учёбе" : "Решу на месте"), "b3-c b3-last")}
         ${row("На старт", (k) => `<strong>${eur(k.total)}</strong>${win(k.total === cheap, "дешевле")}<small>≈ ${Math.round((k.total * rate) / 1000).toLocaleString("ru-RU")} тыс. ₽${sav == null ? "" : k.total > sav ? ` · нужно ещё ${eur(k.total - sav)}` : ` · <span class="enough">денег хватает</span>`}</small>`)}
         ${row("Документы", (k) => k.docs.length ? `${k.docsRUB.toLocaleString("ru-RU")} ₽<small>${k.docs.map((b) => b.id === "p-zagran" ? "загранпаспорт" : b.id === "p-apost" ? "апостиль" : esc(b.title)).join(", ")}</small>` : "не нужны")}
         ${row("Выехать можно", (k) => `${k.when}${win(k.wait === fast, "быстрее")}${k.window ? `<small>приём ${esc(k.window)}</small>` : ""}`)}
@@ -139,9 +144,9 @@
       if (kind === "land") return (lands.length > 8 ? `<input type="search" class="b3-q" placeholder="Найти страну" aria-label="Найти страну">` : "")
         + lands.map((x) => { const v = country(d, x)?.visaFreeDays; return opt(x, x === cc, `${flag(x)}${esc(name(x))}`, `${price(cheapest(entries.filter((r) => r.cc === x)))} · ${v >= 365 ? "год без визы" : v ? `${days(v)} без визы` : "нужна виза"}`, name(x)); }).join("");
       if (kind === "entry") return entries.filter((r) => r.cc === cc).map((r) => opt(r.id, r.id === p.entry, esc(r.title), price(r))).join("");
-      const own = nexts.filter((r) => r.cc === cc), far = nexts.filter((r) => r.cc !== cc), line = (r) => opt(r.id, r.id === p.next, `${r.cc === cc ? "" : flag(r.cc)}${esc(r.title)}`, price(r));
-      return opt("", !p.next, "Решу на месте", route(p.entry).type === "asylum" ? "остаться помогает ходатайство об убежище" : "сумма не меняется")
-        + (own.length ? own.map(line).join("") : `<p>В этой стране проверенных путей пока нет.</p>`)
+      const own = nexts.filter((r) => r.cc === cc && r.id !== p.entry && !route(p.entry).direct), far = nexts.filter((r) => r.cc !== cc), line = (r) => opt(r.id, r.id === p.next, `${r.cc === cc ? "" : flag(r.cc)}${esc(r.title)}`, price(r));
+      return opt("", !p.next, route(p.entry).direct ? "По этой учёбе" : "Решу на месте", route(p.entry).direct ? "документы на проживание дают как студенту" : route(p.entry).type === "asylum" ? "остаться помогает ходатайство об убежище" : "сумма не меняется")
+        + (own.length ? own.map(line).join("") : route(p.entry).direct ? "" : `<p>В этой стране проверенных путей пока нет.</p>`)
         + (far.length ? `<p>Поехать дальше: второй переезд, его цена прибавится</p>${far.map(line).join("")}` : "");
     }
     function close(focus) {
@@ -179,7 +184,7 @@
       if (!b) return;
       const p = plans[from.plan], { kind } = from, { id } = b.dataset;
       if (kind === "land") { if (route(p.entry).cc !== id) { p.entry = cheapest(entries.filter((r) => r.cc === id)).id; p.next = null; } }
-      else if (kind === "entry") p.entry = id;
+      else if (kind === "entry") { p.entry = id; if (p.next === id || route(id).direct && route(p.next)?.cc === route(id).cc) p.next = null; }
       else p.next = id || null;
       update();
       close(true);

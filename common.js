@@ -240,7 +240,8 @@ window.T = (() => {
     else if (p.zagran === "no") out.push({ soft: true, text: "Въехать можно и по внутреннему паспорту, но для банка, регистрации и продления нужен загранпаспорт — оформляйте сразу" });
     if (p.zagran === "short") out.push({ soft: true, text: "Паспорт скоро истекает: проверьте на сайте посольства, сколько он должен действовать после въезда" });
     const EDU = { nine: 0, school: 1, college: 1, uni: 2, bachelor: 3 };
-    if (r.edu && (EDU[p.edu] ?? 0) < EDU[r.edu]) out.push({ months: 12, text: r.eduNote });
+    const YEARS = { school: [2], uni: [3, 1], bachelor: [6, 4, 2] }; // сколько лет до нужного образования
+    if (r.edu && (EDU[p.edu] ?? 0) < EDU[r.edu]) out.push({ months: 12 * YEARS[r.edu][EDU[p.edu] ?? 0], text: r.eduNote });
     const gap = r.startEUR - p.savings;
     if (gap > 0) {
       const m = p.save > 0 ? Math.ceil(gap / p.save) : Infinity;
@@ -423,7 +424,7 @@ window.T = (() => {
     const moves = [E, N].filter(Boolean), warn = [], v = E?.c.visaFreeDays;
     if (zagran === "no" && !moves.some((m) => m.c.doc === "foreign")) warn.push("Въехать можно по внутреннему паспорту, но для банка, регистрации и ВНЖ нужен загранпаспорт: лучше оформить до выезда.");
     if (zagran === "short") warn.push("Загранпаспорт скоро истекает: проверьте, сколько он должен действовать после въезда.");
-    if (v && v < 90 && !(N && N.r.cc === E.r.cc)) warn.push(`${E.c.name}: без визы только ${v} дней — выберите, как остаться.`);
+    if (v && v < 90 && !E.r.direct && !(N && N.r.cc === E.r.cc)) warn.push(`${E.c.name}: без визы только ${v} дней — выберите, как остаться.`);
     if (N && E && N.r.cc !== E.r.cc) warn.push(`Остаться вы планируете в другой стране (${N.c.name}): это второй переезд, его стоимость добавлена.`);
     if (moves.some((m) => m.r.confidence === "low")) warn.push("Часть данных — ориентир по опыту людей: перепроверьте по источникам.");
     const lvl = special.some((x) => x.c.level === "high") ? ["высокий", "hi"] : !special.some((x) => x.c.level === "mid") && warn.length + special.length <= 1 ? ["невысокий", "ok"] : ["средний", "mid"];

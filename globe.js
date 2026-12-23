@@ -96,7 +96,7 @@
       if ((cc === ORDER[target] && arcT > 0.95) || cc === hover) return k.now;
       if (cc === "ru") return k.home;
       if (byCc[cc]?.status === "closed") return k.shut;
-      if (byCc[cc]?.status === "restricted" && withRoutes.has(cc)) return k.lim;
+      if (withRoutes.has(cc) && d.routes.every((r) => r.cc !== cc || r.type === "asylum")) return k.lim;
       if (withRoutes.has(cc)) return k.go;
       return k.land;
     }

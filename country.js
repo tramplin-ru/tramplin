@@ -39,7 +39,7 @@
       <h2>Где жить</h2>
       ${c.housing.length ? `<div class="list">${c.housing.map((h) => `
         <div class="li"><b>${esc(h.title)}</b><span class="price">${esc(h.price)}</span><p>${esc(h.how)}</p></div>`).join("")}</div>` : `<p class="empty">Пока не собрали. Общие способы — на странице <a href="zhilyo.html">«Где жить»</a>.</p>`}`}
-      ${c.firstWeek ? `<h2>Первая неделя на месте</h2><ul class="tips">${c.firstWeek.map((x) => `<li>${T.lead(x)}</li>`).join("")}</ul><p class="small">Собрано из опыта приезжих. Условия меняются, проверяйте на месте.</p>` : ""}
+      ${c.firstWeek ? `<h2>Первая неделя на месте</h2><ul class="tips">${c.firstWeek.map((x) => `<li>${T.lead(x)}</li>`).join("")}</ul><p class="small">Условия меняются, проверяйте на месте.</p>` : ""}
       ${c.chats.length ? `<h2>Чаты и сообщества</h2>
       <div class="list">${c.chats.map((x) => `
         <a class="li chat" href="${esc(x.url)}" rel="noopener noreferrer" target="_blank"><b>${esc(x.title)}</b><span class="price">Telegram →</span><p>${esc(x.note)}</p></a>`).join("")}</div>
