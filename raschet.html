@@ -28,15 +28,18 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612230850">
+  <link rel="stylesheet" href="style.css?v=202612231012">
 </head>
 <body data-page="calc">
   <header id="bar" class="top band"></header>
 
-  <main class="band page">
+  <main class="page">
+    <header class="ph">
     <img class="page-art" src="img/raschet.svg" alt="" width="400" height="280">
     <h1>Сколько стоит переезд</h1>
     <p class="intro">Дорога, первые ночи, документы, залог за жильё и жизнь до первых денег. Считаем на одного человека.</p>
+    </header>
+    <div class="sheet">
     <div class="calc">
       <form id="cform" class="c-in">
         <p class="label">Куда</p>
@@ -93,7 +96,7 @@
     </section>
     <section class="saveup">
       <h2>Где взять деньги и в чём их везти</h2>
-      <ol id="saveup" class="nums-list small-nums"></ol>
+      <ul id="saveup" class="tips"></ul>
     </section>
     <nav class="next-c" aria-label="Что дальше">
       <h2 class="sec-h">Что дальше</h2>
@@ -103,12 +106,13 @@
         <a class="sit-c" href="strany.html"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.8 2.6 2.8 14.4 0 17M12 3.5c-2.8 2.6-2.8 14.4 0 17"/></svg><b>Все страны</b><span>Сравнить цены на жизнь</span></a>
       </div>
     </nav>
+    </div>
   </main>
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612230850"></script>
-  <script src="search.js?v=202612230850"></script>
-  <script src="calc.js?v=202612230850"></script>
+  <script src="common.js?v=202612231012"></script>
+  <script src="search.js?v=202612231012"></script>
+  <script src="calc.js?v=202612231012"></script>
 </body>
 </html>

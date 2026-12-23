@@ -28,15 +28,18 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612230850">
+  <link rel="stylesheet" href="style.css?v=202612231012">
 </head>
 <body data-page="countries">
   <header id="bar" class="top band"></header>
 
-  <main class="band page">
+  <main class="page">
+    <header class="ph">
     <img class="page-art" src="img/strany.svg" alt="" width="400" height="280">
     <h1>Куда можно уехать</h1>
     <p class="intro">Нажмите на страну, чтобы увидеть все пути переезда и где там жить.</p>
+    </header>
+    <div class="sheet">
     <div class="bar2">
       <div class="chips" id="cf">
         <label><input type="checkbox" value="noblock"><span>Без блок-счёта и миллионов</span></label>
@@ -54,7 +57,7 @@
     </div>
     <div id="countries" class="table"></div>
 
-    <details class="out" id="closed-box" open><summary>Куда граждан РФ сейчас не пускают или почти не пускают</summary><div id="closed" class="table"></div></details>
+    <section class="shut"><h2>Куда сейчас почти не пускают</h2><div id="closed"></div></section>
     <section class="scam">
       <h2>Почему отказывают в визе</h2>
       <ul id="refusals"></ul>
@@ -66,13 +69,14 @@
       <div id="cmp" class="cmp"></div>
     </section>
     <p class="small note">Стоимость жизни и аренды — примерная оценка на одного человека.</p>
+    </div>
   </main>
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612230850"></script>
-  <script src="search.js?v=202612230850"></script>
-  <script src="countries.js?v=202612230850"></script>
-  <script src="compare.js?v=202612230850"></script>
+  <script src="common.js?v=202612231012"></script>
+  <script src="search.js?v=202612231012"></script>
+  <script src="countries.js?v=202612231012"></script>
+  <script src="compare.js?v=202612231012"></script>
 </body>
 </html>

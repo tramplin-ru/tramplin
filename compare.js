@@ -4,7 +4,7 @@
   data().then((d) => {
     const list = d.countries.filter((c) => c.status !== "closed" && c.livingEUR);
     const q = new URLSearchParams(location.search);
-    let chosen = [...new Set((q.get("c") || "am,ge,rs").split(","))].filter((cc) => list.some((c) => c.cc === cc)).slice(0, 3);
+    let chosen = [...new Set((q.get("c") || (matchMedia("(max-width: 700px)").matches ? "am,ge" : "am,ge,rs")).split(","))].filter((cc) => list.some((c) => c.cc === cc)).slice(0, 3);
     const move = (c) => c.flightEUR + c.hostelEUR * 7 + 105 + c.docsEUR + c.rentEUR + Math.max(c.livingEUR * 3, c.proofEUR || 0);
     const ROWS = [
       ["Въезд", (c) => esc(c.entry)],

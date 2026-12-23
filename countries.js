@@ -6,23 +6,8 @@
   data().then((d) => {
     const routesOf = (cc) => d.routes.filter((r) => r.cc === cc);
     const shut = (c) => c.status === "closed" || (c.status === "restricted" && !routesOf(c.cc).length);
-    const shutTile = (c) => `
-        <a class="crow closed" href="strana.html?c=${esc(c.cc)}">
-          <span class="c-n">${flag(c.cc)}${esc(c.name)}</span>
-          <span class="c-e">${esc(c.entry)}</span>
-        </a>`;
-    const tile = (c) => {
-      const n = routesOf(c.cc).length;
-      const free = c.visaFreeDays >= 365 ? "год без визы" : c.visaFreeDays ? `${c.visaFreeDays} ${plural(c.visaFreeDays, "день", "дня", "дней")} без визы` : "нужна виза";
-      return `
-        <a class="crow ${shut(c) ? "closed" : ""} ${esc(c.status)}" href="strana.html?c=${esc(c.cc)}">
-          <span class="c-n">${flag(c.cc)}${esc(c.name)}</span>
-          <span class="c-e">${shut(c) ? esc(c.entry) : `<b class="${c.visaFreeDays ? "ok" : ""}">${free}</b>${c.doc === "internal" ? "<small>по паспорту РФ</small>" : ""}`}</span>
-          <span class="c-m">${c.livingEUR ? "~" + eur(c.livingEUR) : c.status === "closed" ? "" : esc(c.living)}</span>
-          <span class="c-m">${c.rentEUR ? "от " + eur(c.rentEUR) : ""}</span>
-          <span class="c-r">${n || "—"}</span>
-        </a>`;
-    };
+    // Закрытые страны: одна строка на каждую причину
+    const shutList = (cs) => [...new Set(cs.map((c) => c.entry))].map((why) => `<p><span>${esc(why)}</span>${cs.filter((c) => c.entry === why).map((c) => `<a href="strana.html?c=${esc(c.cc)}">${flag(c.cc)}${esc(c.name)}</a>`).join("")}</p>`).join("");
     const card = (c) => {
       const n = routesOf(c.cc).length;
       const free = c.visaFreeDays >= 365 ? "год без визы" : c.visaFreeDays ? `${c.visaFreeDays} ${plural(c.visaFreeDays, "день", "дня", "дней")} без визы` : "нужна виза";
@@ -36,8 +21,6 @@
           </span>
         </a>`;
     };
-    const head = `<div class="crow th" aria-hidden="true"><span>Страна</span><span>Въезд для граждан РФ</span><span>Жизнь в месяц</span><span>Комната</span><span>Путей</span></div>`;
-
     const draw = () => {
       const on = new Set([...document.querySelectorAll("#cf input:checked")].map((i) => i.value));
       const sort = $("sort").value;
@@ -57,7 +40,7 @@
       $("countries").innerHTML = !d.countries.length ? T.REBUILD : list.length ? `<div class="ccards">${list.map(card).join("")}</div>`
         : `<p class="empty">Таких стран нет. Снимите одну из кнопок выше.</p>`;
     };
-    $("closed").innerHTML = d.countries.filter(shut).map(shutTile).join("");
+    $("closed").innerHTML = shutList(d.countries.filter(shut));
     $("refusals").innerHTML = d.visaRefusals.map((x) => `<li>${esc(x)}</li>`).join("");
     $("cf").addEventListener("change", draw);
     $("sort").addEventListener("change", draw);

@@ -130,12 +130,12 @@ window.T = (() => {
       </div>`;
 
     // Быстрый выход: кнопка в углу и клавиша Esc
-    document.body.insertAdjacentHTML("beforeend", `<button type="button" class="qexit noprint" id="qexit" title="Мгновенно уйти на нейтральный сайт. Клавиша Esc">Быстрый выход <kbd>Esc</kbd></button>`);
+    document.body.insertAdjacentHTML("beforeend", `<button type="button" class="qexit noprint" id="qexit" title="Мгновенно уйти на нейтральный сайт. Клавиша Esc" aria-label="Быстрый выход"><span class="q-l">Быстрый выход</span><span class="q-s">Выйти</span> <kbd>Esc</kbd></button>`);
     $("qexit").addEventListener("click", quickExit);
     document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !document.body.classList.contains("dragging")) quickExit(); });
 
     const file = location.pathname.split("/").pop() || "index.html";
-    const h1 = document.querySelector("main.page > h1");
+    const h1 = document.querySelector(".ph > h1");
     if (h1 && ICONS[file]) h1.insertAdjacentHTML("afterbegin", `<span class="h-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[file]}</svg></span>`);
 
     const media = matchMedia("(prefers-color-scheme: dark)");
@@ -293,6 +293,13 @@ window.T = (() => {
   // Строка «табло». e: результат evaluate или { r } без расчёта (на странице страны)
   // План с галочками. Отметки живут только в адресе страницы (#done=…), браузер их не хранит.
   function doneSet() { return new Set((new URLSearchParams(location.hash.slice(1)).get("done") || "").split(",").filter(Boolean)); }
+  // «SIM-карта: продают в салонах» → жирное начало
+  function lead(x) {
+    const m = /^([^:.—]{2,28})(?:: | — )(.+)$/s.exec(x);
+    if (!m) return esc(x);
+    const t = /^[a-z]/.test(m[2]) ? m[2] : m[2][0].toUpperCase() + m[2].slice(1); // адреса сайтов не трогаем
+    return `<b>${esc(m[1])}.</b> ${esc(t)}`;
+  }
   function plan(id, steps, title) {
     const done = doneSet(), n = steps.filter((_, i) => done.has(`${id}.${i}`)).length;
     return `<div class="plan" data-plan="${esc(id)}">
@@ -411,5 +418,5 @@ window.T = (() => {
 
   chrome();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-  return { $, esc, tabs, riskNotes, riskChips, riskBlock, LEVEL, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, canLand, byLand, card, facts, proof, TYPE, LANG, board, gloss, STATUS };
+  return { $, esc, lead, tabs, riskNotes, riskChips, riskBlock, LEVEL, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, canLand, byLand, card, facts, proof, TYPE, LANG, board, gloss, STATUS };
 })();

@@ -28,15 +28,18 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612230850">
+  <link rel="stylesheet" href="style.css?v=202612231012">
 </head>
 <body data-page="housing">
   <header id="bar" class="top band"></header>
 
-  <main class="band page">
+  <main class="page">
+    <header class="ph">
     <img class="page-art" src="img/zhilyo.svg" alt="" width="400" height="280">
     <h1>Где жить, когда денег почти нет</h1>
-    <p class="intro">Жильё съедает больше всего денег. Вот способы, при которых оно стоит копейки или вообще ничего. Нажмите на строку, чтобы узнать, как это работает и где искать. Сайты по конкретным странам есть на <a href="strany.html">страницах стран</a>.</p>
+    <p class="intro">Жильё съедает больше всего денег. Вот способы, при которых оно стоит копейки или вообще ничего. Нажмите на карточку, чтобы узнать, как это работает и где искать. Сайты по конкретным странам есть на <a href="strany.html">страницах стран</a>.</p>
+    </header>
+    <div class="sheet">
     <div class="ztabs" id="ztabs" role="tablist" aria-label="Разделы страницы">
       <button type="button" role="tab" data-p="zt-home" aria-selected="true">Где жить</button>
       <button type="button" role="tab" data-p="zt-road" aria-selected="false">Жизнь в дороге</button>
@@ -52,10 +55,9 @@
         <label><input type="radio" name="hf" value="free"><span>Бесплатно</span></label>
       </div>
     </div>
-    <div class="hhead" aria-hidden="true"><span>Способ</span><span>На сколько</span><span>Цена</span><span></span></div>
     <div id="housing" class="board"></div>
     <h2>Как прожить почти без денег</h2>
-    <ol id="cheap" class="nums-list small-nums"></ol>
+    <ul id="cheap" class="tips"></ul>
     </section>
     <section class="zt-p" id="zt-road" role="tabpanel" hidden>
     <h2 id="v-puti">Если живёте в дороге</h2>
@@ -76,13 +78,13 @@
     </section>
     <section class="zt-p" id="zt-safe" role="tabpanel" hidden>
     <h2>Если едете один или одна</h2>
-    <ol id="safety" class="nums-list small-nums"></ol>
+    <ul id="safety" class="tips"></ul>
     <div id="buddy"></div>
     </section>
     <section class="zt-p" id="zt-wrong" role="tabpanel" hidden>
     <section class="scam" id="if-wrong">
       <h2>Если всё пошло не так</h2>
-      <ol id="n-wrong" class="nums-list small-nums"></ol>
+      <ul id="n-wrong" class="tips"></ul>
     </section>
     <section class="scam">
       <h2>Как не попасть на мошенников</h2>
@@ -97,13 +99,14 @@
         <a class="sit-c" href="shablony.html"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><b>Письмо хозяину</b><span>Готовый шаблон для обмена трудом</span></a>
       </div>
     </nav>
+    </div>
   </main>
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612230850"></script>
-  <script src="search.js?v=202612230850"></script>
-  <script src="housing.js?v=202612230850"></script>
-  <script src="nomad.js?v=202612230850"></script>
+  <script src="common.js?v=202612231012"></script>
+  <script src="search.js?v=202612231012"></script>
+  <script src="housing.js?v=202612231012"></script>
+  <script src="nomad.js?v=202612231012"></script>
 </body>
 </html>

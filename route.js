@@ -163,6 +163,7 @@
         <section class="pl-s s1"><h4><span>2</span>Как уехать</h4>
           ${isNext && entries.length > 1 ? `<div class="pks">${entries.map((e) => radio("entry", e)).join("")}</div>` : ""}
           ${s.E ? steps(s.E.r) : `<p class="pl-n">Правила въезда — на странице <a href="strana.html?c=${esc(cc)}">страны</a>.</p>`}
+          ${M.c.firstWeek?.length ? `<details class="pl-w1"${week ? " open" : ""}><summary>Первая неделя на месте</summary><ul class="tips">${M.c.firstWeek.map((x) => `<li>${T.lead(x)}</li>`).join("")}</ul></details>` : ""}
         </section>
         <section class="pl-s s2"><h4><span>3</span>Как остаться</h4>
           ${isNext ? "" : nexts.length ? `<p class="pl-n">${s.N ? "Нажмите ещё раз, чтобы убрать." : "Можно решить на месте или выбрать сразу:"}</p><div class="pks">${nexts.map((e) => radio("next", e)).join("")}</div>` : `<p class="pl-n">${M.r.type === "asylum" ? "Остаться помогает само ходатайство об убежище: оно в шагах выше." : `Отдельных проверенных путей для этой страны пока нет. Что известно — на странице <a href="strana.html?c=${esc(cc)}">страны</a>.`}</p>`}
@@ -190,6 +191,7 @@
           <p class="small" id="rs-note" aria-live="polite">План и отметки хранятся только в ссылке, на сервер они не уходят.</p>
         </div>`;
     }
+    let week = false; // раскрыта ли «Первая неделя»
     let more = false; // раскрыты ли условия: не закрываем при пересчёте
 
     function links(p, s) {
@@ -309,7 +311,7 @@
         navigator.clipboard?.writeText(shareURL()).then(() => { $("rs-note").textContent = "Ссылка скопирована. В ней весь план и ваши ответы."; }, () => { save(); $("rs-note").textContent = "Скопируйте адрес из строки браузера."; });
       }
     });
-    plan.addEventListener("toggle", (ev) => { if (ev.target.classList.contains("pl-d")) more = ev.target.open; }, true);
+    plan.addEventListener("toggle", (ev) => { if (ev.target.classList.contains("pl-d")) more = ev.target.open; if (ev.target.classList.contains("pl-w1")) week = ev.target.open; }, true);
     // Отметки шагов попадают в адрес: обновляем и ссылку для Telegram
     plan.addEventListener("change", (ev) => setTimeout(() => {
       if (ev.target.value === "doc.p-zagran") { // паспорт появился: это меняет и ответ выше

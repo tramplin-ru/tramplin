@@ -28,16 +28,19 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612230850">
+  <link rel="stylesheet" href="style.css?v=202612231012">
 </head>
 <body data-page="urgent">
   <header id="bar" class="top band"></header>
 
-  <main class="band page">
+  <main class="page">
+    <header class="ph">
     <p class="crumbs"><a href="srochno.html">← Уехать срочно</a></p>
     <img class="page-art" src="img/bezopasnost.svg" alt="" width="400" height="280">
     <h1>Если дома небезопасно</h1>
     <p class="intro">Для тех, кто не может рассчитывать на помощь семьи или кому дома опасно. Здесь — как спокойно и заранее собрать документы, деньги и связь, чтобы уйти в безопасное место, а потом спланировать переезд.</p>
+    </header>
+    <div class="sheet">
     <p class="warn17"><b>Если опасность прямо сейчас — звоните 112.</b> Звонок бесплатный, с любого телефона.</p>
     <div class="safe-help" id="s-help"></div>
     <nav class="toc-c" id="sbtabs" data-scroll="1" aria-label="Разделы страницы"><div class="sit-grid">
@@ -60,7 +63,7 @@
     <p>Кнопка «Быстрый выход» в правом нижнем углу и клавиша <kbd>Esc</kbd> мгновенно открывают нейтральную страницу с рецептами. Кнопка «Назад» в эту вкладку уже не вернёт, а сайт сотрёт то немногое, что хранил в браузере: выбранную тему и офлайн-копию.</p>
     <p><b>Общую историю браузера кнопка стереть не может.</b> Если кто-то может посмотреть ваш телефон или компьютер, открывайте Трамплин в режиме инкогнито: тогда история не сохранится совсем.</p>
     <h2 id="sledy">Как не оставить следов</h2>
-    <ol id="s-trace" class="nums-list small-nums"></ol>
+    <ul id="s-trace" class="tips"></ul>
     </section>
     <section class="tab-p" id="sb-go" hidden>
     <div id="s-lists"></div>
@@ -73,7 +76,7 @@
     <section class="tab-p" id="sb-minor" hidden>
     <h2 id="do18">Если вам меньше 18</h2>
     <p>Уехать за границу одному без нотариального согласия родителя нельзя. Но помощь есть и внутри страны.</p>
-    <ol id="s-minor" class="nums-list small-nums"></ol>
+    <ul id="s-minor" class="tips"></ul>
     </section>
     <nav class="next-c" aria-label="Что дальше">
       <h2 class="sec-h">Что дальше</h2>
@@ -83,12 +86,13 @@
         <a class="sit-c" href="zhilyo.html#if-wrong"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><b>Если всё пошло не так</b><span>Обман, потеря паспорта, нет денег</span></a>
       </div>
     </nav>
+    </div>
   </main>
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612230850"></script>
-  <script src="search.js?v=202612230850"></script>
-  <script src="safe.js?v=202612230850"></script>
+  <script src="common.js?v=202612231012"></script>
+  <script src="search.js?v=202612231012"></script>
+  <script src="safe.js?v=202612231012"></script>
 </body>
 </html>

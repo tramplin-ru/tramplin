@@ -28,15 +28,18 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612230850">
+  <link rel="stylesheet" href="style.css?v=202612231012">
 </head>
 <body data-page="prep">
   <header id="bar" class="top band"></header>
 
-  <main class="band page">
+  <main class="page">
+    <header class="ph">
     <img class="page-art" src="img/podgotovka.svg" alt="" width="400" height="280">
     <h1>План подготовки</h1>
     <p class="intro">Когда денег мало, главный ресурс — время до отъезда. Многое проще и дешевле сделать дома. Отмечайте сделанное: отметки живут только в ссылке.</p>
+    </header>
+    <div class="sheet">
     <p class="warn17"><b>Если вам 17.</b> До 18 лет для выезда без родителей нужно нотариальное согласие одного из них, а за границей без взрослого почти невозможно снять жильё, открыть счёт и подписать договор. Большинство программ принимают с 18.</p>
     <div class="ztabs" id="pptabs" role="tablist" aria-label="Разделы плана">
       <button type="button" role="tab" data-p="pp-plan">По месяцам</button>
@@ -45,22 +48,22 @@
       <button type="button" role="tab" data-p="pp-warn">На что не соглашаться</button>
     </div>
     <section class="tab-p" id="pp-plan" role="tabpanel">
-    <div id="phases"></div>
+    <div id="phases" class="phases"></div>
     </section>
     <section class="tab-p" id="pp-home" role="tabpanel" hidden>
     <h2>Разговор с родителями</h2>
-    <ol id="parents" class="nums-list small-nums"></ol>
+    <ul id="parents" class="tips"></ul>
     <h2>Что оставить дома: доверенности</h2>
-    <ol id="poa" class="nums-list small-nums"></ol>
+    <ul id="poa" class="tips"></ul>
     </section>
     <section class="tab-p" id="pp-life" role="tabpanel" hidden>
     <h2>Быт на месте, о котором не думают заранее</h2>
-    <ol id="life" class="nums-list small-nums"></ol>
+    <ul id="life" class="tips"></ul>
     <h2>Первый раз живёте отдельно</h2>
-    <ol id="adult" class="nums-list small-nums"></ol>
+    <ul id="adult" class="tips"></ul>
     <p><a class="btn2" href="shablony.html">Шаблоны писем и мотивационного письма →</a></p>
     <h2>Первый легальный доход</h2>
-    <ol id="income" class="nums-list small-nums"></ol>
+    <ul id="income" class="tips"></ul>
     </section>
     <section class="tab-p" id="pp-warn" role="tabpanel" hidden>
     <section class="scam">
@@ -78,12 +81,13 @@
         <a class="sit-c" href="shablony.html"><svg class="sit-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><b>Шаблоны писем</b><span>Хостелу, вузу, волонтёрскому проекту</span></a>
       </div>
     </nav>
+    </div>
   </main>
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612230850"></script>
-  <script src="search.js?v=202612230850"></script>
-  <script src="prep.js?v=202612230850"></script>
+  <script src="common.js?v=202612231012"></script>
+  <script src="search.js?v=202612231012"></script>
+  <script src="prep.js?v=202612231012"></script>
 </body>
 </html>
