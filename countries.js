@@ -21,6 +21,13 @@
           </span>
         </a>`;
     };
+    // Части света; длинная группа свёрнута, пока не выбраны фильтры или сортировка
+    const REGIONS = [["near", "Поближе"], ["eu", "Европа по визе"], ["asia", "Азия"], ["latam", "Латинская Америка"]], FEW = 4;
+    const opened = new Set();
+    const groups = (list, all) => REGIONS.map(([id, name]) => {
+      const cs = list.filter((c) => (c.region || "near") === id), cut = !all && cs.length > 8 && !opened.has(id);
+      return cs.length ? `<h2 class="cg">${name} <sup>${cs.length}</sup></h2><div class="ccards" data-g="${id}">${(cut ? cs.slice(0, FEW) : cs).map(card).join("")}</div>${cut ? `<button type="button" class="btn2 quiet cg-more" data-more="${id}">Показать ещё ${cs.length - FEW} ${plural(cs.length - FEW, "страну", "страны", "стран")}</button>` : ""}` : "";
+    }).join("");
     const draw = () => {
       const on = new Set([...document.querySelectorAll("#cf input:checked")].map((i) => i.value));
       const sort = $("sort").value;
@@ -37,12 +44,16 @@
         : sort === "free" ? b.visaFreeDays - a.visaFreeDays
         : sort === "name" ? a.name.localeCompare(b.name, "ru")
         : routesOf(b.cc).length - routesOf(a.cc).length);
-      $("countries").innerHTML = !d.countries.length ? T.REBUILD : list.length ? `<div class="ccards">${list.map(card).join("")}</div>`
+      $("countries").innerHTML = !d.countries.length ? T.REBUILD : list.length ? (sort === "routes" ? groups(list, on.size) : `<div class="ccards">${list.map(card).join("")}</div>`)
         : `<p class="empty">Таких стран нет. Снимите одну из кнопок выше.</p>`;
     };
     $("vf").innerHTML = (d.visaFree?.list || []).map((x) => `<li>${flag(x.cc)}<div><b>${esc(x.name)}</b> <span>${esc(x.term)}${x.internal ? " · по паспорту РФ" : ""}</span><small>${esc(x.note)} <a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">Источник</a></small></div></li>`).join("");
     $("closed").innerHTML = shutList(d.countries.filter(shut));
     $("refusals").innerHTML = d.visaRefusals.map((x) => `<li>${esc(x)}</li>`).join("");
+    $("countries").addEventListener("click", (e) => {
+      const id = e.target.closest("[data-more]")?.dataset.more; if (!id) return;
+      opened.add(id); draw(); document.querySelectorAll(`[data-g="${id}"] a`)[FEW]?.focus();
+    });
     $("cf").addEventListener("change", draw);
     $("sort").addEventListener("change", draw);
     draw();

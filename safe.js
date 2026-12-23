@@ -8,11 +8,14 @@
     $("s-trace").innerHTML = li(s.trace);
     $("s-minor").innerHTML = li(s.minor);
     const L = T.LEVEL;
+    // Страны с одинаковой оценкой и причиной — одной строкой, опасные сверху
+    const ORDER = ["high", "mid", "low"];
+    const rows = (k) => { const m = new Map(); for (const [cc, c] of Object.entries(k.countries || {})) { const id = c.level + c.text; m.has(id) ? m.get(id).ccs.push(cc) : m.set(id, { ccs: [cc], c }); } return [...m.values()].sort((a, b) => ORDER.indexOf(a.c.level) - ORDER.indexOf(b.c.level)); };
     $("s-risks").innerHTML = (d.risks || []).map((k) => `<section class="phase"><h3>${esc(k.label)}</h3>
       ${k.intro ? `<p>${esc(k.intro)}</p>` : ""}
       ${k.facts?.length ? `<ul class="tips">${li(k.facts)}</ul>` : ""}
       <table class="risk-tbl"><thead><tr><th>Страна</th><th>Риск</th><th>Почему</th></tr></thead><tbody>
-      ${Object.entries(k.countries || {}).map(([cc, c]) => `<tr><td>${T.flag(cc)}${esc(T.country(d, cc)?.name || c.name || cc)}</td><td><b class="risk ${L[c.level]?.[1]}">${esc(L[c.level]?.[0] || "")}</b></td><td>${esc(c.text)}</td></tr>`).join("")}
+      ${rows(k).map(({ ccs, c }) => `<tr><td>${ccs.map((cc) => `<span class="rk-c">${T.flag(cc)}${esc(T.country(d, cc)?.name || k.countries[cc].name || cc)}</span>`).join("")}</td><td><b class="risk ${L[c.level]?.[1]}">${esc(L[c.level]?.[0] || "")}</b></td><td>${esc(c.text)}</td></tr>`).join("")}
       </tbody></table>
       <p class="small">Источники: ${(k.sources || []).map((x) => `<a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">${esc(x.title)}</a>`).join(", ")}. Проверено: ${esc(T.date(k.checked || d.meta.updated))}.</p></section>`).join("");
     const TAG = { 1: "армия", 2: "преследование", 3: "ЛГБТ+", study: "учёба" };

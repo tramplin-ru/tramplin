@@ -237,7 +237,8 @@
       sheet();
       // Выбранный путь мог уйти из вкладки или перестать подходить: показываем его первым, чтобы план не остался без карточки
       const M = all.find((e) => e.r.id === main), lost = !cur.list.includes(M);
-      const shown = narrow.matches && !allRoutes && cur.list.indexOf(M) < 4 ? cur.list.slice(0, 4) : cur.list, rest = cur.list.length - shown.length;
+      const few = narrow.matches ? 4 : 8;
+      const shown = !allRoutes && cur.list.length > few + 1 && cur.list.indexOf(M) < few ? cur.list.slice(0, few) : cur.list, rest = cur.list.length - shown.length;
       $("rs-list").innerHTML = (lost ? `<p class="rt-l">Ваш выбор</p>${routeCard(M, p)}<p class="rt-l">В этой вкладке</p>` : "") + shown.map((e) => routeCard(e, p)).join("")
         + (rest ? `<button type="button" class="btn2 quiet rt-more" data-all>Показать ещё ${rest} ${plural(rest, "путь", "пути", "путей")}</button>` : "");
       plan.innerHTML = planHTML(p, all);

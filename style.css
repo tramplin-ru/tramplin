@@ -1825,3 +1825,7 @@ body:not([data-page=index]) .top { background: color-mix(in srgb, light-dark(#f0
 .vf li { display: flex; gap: 12px; margin: 0; padding: 12px 0; border-top: 1px solid var(--hair); font-size: 16px; }
 .vf .fl { flex: none; width: 28px; height: 21px; margin-top: 3px; } .vf span { color: var(--go); font-weight: 600; font-size: 15px; } .vf small { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
 @media (max-width: 700px) { .vf { grid-template-columns: 1fr; } }
+
+/* ===== Страны по частям света ===== */
+.cg { margin: 26px 0 10px; font-size: 22px; } .cg:first-child { margin-top: 10px; } .cg sup { font: 500 14px Onest, system-ui, sans-serif; color: var(--muted); }
+.cg-more { margin-top: 12px; } .rk-c { display: block; } .rk-c + .rk-c { margin-top: 4px; }
