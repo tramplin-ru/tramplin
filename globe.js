@@ -184,7 +184,7 @@
         if (t >= 1) { phase = "jump"; t0 = now; zFrom = 1; }
       } else if (phase === "jump") {
         arcT = Math.min(1, (now - t0) / 1100);
-        if (arcT >= 1) { phase = "hold"; t0 = now; if (!hover) showLabel(cc); }
+        if (arcT >= 1) { phase = "hold"; t0 = now; }
       } else if (now - t0 > 2600) {
         phase = "move"; t0 = now; from = [lon0, lat0]; target = (target + 1) % ORDER.length; if (!hover) label.hidden = true;
       }
@@ -227,7 +227,7 @@
       const p = pts.get(ev.pointerId);
       if (!p) {
         const cc = pick(ev);
-        if (cc !== hover) { hover = cc; canvas.style.cursor = cc && mode === "routes" ? "pointer" : ""; if (mode === "free") { showFree(cc); draw(); return; } cc ? showLabel(cc) : (phase === "hold" && ORDER.length ? showLabel(ORDER[target]) : (label.hidden = true)); draw(); }
+        if (cc !== hover) { hover = cc; canvas.style.cursor = cc && mode === "routes" ? "pointer" : ""; if (mode === "free") { showFree(cc); draw(); return; } cc ? showLabel(cc) : (label.hidden = true); draw(); }
         return;
       }
       const dx = ev.clientX - p[0], dy = ev.clientY - p[1];
@@ -264,7 +264,12 @@
       else return;
       ev.preventDefault(); touched(); draw();
     });
-    canvas.addEventListener("click", (ev) => { if (moved >= 4) return; const cc = pick(ev); if (mode === "free") { showFree(cc); return; } if (cc) location.href = `strana.html?c=${cc}`; });
+    let tapped = "";
+    canvas.addEventListener("click", (ev) => { if (moved >= 4) return; const cc = pick(ev); if (mode === "free") { showFree(cc); return; } 
+      // На телефоне первое касание показывает подпись, второе открывает страну
+      if (ev.pointerType === "touch" && cc !== tapped) { tapped = cc; cc ? showLabel(cc) : (label.hidden = true); touched(); return; }
+      if (cc) location.href = `strana.html?c=${cc}`; });
+    canvas.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") { hover = ""; label.hidden = true; draw(); } });
     // Переключатель слоёв
     const legend = box.querySelector(".g-legend"), routesLegend = legend.innerHTML;
     box.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {

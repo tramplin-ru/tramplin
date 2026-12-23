@@ -178,7 +178,7 @@
       "visa": "open",
       "fields": [],
       "checked": "2026-12-23",
-      "window": "круглый год",
+      "window": "обычно летом",
       "languages": [
         {
           "lang": "ru",
@@ -223,7 +223,10 @@
           "url": "https://rau.am/payment/pricelist"
         }
       ],
-      "noBlock": true
+      "noBlock": true,
+      "intake": [
+        7
+      ]
     },
     {
       "visa": "open",
@@ -456,7 +459,7 @@
       "visa": "open",
       "fields": [],
       "checked": "2026-12-23",
-      "window": "круглый год",
+      "window": "обычно октябрь и февраль",
       "languages": [
         {
           "lang": "ru",
@@ -503,6 +506,10 @@
           "title": "StudyU: курсы при университетах и цены",
           "url": "https://www.studyu.org/en/blog-serbian-language-courses-in-serbia"
         }
+      ],
+      "intake": [
+        2,
+        10
       ]
     },
     {

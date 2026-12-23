@@ -335,14 +335,27 @@ window.T = (() => {
     return `<div class="risk-box">${notes.map(({ k, c }) => `<p><b class="risk ${LEVEL[c.level]?.[1] || "mid"}">${esc(k.short)}: ${esc(LEVEL[c.level]?.[0] || "")}.</b> ${esc(c.text)}</p>`).join("")}<p class="small"><a href="bezopasnost.html#riski">Что проверить до выезда и источники →</a> · <a href="bezopasnost.html#pomosh">Кто помогает</a></p></div>`;
   }
 
+  // Условия пути и доказательства: общие для карточки страны и плана на главной
+  const facts = (r) => `
+        ${r.selection ? `<p><b>Что смотрят при отборе.</b> ${gloss(esc(r.selection))}</p>` : ""}
+        <ul>${r.facts.map((f) => `<li>${gloss(esc(f))}</li>`).join("")}</ul>
+        <p><b>Виза.</b> ${gloss(esc(r.visaNote))}</p>
+        <p><b>Сроки.</b> ${esc(r.deadlines)}</p>`;
+  function proof(d, r, add = true) {
+    const c = country(d, r.cc);
+    const src = r.sources.length
+      ? r.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(s.title)}</a>`).join(", ")
+      : "пока не добавлены";
+    return `
+        <p class="checked"><b>${esc(CONF[r.confidence] || "Проверено")} · ${esc(monthOf(r.checked))}</b> · <a href="https://github.com/tramplin-ru/tramplin/issues/new?title=${encodeURIComponent("Изменились правила: " + r.title)}" rel="noopener noreferrer" target="_blank">Сообщить, если правила изменились</a></p>
+        <p class="small">Источники: ${src}. ${c ? `<a href="strana.html?c=${esc(r.cc)}">Всё про страну ${esc(c.name)}</a> · ` : ""}${add ? `<a href="marshrut.html#add=${esc(r.id)}">Добавить в мой маршрут</a>` : ""}</p>`;
+  }
+
   function card(d, e) {
     const { r, g = [] } = e;
     const lang = r.languages.map((l) => lvl(l.level) <= 0 ? `${LANG[l.lang]} (учат на месте)` : `${LANG[l.lang]} ${l.level}`).join(", ");
     const hard = g.filter((x) => !x.fatal);
     const c = country(d, r.cc);
-    const src = r.sources.length
-      ? r.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(s.title)}</a>`).join(", ")
-      : "пока не добавлены";
     const tag = !("ready" in e) || e.ready
       ? `<span class="r-tag">от ${eur(r.startEUR)}</span>`
       : `<span class="r-tag ${e.months > 12 ? "far" : "wait"}">${sticker(e)}</span>`;
@@ -363,14 +376,10 @@ window.T = (() => {
         ${r.type === "scholarship" ? `<p class="tip-in"><b>Когда начинать.</b> На стипендии подаются за 8–10 месяцев до учёбы, апостиль на аттестат в России делают от 5 до 25 рабочих дней. <a href="podgotovka.html">План подготовки по месяцам →</a></p>` : ""}
         ${riskBlock(e.risk || [])}
         ${hard.length ? `<p class="gap"><b>Не хватает:</b> ${hard.map((x) => esc(x.text.charAt(0).toLowerCase() + x.text.slice(1))).join("; ")}</p>` : ""}
-        ${r.selection ? `<p><b>Что смотрят при отборе.</b> ${gloss(esc(r.selection))}</p>` : ""}
-        <ul>${r.facts.map((f) => `<li>${gloss(esc(f))}</li>`).join("")}</ul>
-        <p><b>Виза.</b> ${gloss(esc(r.visaNote))}</p>
-        <p><b>Сроки.</b> ${esc(r.deadlines)}</p>
+        ${facts(r)}
         ${r.support ? `<p class="sup-line"><b>Вы не один.</b> ${esc(r.support)}</p>` : ""}
         ${plan(r.id, r.steps, "Что сделать")}
-        <p class="checked"><b>${esc(CONF[r.confidence] || "Проверено")} · ${esc(monthOf(r.checked))}</b> · <a href="https://github.com/tramplin-ru/tramplin/issues/new?title=${encodeURIComponent("Изменились правила: " + r.title)}" rel="noopener noreferrer" target="_blank">Сообщить, если правила изменились</a></p>
-        <p class="small">Источники: ${src}. ${c ? `<a href="strana.html?c=${esc(r.cc)}">Всё про страну ${esc(c.name)}</a> · ` : ""}<a href="marshrut.html#add=${esc(r.id)}">Добавить в мой маршрут</a></p>
+        ${proof(d, r)}
       </div>
     </details>`;
   }
@@ -402,5 +411,5 @@ window.T = (() => {
 
   chrome();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-  return { $, esc, tabs, riskNotes, riskChips, riskBlock, LEVEL, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, canLand, byLand, card, board, gloss, STATUS };
+  return { $, esc, tabs, riskNotes, riskChips, riskBlock, LEVEL, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, canLand, byLand, card, facts, proof, TYPE, LANG, board, gloss, STATUS };
 })();
