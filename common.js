@@ -24,7 +24,7 @@ window.T = (() => {
     ["about", "o-proekte.html", "О проекте"],
   ];
 
-  const MORE = ["builder", "calc", "about"]; // в шапке эти разделы спрятаны под «Ещё»
+  const MORE = ["prep", "housing", "about"]; // в шапке эти разделы спрятаны под «Ещё»
 
   const $ = (id) => document.getElementById(id);
   const lvl = (l) => LEVELS.indexOf(l);
@@ -104,7 +104,7 @@ window.T = (() => {
     $("more-nav").addEventListener("focusout", (e) => { if (e.relatedTarget && !$("more-nav").contains(e.relatedTarget)) $("more-nav").open = false; });
     $("burger").addEventListener("click", () => setMenu($("mnav").hidden));
     $("mnav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-    matchMedia("(min-width: 901px)").addEventListener("change", (m) => m.matches && setMenu(false));
+    matchMedia("(min-width: 961px)").addEventListener("change", (m) => m.matches && setMenu(false));
     $("foot").innerHTML = `
       <div class="f-cols">
         <div><a class="logo" href="./">${logo}</a>
