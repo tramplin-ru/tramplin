@@ -26,7 +26,7 @@
         <h3>${esc(o.name)}${o.agent ? "<sup>*</sup>" : ""}</h3>
         <p>${esc(o.what)}${o.note ? ` <span class="small">${esc(o.note)}</span>` : ""}</p>
         ${o.url ? `<a href="${esc(o.url)}" rel="noopener noreferrer" target="_blank">${esc(o.urlTitle || "сайт")}</a>` : `<a href="bezopasnost.html#pomosh">подробнее</a>`}
-      </div>`).join("") + `<p class="small org-foot">${orgs.some((o) => o.agent) ? "* Внесены в реестр иностранных агентов в РФ. " : ""}Статусы проверены ${esc(d.meta?.updated?.split("-").reverse().join(".") || "")}. <a href="bezopasnost.html#pomosh">Все организации и как писать им безопасно →</a></p>`;
+      </div>`).join("") + `<p class="small org-foot">${orgs.some((o) => o.agent) ? "* Внесены в реестр иностранных агентов в РФ. " : ""}Статусы проверены ${esc(d.meta?.orgsChecked?.split("-").reverse().join(".") || "")}. <a href="bezopasnost.html#pomosh">Все организации и как писать им безопасно →</a></p>`;
     const sos = document.getElementById("home-sos"), help = d.safeExit?.help || [];
     if (sos && help.length) sos.innerHTML = `<p><b>Если опасность прямо сейчас:</b></p>` + help.map((h) => `<a class="sos-c" href="tel:${esc(String(h.tel).replace(/[^\d+]/g, ""))}"><b>${esc(h.tel)}</b><span>${esc(h.who)}</span></a>`).join("");
   });
