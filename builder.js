@@ -16,6 +16,8 @@
     const rate = d.meta.rubPerEUR || 100;
     const route = (id) => d.routes.find((r) => r.id === id);
     const cheapest = (list) => [...list].sort((a, b) => a.startEUR - b.startEUR)[0];
+    // Обычный въезд в страну; если его нет — сразу учёба
+    const way = (cc) => { const own = entries.filter((r) => r.cc === cc), simple = own.filter((r) => !r.direct); return cheapest(simple.length ? simple : own); };
     const lands = [...new Set(entries.map((r) => r.cc))];
 
     // ---------- Состояние ----------
@@ -33,7 +35,7 @@
         const pick = (list, ids) => ids.map((id) => list.find((r) => r.id === id)).find(Boolean), E = pick(entries, e), N = pick(nexts, n);
         if (!E && !N) return null;
         if (!E && N.direct || E && N && E.id === N.id) return { entry: N.id, next: null };
-        return { entry: (E || cheapest(entries.filter((r) => r.cc === N.cc)) || entries[0]).id, next: N?.id || null };
+        return { entry: (E || way(N.cc) || entries[0]).id, next: N?.id || null };
       };
       // В старых ссылках шагов могло быть несколько: берём первый подходящий
       plans = KEYS.filter((k) => q.has(k)).map((k) => { const [, , e = "", n = ""] = q.get(k).split("~"); return make(e.split("."), n.split(".")); }).filter(Boolean);
@@ -103,7 +105,7 @@
         ${row("На старт", (k) => `<strong>${eur(k.total)}</strong>${win(k.total === cheap, "дешевле")}<small>≈ ${Math.round((k.total * rate) / 1000).toLocaleString("ru-RU")} тыс. ₽${sav == null ? "" : k.total > sav ? ` · нужно ещё ${eur(k.total - sav)}` : ` · <span class="enough">денег хватает</span>`}</small>`)}
         ${row("Документы", (k) => k.docs.length ? `${k.docsRUB.toLocaleString("ru-RU")} ₽<small>${k.docs.map((b) => b.id === "p-zagran" ? "загранпаспорт" : b.id === "p-apost" ? "апостиль" : esc(b.title)).join(", ")}</small>` : "не нужны")}
         ${row("Выехать можно", (k) => `${k.when}${win(k.wait === fast, "быстрее")}${k.window ? `<small>приём ${esc(k.window)}</small>` : ""}`)}
-        ${row("Без визы", (k) => { const v = k.E.c.visaFreeDays; return v >= 365 ? "год" : v ? days(v) : "нужна виза"; })}
+        ${row("Без визы", (k) => { const v = k.E.c.visaFreeDays; return k.E.c.visaFreeText ? esc(k.E.c.visaFreeText) : v >= 365 ? "год" : v ? days(v) : "нужна виза"; })}
         ${row("Жизнь в месяц", (k) => k.E.r.monthlyEUR ? `~${eur(k.E.r.monthlyEUR)}${win(k.E.r.monthlyEUR === live, "дешевле")}` : "—")}
         ${row("Риск", (k) => `<span class="risk ${k.lvl[1]}">${k.lvl[0]}</span>${k.special.length ? `<small>${k.special.map((x) => `${esc(x.k.short)}: ${esc(T.LEVEL[x.c.level]?.[0] || "")}`).join("; ")}</small>` : ""}`)}
         <button type="button" class="b3-more" id="b-why" aria-expanded="${more}">${more ? "Скрыть подробности" : "Почему такой риск и на что обратить внимание"}</button>
@@ -142,7 +144,7 @@
     function options(p, kind) {
       const cc = route(p.entry).cc, price = (r) => `от ${eur(priced(r).r.startEUR)}`;
       if (kind === "land") return (lands.length > 8 ? `<input type="search" class="b3-q" placeholder="Найти страну" aria-label="Найти страну">` : "")
-        + lands.map((x) => { const v = country(d, x)?.visaFreeDays; return opt(x, x === cc, `${flag(x)}${esc(name(x))}`, `${price(cheapest(entries.filter((r) => r.cc === x)))} · ${v >= 365 ? "год без визы" : v ? `${days(v)} без визы` : "нужна виза"}`, name(x)); }).join("");
+        + lands.map((x) => { const v = country(d, x)?.visaFreeDays, vt = country(d, x)?.visaFreeText; return opt(x, x === cc, `${flag(x)}${esc(name(x))}`, `${price(way(x))} · ${vt ? `без визы, ${esc(vt)}` : v >= 365 ? "год без визы" : v ? `${days(v)} без визы` : "нужна виза"}`, name(x)); }).join("");
       if (kind === "entry") return entries.filter((r) => r.cc === cc).map((r) => opt(r.id, r.id === p.entry, esc(r.title), price(r))).join("");
       const own = nexts.filter((r) => r.cc === cc && r.id !== p.entry && !route(p.entry).direct), far = nexts.filter((r) => r.cc !== cc), line = (r) => opt(r.id, r.id === p.next, `${r.cc === cc ? "" : flag(r.cc)}${esc(r.title)}`, price(r));
       return opt("", !p.next, route(p.entry).direct ? "По этой учёбе" : "Решу на месте", route(p.entry).direct ? "документы на проживание дают как студенту" : route(p.entry).type === "asylum" ? "остаться помогает ходатайство об убежище" : "сумма не меняется")
@@ -183,7 +185,7 @@
       const b = ev.target.closest(".b3-pop [data-id]");
       if (!b) return;
       const p = plans[from.plan], { kind } = from, { id } = b.dataset;
-      if (kind === "land") { if (route(p.entry).cc !== id) { p.entry = cheapest(entries.filter((r) => r.cc === id)).id; p.next = null; } }
+      if (kind === "land") { if (route(p.entry).cc !== id) { p.entry = way(id).id; p.next = null; } }
       else if (kind === "entry") { p.entry = id; if (p.next === id || route(id).direct && route(p.next)?.cc === route(id).cc) p.next = null; }
       else p.next = id || null;
       update();

@@ -8,7 +8,7 @@
     const move = (c) => c.flightEUR + c.hostelEUR * 7 + 105 + c.docsEUR + c.rentEUR + Math.max(c.livingEUR * 3, c.proofEUR || 0);
     const ROWS = [
       ["Въезд", (c) => esc(c.entry)],
-      ["Без визы", (c) => c.visaFreeDays >= 365 ? "год" : c.visaFreeDays ? `${c.visaFreeDays} дн.` : "нужна виза"],
+      ["Без визы", (c) => c.visaFreeText ? esc(c.visaFreeText) : c.visaFreeDays >= 365 ? "год" : c.visaFreeDays ? `${c.visaFreeDays} дн.` : "нужна виза"],
       ["Паспорт", (c) => c.doc === "internal" ? "хватит внутреннего" : "нужен загранпаспорт"],
       ["Жизнь в месяц", (c) => "~" + eur(c.livingEUR)],
       ["Комната", (c) => "от " + eur(c.rentEUR)],

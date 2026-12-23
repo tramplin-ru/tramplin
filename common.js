@@ -424,7 +424,7 @@ window.T = (() => {
     const moves = [E, N].filter(Boolean), warn = [], v = E?.c.visaFreeDays;
     if (zagran === "no" && !moves.some((m) => m.c.doc === "foreign")) warn.push("Въехать можно по внутреннему паспорту, но для банка, регистрации и ВНЖ нужен загранпаспорт: лучше оформить до выезда.");
     if (zagran === "short") warn.push("Загранпаспорт скоро истекает: проверьте, сколько он должен действовать после въезда.");
-    if (v && v < 90 && !E.r.direct && !(N && N.r.cc === E.r.cc)) warn.push(`${E.c.name}: без визы только ${v} дней — выберите, как остаться.`);
+    if (v && v <= 90 && !E.r.direct && !(N && N.r.cc === E.r.cc)) warn.push(`${E.c.name}: без визы только ${v} дней — выберите, как остаться.`);
     if (N && E && N.r.cc !== E.r.cc) warn.push(`Остаться вы планируете в другой стране (${N.c.name}): это второй переезд, его стоимость добавлена.`);
     if (moves.some((m) => m.r.confidence === "low")) warn.push("Часть данных — ориентир по опыту людей: перепроверьте по источникам.");
     const lvl = special.some((x) => x.c.level === "high") ? ["высокий", "hi"] : !special.some((x) => x.c.level === "mid") && warn.length + special.length <= 1 ? ["невысокий", "ok"] : ["средний", "mid"];

@@ -65,7 +65,7 @@
       if (ENTRY.includes(e.r.type)) sel = { ...sel, entry: id, next: null };
       else {
         // Берём самый доступный вход, чтобы сумма плана совпала с карточкой; другой можно выбрать в шаге 2
-        const way = all.filter((x) => ENTRY.includes(x.r.type) && x.r.cc === e.r.cc && !x.fatal).sort((a, b) => a.r.startEUR - b.r.startEUR)[0];
+        const way = e.r.direct ? null : all.filter((x) => ENTRY.includes(x.r.type) && x.r.cc === e.r.cc && !x.fatal).sort((a, b) => a.r.startEUR - b.r.startEUR)[0];
         sel = { ...sel, next: id, entry: way?.r.id || null };
       }
     }

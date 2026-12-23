@@ -158,7 +158,7 @@
     function showLabel(cc) {
       const c = byCc[cc];
       if (!c) { label.hidden = true; return; }
-      const free = c.visaFreeDays >= 365 ? "год без визы" : c.visaFreeDays ? `${c.visaFreeDays} дней без визы` : "нужна виза";
+      const free = c.visaFreeText ? `без визы, ${esc(c.visaFreeText)}` : c.visaFreeDays >= 365 ? "год без визы" : c.visaFreeDays ? `${c.visaFreeDays} дней без визы` : "нужна виза";
       const n = d.routes.filter((r) => r.cc === cc).length;
       label.innerHTML = `<b>${esc(c.name)}</b><span>${free}${c.doc === "internal" ? " · по паспорту РФ" : ""} · путей: ${n}</span>`;
       label.hidden = false;

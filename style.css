@@ -1818,3 +1818,10 @@ body:not([data-page=index]) .top { background: color-mix(in srgb, light-dark(#f0
 @media (max-width: 520px) { .c-sc { gap: 6px; } .c-sc button { padding: 10px; } .c-sc b { font-size: 16.5px; } .c-sc small { font-size: 13px; } }
 .b3-set > summary > span { flex: 1 1 0; min-width: 0; } .b3-set > summary > i { flex: none; } .b3-set > summary::after { display: none; }
 @media print { .b3-more { display: none; } }
+
+/* ===== Ещё страны без визы ===== */
+.vf-s { margin-top: 36px; } .vf-s h2 { margin: 0 0 6px; }
+.vf { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.vf li { display: flex; gap: 12px; margin: 0; padding: 12px 0; border-top: 1px solid var(--hair); font-size: 16px; }
+.vf .fl { flex: none; width: 28px; height: 21px; margin-top: 3px; } .vf span { color: var(--go); font-weight: 600; font-size: 15px; } .vf small { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+@media (max-width: 700px) { .vf { grid-template-columns: 1fr; } }

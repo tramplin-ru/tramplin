@@ -33,6 +33,7 @@
     const d = await data();
     index = PAGES.map(([href, title, kw]) => ({ href, title, sub: "Раздел", text: title + " " + kw }));
     for (const c of d.countries) index.push({ href: `strana.html?c=${c.cc}`, title: c.name, sub: c.entry, text: `${c.name} ${c.entry} ${c.about || ""} ${CITIES[c.cc] || ""}` });
+    for (const x of d.visaFree?.list || []) index.push({ href: "strany.html#bez-vizy", title: x.name, sub: `Без визы: ${x.term}`, text: `${x.name} без визы ${x.term} ${x.note}` });
     for (const r of d.routes) index.push({ href: `strana.html?c=${r.cc}`, title: r.title, sub: r.country, text: `${r.title} ${r.country} ${r.visaNote || ""} ${CITIES[r.cc] || ""}` });
     for (const o of d.orgs || []) index.push({ href: "bezopasnost.html#pomosh", title: o.name, sub: "Кто помогает", text: `${o.name} ${o.what} ${o.for.map((f) => TOPIC[f] || "").join(" ")}` });
     for (const h of d.housing || []) index.push({ href: "zhilyo.html", title: h.title, sub: "Где жить", text: `${h.title} ${h.who} ${h.how}` });
