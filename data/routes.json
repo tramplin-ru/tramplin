@@ -33,6 +33,7 @@
       "flag": "🇦🇲",
       "type": "live",
       "title": "Переехать в Армению и жить без визы",
+      "short": "Жить без визы",
       "startEUR": 900,
       "monthlyEUR": 575,
       "difficulty": "easy",
@@ -90,6 +91,7 @@
       "flag": "🇦🇲",
       "type": "work",
       "title": "Работа по трудовому договору в Армении",
+      "short": "Работа по договору",
       "startEUR": 800,
       "monthlyEUR": 0,
       "difficulty": "easy",
@@ -142,6 +144,7 @@
       "flag": "🇦🇲",
       "type": "work",
       "title": "Своё ИП и ВНЖ в Армении",
+      "short": "Своё ИП",
       "startEUR": 3300,
       "monthlyEUR": 575,
       "difficulty": "hard",
@@ -195,6 +198,7 @@
       "flag": "🇦🇲",
       "type": "study",
       "title": "Учёба на русском в Российско-Армянском университете",
+      "short": "Учёба в РАУ",
       "startEUR": 900,
       "monthlyEUR": 575,
       "difficulty": "medium",
@@ -249,6 +253,7 @@
       "flag": "🇦🇲",
       "type": "nomad",
       "title": "Жить за еду и крышу: хостелы, гестхаусы, фермы",
+      "short": "Жильё за помощь",
       "startEUR": 350,
       "monthlyEUR": 100,
       "difficulty": "easy",
@@ -308,6 +313,7 @@
       "flag": "🇬🇪",
       "type": "live",
       "title": "Переехать в Грузию и жить без визы",
+      "short": "Жить без визы",
       "startEUR": 950,
       "monthlyEUR": 650,
       "difficulty": "medium",
@@ -367,6 +373,7 @@
       "flag": "🇬🇪",
       "type": "nomad",
       "title": "Жить за еду и крышу: хостелы, гестхаусы, фермы",
+      "short": "Жильё за помощь",
       "startEUR": 400,
       "monthlyEUR": 120,
       "difficulty": "medium",
@@ -422,6 +429,7 @@
       "flag": "🇷🇸",
       "type": "live",
       "title": "Пожить в Сербии без визы и оформить ВНЖ",
+      "short": "Жить без визы",
       "startEUR": 1000,
       "monthlyEUR": 650,
       "difficulty": "hard",
@@ -476,6 +484,7 @@
       "flag": "🇷🇸",
       "type": "study",
       "title": "Курсы сербского и ВНЖ в Сербии",
+      "short": "Курсы сербского",
       "startEUR": 1600,
       "monthlyEUR": 650,
       "difficulty": "medium",
@@ -533,6 +542,7 @@
         "3"
       ],
       "title": "Гуманитарная виза во Францию и убежище",
+      "short": "Гуманитарная виза",
       "startEUR": 1500,
       "monthlyEUR": 700,
       "difficulty": "hard",
@@ -1863,44 +1873,6 @@
           "title": "НК РФ, ст. 333.33 (пошлины)",
           "url": "https://www.consultant.ru/document/cons_doc_LAW_28165/7f6aa2a30ed6c4b39a5890e07c7494d9c278b8ea/"
         }
-      }
-    ],
-    "examples": [
-      {
-        "name": "Почти без денег: Армения",
-        "steps": [
-          [],
-          [
-            "am-nomad"
-          ],
-          []
-        ]
-      },
-      {
-        "name": "Быстро: Армения",
-        "steps": [
-          [],
-          [
-            "am-live"
-          ],
-          [
-            "am-job"
-          ]
-        ]
-      },
-      {
-        "name": "Через Грузию с документами",
-        "steps": [
-          [
-            "p-zagran",
-            "p-apost",
-            "p-sud"
-          ],
-          [
-            "ge-live"
-          ],
-          []
-        ]
       }
     ]
   },

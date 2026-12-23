@@ -99,15 +99,9 @@
       const saved = $("save").value !== $("save").defaultValue; // срок называем, только если человек сам сказал, сколько откладывает
       const short = total - p.savings;
       const gaps = [...new Set([...(money && short > 0 ? [`Нужно ещё ${eur(short)} до минимального бюджета${saved && isFinite(money.months) ? `: примерно ${mon(money.months)}, если откладывать ${eur(p.save)}` : ""}`] : []), ...lack.filter((x) => !x.text.startsWith("Ещё")).map((x) => x.text)])];
-      const warn = [];
-      if (p.zagran === "no" && !moves.some((m) => m.c.doc === "foreign")) warn.push("Въехать можно по внутреннему паспорту, но для банка, регистрации и ВНЖ нужен загранпаспорт: лучше оформить до выезда.");
-      if (p.zagran === "short") warn.push("Загранпаспорт скоро истекает: проверьте, сколько он должен действовать после въезда.");
-      if (E && E.c.visaFreeDays && E.c.visaFreeDays < 90 && !(N && N.r.cc === E.r.cc)) warn.push(`${E.c.name}: без визы только ${days(E.c.visaFreeDays)} — выберите, как остаться, в шаге 3.`);
-      if (N && E && N.r.cc !== E.r.cc) warn.push(`Шаг 3 в другой стране (${N.c.name}): это второй переезд, его стоимость добавлена.`);
-      if (moves.some((m) => m.r.confidence === "low")) warn.push("Часть данных — ориентир по опыту людей: перепроверьте по источникам.");
       const special = moves.flatMap((m) => m.risk.map((x) => ({ ...x, name: m.c.name }))).filter((x, i, a) => a.findIndex((y) => y.k.code === x.k.code && y.name === x.name) === i);
       const before = (d.risks || []).filter((k) => (p.risks || []).includes(k.code) && k.before);
-      const lvl = special.some((x) => x.c.level === "high") ? ["высокий", "hi"] : !special.some((x) => x.c.level === "mid") && warn.length + special.length <= 1 ? ["невысокий", "ok"] : ["средний", "mid"];
+      const { warn, lvl } = T.planRisk(p.zagran, E, N, special);
       const when = never ? "когда появятся накопления" : wait ? `через ~${mon(wait)}` : "хоть сейчас";
       const term = never ? "нужны накопления" : wait ? `~${mon(wait)}` : "можно ехать";
       const pace = wait && money && isFinite(money.months) && money.months === wait && p.save > 0 ? `если откладывать ${eur(p.save)} в месяц` : "";
@@ -197,10 +191,12 @@
     function links(p, s) {
       const extra = new URLSearchParams();
       extra.set("a", code());
-      extra.set("b", "План Б~~~");
       if (p.zagran !== "no") extra.set("zg", "1");
       if (p.ground) extra.set("land", "1");
       if (p.risks?.length) extra.set("r", p.risks.join("."));
+      extra.set("sav", p.savings); extra.set("age", p.age);
+      const dn = need(p).filter((b) => b.done && !b.have).map((b) => b.id);
+      if (dn.length) extra.set("dn", dn.join("."));
       $("rs-cmp").href = "marshrut.html#" + extra;
       $("rs-tg").href = "https://t.me/share/url?" + new URLSearchParams({ url: shareURL(), text: `Мой план переезда: ${eur(s.total)}, выехать ${s.when}. Проверьте, нет ли подводных камней` });
     }

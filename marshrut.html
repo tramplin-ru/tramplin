@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612231012">
+  <link rel="stylesheet" href="style.css?v=202612231021">
 </head>
 <body data-page="builder">
   <header id="bar" class="top band"></header>
@@ -37,35 +37,29 @@
     <header class="ph">
     <img class="page-art" src="img/marshrut.svg" alt="" width="400" height="280">
     <h1>Сравнить планы</h1>
-    <p class="intro">Соберите переезд из карточек — деньги, сроки и риски посчитаются сами.</p>
+    <p class="intro">Выберите два варианта и увидите разницу в деньгах, сроках и рисках.</p>
     </header>
     <div class="sheet">
-    <p class="b-demo" id="b-demo" hidden><span><b>Это пример.</b> Поменяйте карточки или начните с нуля.</span><button type="button" class="btn2 b-clear" id="b-clear">Очистить и собрать свой</button></p>
-    <p class="b-bar noprint">
-      <label class="toggle"><input type="checkbox" id="b-zg"><span></span>У меня уже есть загранпаспорт</label>
-      <label class="toggle"><input type="checkbox" id="b-land"><span></span>Еду по земле, где это возможно</label>
-      <button type="button" class="btn2 quiet" id="b-example">Показать пример</button>
-      <button type="button" class="btn2 quiet" id="b-reset">Начать заново</button>
-    </p>
-    <div class="b-risk noprint"><span class="label">Особые риски</span><div class="chips" id="b-risks"></div></div>
-    <div class="b-wrap">
-      <aside class="b-pal noprint" id="b-pal" aria-label="Блоки для маршрута"></aside>
-      <div>
-        <div class="pits special b-before" id="b-before" hidden></div>
-        <div class="b-lanes" id="b-lanes"></div>
-        <p class="noprint"><button type="button" class="lane-add" id="b-add" data-more hidden>+ План В</button></p>
+    <details class="b3-set noprint" id="b-set">
+      <summary><span><b>Мои условия:</b> <span id="b-cond"></span></span><i>Изменить</i></summary>
+      <div class="b3-in">
+        <label class="toggle"><input type="checkbox" id="b-zg"><span></span>Загранпаспорт есть</label>
+        <label class="toggle"><input type="checkbox" id="b-land"><span></span>Еду по земле, где можно</label>
+        <label class="b2-sav">Накоплено, € <input id="b-sav" type="number" inputmode="numeric" min="0" step="50" placeholder="300"></label>
+        <div class="b2-r"><span>Особые риски</span><div class="chips" id="b-risks"></div></div>
       </div>
-    </div>
-    <div id="b-cmp"></div>
-    <p class="share noprint"><button type="button" id="b-copy" class="btn2 main"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Скопировать ссылку на план</button><a class="btn2" id="b-tg" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 7 3-4 5 4z M9 13l8-6"/></svg>Отправить в Telegram</a><button type="button" class="btn2 quiet" onclick="print()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Сохранить в PDF</button><span class="small" id="b-note">План хранится только в ссылке — отправьте её тем, кому доверяете.</span></p>
-    <p class="small note">Суммы — ориентиры из карточек путей; два пути в одной стране не складываются. До 18 лет для выезда без родителей нужно нотариальное согласие.</p>
+    </details>
+    <h2 class="b3-v" id="b-verdict" aria-live="polite"></h2>
+    <div class="b3" id="b-cmp"></div>
+    <p class="share noprint"><button type="button" id="b-copy" class="btn2 main"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Скопировать ссылку</button><a class="btn2" id="b-tg" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 7 3-4 5 4z M9 13l8-6"/></svg>Отправить в Telegram</a><button type="button" class="btn2 quiet" onclick="print()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Сохранить в PDF</button><span class="small" id="b-note">Планы хранятся только в ссылке — отправьте её тем, кому доверяете.</span></p>
+    <p class="small note">Суммы — ориентиры. Если уехать и остаться в одной стране, дорогу считаем один раз. До 18 лет для выезда без родителей нужно нотариальное согласие.</p>
     </div>
   </main>
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612231012"></script>
-  <script src="search.js?v=202612231012"></script>
-  <script src="builder.js?v=202612231012"></script>
+  <script src="common.js?v=202612231021"></script>
+  <script src="search.js?v=202612231021"></script>
+  <script src="builder.js?v=202612231021"></script>
 </body>
 </html>

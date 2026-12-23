@@ -77,7 +77,7 @@ window.T = (() => {
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       </button>`;
     $("bar").insertAdjacentHTML("afterend", `<div id="mnav" class="mnav" hidden></div>`);
-    const FOOT_NAV = [["./", "Подбор путей"], ["marshrut.html", "Собрать маршрут"], ["strany.html", "Все страны"], ["raschet.html", "Калькулятор переезда"], ["podgotovka.html", "План подготовки"], ["shablony.html", "Шаблоны писем"], ["srochno.html", "Уехать срочно"], ["bezopasnost.html", "Если дома небезопасно"], ["bezopasnost.html#pomosh", "Кто помогает"], ["zhilyo.html", "Где жить дёшево"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]];
+    const FOOT_NAV = [["./", "Подбор путей"], ["marshrut.html", "Сравнить планы"], ["strany.html", "Все страны"], ["raschet.html", "Калькулятор переезда"], ["podgotovka.html", "План подготовки"], ["shablony.html", "Шаблоны писем"], ["srochno.html", "Уехать срочно"], ["bezopasnost.html", "Если дома небезопасно"], ["bezopasnost.html#pomosh", "Кто помогает"], ["zhilyo.html", "Где жить дёшево"], ["istochniki.html", "Источники"], ["o-proekte.html", "О проекте"]];
     const here = location.pathname.split("/").pop() || "./";
     const LOCK = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>', PIN = '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';
     const MNAV = [
@@ -132,7 +132,7 @@ window.T = (() => {
     // Быстрый выход: кнопка в углу и клавиша Esc
     document.body.insertAdjacentHTML("beforeend", `<button type="button" class="qexit noprint" id="qexit" title="Мгновенно уйти на нейтральный сайт. Клавиша Esc" aria-label="Быстрый выход"><span class="q-l">Быстрый выход</span><span class="q-s">Выйти</span> <kbd>Esc</kbd></button>`);
     $("qexit").addEventListener("click", quickExit);
-    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !document.body.classList.contains("dragging")) quickExit(); });
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") quickExit(); });
 
     const file = location.pathname.split("/").pop() || "index.html";
     const h1 = document.querySelector(".ph > h1");
@@ -355,7 +355,7 @@ window.T = (() => {
       : "пока не добавлены";
     return `
         <p class="checked"><b>${esc(CONF[r.confidence] || "Проверено")} · ${esc(monthOf(r.checked))}</b> · <a href="https://github.com/tramplin-ru/tramplin/issues/new?title=${encodeURIComponent("Изменились правила: " + r.title)}" rel="noopener noreferrer" target="_blank">Сообщить, если правила изменились</a></p>
-        <p class="small">Источники: ${src}. ${c ? `<a href="strana.html?c=${esc(r.cc)}">Всё про страну ${esc(c.name)}</a> · ` : ""}${add ? `<a href="marshrut.html#add=${esc(r.id)}">Добавить в мой маршрут</a>` : ""}</p>`;
+        <p class="small">Источники: ${src}. ${c ? `<a href="strana.html?c=${esc(r.cc)}">Всё про страну ${esc(c.name)}</a> · ` : ""}${add ? `<a href="marshrut.html#add=${esc(r.id)}">Сравнить с другим планом</a>` : ""}</p>`;
   }
 
   function card(d, e) {
@@ -418,5 +418,16 @@ window.T = (() => {
 
   chrome();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-  return { $, esc, lead, tabs, riskNotes, riskChips, riskBlock, LEVEL, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, canLand, byLand, card, facts, proof, TYPE, LANG, board, gloss, STATUS };
+  // Подводные камни и общий риск плана. E — как уехать, N — как остаться: { r: путь, c: страна }
+  function planRisk(zagran, E, N, special) {
+    const moves = [E, N].filter(Boolean), warn = [], v = E?.c.visaFreeDays;
+    if (zagran === "no" && !moves.some((m) => m.c.doc === "foreign")) warn.push("Въехать можно по внутреннему паспорту, но для банка, регистрации и ВНЖ нужен загранпаспорт: лучше оформить до выезда.");
+    if (zagran === "short") warn.push("Загранпаспорт скоро истекает: проверьте, сколько он должен действовать после въезда.");
+    if (v && v < 90 && !(N && N.r.cc === E.r.cc)) warn.push(`${E.c.name}: без визы только ${v} дней — выберите, как остаться.`);
+    if (N && E && N.r.cc !== E.r.cc) warn.push(`Остаться вы планируете в другой стране (${N.c.name}): это второй переезд, его стоимость добавлена.`);
+    if (moves.some((m) => m.r.confidence === "low")) warn.push("Часть данных — ориентир по опыту людей: перепроверьте по источникам.");
+    const lvl = special.some((x) => x.c.level === "high") ? ["высокий", "hi"] : !special.some((x) => x.c.level === "mid") && warn.length + special.length <= 1 ? ["невысокий", "ok"] : ["средний", "mid"];
+    return { warn, lvl };
+  }
+  return { $, esc, lead, planRisk, tabs, riskNotes, riskChips, riskBlock, LEVEL, companions, CHANNEL, COMPANIONS, REBUILD, plan, eur, date, data, country, countryLink, flag, evaluate, canLand, byLand, card, facts, proof, TYPE, LANG, board, gloss, STATUS };
 })();

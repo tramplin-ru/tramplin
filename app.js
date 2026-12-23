@@ -59,10 +59,10 @@
   }
   function fromHash() {
     const q = new URLSearchParams(location.hash.slice(1));
-    if (!q.has("age")) return;
+    if (!q.has("age") && !q.has("zagran")) return;
     for (const f of FIELDS) if (q.has(f)) $(f).value = q.get(f);
     const langs = (q.get("langs") || "").split(".");
-    for (const i of document.querySelectorAll(".langs input")) i.checked = langs.includes(i.value);
+    for (const i of document.querySelectorAll(".langs input")) if (q.has("langs")) i.checked = langs.includes(i.value);
     $("onlyEnRu").checked = q.get("enru") === "1";
     $("ground").checked = q.get("ground") === "1";
     $("urgent").checked = q.get("urgent") === "1";

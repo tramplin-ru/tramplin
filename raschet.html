@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f6f8b">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=202612231012">
+  <link rel="stylesheet" href="style.css?v=202612231021">
 </head>
 <body data-page="calc">
   <header id="bar" class="top band"></header>
@@ -37,7 +37,7 @@
     <header class="ph">
     <img class="page-art" src="img/raschet.svg" alt="" width="400" height="280">
     <h1>Сколько стоит переезд</h1>
-    <p class="intro">Дорога, первые ночи, документы, залог за жильё и жизнь до первых денег. Считаем на одного человека.</p>
+    <p class="intro">Начинаем с самого дешёвого варианта: жильё за помощь и один месяц. Дальше добавляйте, что нужно вам. Считаем на одного человека.</p>
     </header>
     <div class="sheet">
     <div class="calc">
@@ -47,9 +47,9 @@
         <div class="chips flags" id="c-cc"></div>
         <p class="label">Где жить</p>
         <div class="chips" id="c-home">
-          <label><input type="radio" name="home" value="room" checked><span>Комната</span></label>
+          <label><input type="radio" name="home" value="help" checked><span>Обмен трудом</span></label>
+          <label><input type="radio" name="home" value="room"><span>Комната</span></label>
           <label><input type="radio" name="home" value="flat"><span>Своя студия</span></label>
-          <label><input type="radio" name="home" value="help"><span>Обмен трудом</span></label>
         </div>
         <div id="c-way-box">
           <p class="label">Дорога</p>
@@ -60,28 +60,30 @@
         </div>
         <p class="label">Учёба</p>
         <div class="chips" id="c-study">
-          <label><input type="radio" name="study" value="none" checked><span>Без учёбы или стипендия</span></label>
+          <label><input type="radio" name="study" value="none" checked><span>Без учёбы</span></label>
           <label><input type="radio" name="study" value="paid"><span>Платная учёба</span></label>
         </div>
         <small class="hint" id="c-study-hint"></small>
         <label class="toggle"><input type="checkbox" id="c-back"><span></span>Заложить деньги на билет обратно, если что-то пойдёт не так</label>
         <p class="label">Сколько месяцев жизни заложить</p>
         <div class="chips" id="c-months">
-          <label><input type="radio" name="m" value="1"><span>1</span></label>
+          <label><input type="radio" name="m" value="1" checked><span>1</span></label>
           <label><input type="radio" name="m" value="2"><span>2</span></label>
-          <label><input type="radio" name="m" value="3" checked><span>3</span></label>
+          <label><input type="radio" name="m" value="3"><span>3</span></label>
           <label><input type="radio" name="m" value="6"><span>6</span></label>
         </div>
         <div class="q two">
           <label>Накоплено, €<input id="c-save" type="number" inputmode="numeric" min="0" step="100" value="300"></label>
-          <label>Доход в месяц, €<input id="c-inc" type="number" inputmode="numeric" min="0" step="50" value="0"><small class="hint">Только если он будет с первого месяца: удалёнка или стипендия. Иначе оставьте 0.</small></label>
+          <label>Доход в месяц, €<input id="c-inc" type="number" inputmode="numeric" min="0" step="50" value="0"><small class="hint">Только если он будет с первого месяца: например, удалёнка. Иначе оставьте 0.</small></label>
         </div>
       </form>
       <section class="c-out" aria-live="polite">
+        <div class="c-sc noprint" id="c-sc" role="group" aria-label="Готовые варианты"></div>
         <p class="c-where" id="c-where"></p>
         <p class="c-total" id="c-total"></p>
         <p class="c-rub"><span id="c-rub"></span> · <label>курс: <input id="c-rate" type="number" inputmode="numeric" min="1" step="1" form="cform"> ₽</label></p>
         <p class="c-verdict" id="c-verdict"></p>
+        <p class="c-min" id="c-min" hidden></p>
         <p class="c-warn" id="c-warn" hidden></p>
         <div class="c-bar" id="c-bar" aria-hidden="true"></div>
         <div id="c-rows"></div>
@@ -111,8 +113,8 @@
 
   <footer id="foot" class="band foot"></footer>
 
-  <script src="common.js?v=202612231012"></script>
-  <script src="search.js?v=202612231012"></script>
-  <script src="calc.js?v=202612231012"></script>
+  <script src="common.js?v=202612231021"></script>
+  <script src="search.js?v=202612231021"></script>
+  <script src="calc.js?v=202612231021"></script>
 </body>
 </html>
