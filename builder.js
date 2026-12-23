@@ -110,7 +110,7 @@
       const empty = !p.steps.flat().length;
       return { prep, entry, next, moveEUR, prepEUR, prepRUB, prepDays, prepMin, reserve, total: moveEUR + prepEUR, warn, empty, special, before };
     }
-    const risk = (k) => k.special.some((x) => x.c.level === "high") ? ["высокий", "hi"] : k.warn.length + k.special.filter((x) => x.c.level === "mid").length <= 1 ? ["невысокий", "ok"] : k.warn.length <= 3 ? ["средний", "mid"] : ["высокий", "hi"];
+    const risk = (k) => k.special.some((x) => x.c.level === "high") ? ["высокий", "hi"] : !k.special.some((x) => x.c.level === "mid") && k.warn.length <= 1 ? ["невысокий", "ok"] : k.warn.length <= 3 ? ["средний", "mid"] : ["высокий", "hi"];
     const when = (k) => !k.prepDays ? "сразу, документы готовы" : k.prepMin === k.prepDays ? `через ~${days(k.prepDays)}` : `через ${k.prepMin}–${days(k.prepDays)}`;
 
     // ---------- Отрисовка ----------

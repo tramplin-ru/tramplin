@@ -71,7 +71,7 @@
       const special = moves.flatMap((m) => m.risk.map((x) => ({ ...x, name: m.c.name }))).filter((x, i, a) => a.findIndex((y) => y.k.code === x.k.code && y.name === x.name) === i);
       const before = (d.risks || []).filter((k) => (p.risks || []).includes(k.code) && k.before);
       const high = special.some((x) => x.c.level === "high");
-      const lvl = high ? ["высокий", "hi"] : warn.length + special.length <= 1 ? ["невысокий", "ok"] : ["средний", "mid"];
+      const lvl = high ? ["высокий", "hi"] : !special.some((x) => x.c.level === "mid") && warn.length + special.length <= 1 ? ["невысокий", "ok"] : ["средний", "mid"];
       const reserve = E?.c.flightEUR || 0;
       const when = wait && wait * 30 >= prepDays ? `через ~${mon(wait)}` : prepDays ? `через ~${days(prepDays)}` : "хоть завтра";
       return { E, N, prep, total, prepRUB, moveEUR, counted, when, wait, gaps, warn, special, before, lvl, reserve };
@@ -121,7 +121,7 @@
         ${s.before.length || s.special.length ? `<div class="pits special"><p><b>Особые риски</b></p><ul>${s.before.map((k) => `<li><b>${esc(k.short)}, до выезда:</b> ${esc(k.before)}</li>`).join("")}${s.special.map((x) => `<li><b class="risk ${T.LEVEL[x.c.level]?.[1]}">${esc(x.name)} · ${esc(x.k.short)}:</b> ${esc(x.c.text)}</li>`).join("")}</ul><p class="small"><a href="bezopasnost.html#riski">Источники</a> · <a href="bezopasnost.html#pomosh">Кто помогает</a></p></div>` : ""}
         ${(() => { const orgs = (d.orgs || []).filter((o) => o.for.some((f) => (p.risks || []).includes(f))); return orgs.length ? `<div class="help-box"><p><b>Кто поможет бесплатно</b></p><ul>${orgs.map((o) => `<li>${o.url ? `<a href="${esc(o.url)}" rel="noopener noreferrer" target="_blank">${esc(o.name)}${o.agent ? "*" : ""}</a>` : `<a href="bezopasnost.html#pomosh">${esc(o.name)}</a>`} — ${esc(o.what.split(":")[0].split(".")[0])}</li>`).join("")}</ul><p class="small">${orgs.some((o) => o.agent) ? "* иноагент в РФ. " : ""}<a href="bezopasnost.html#pomosh">Подробнее и статусы →</a></p></div>` : ""; })()}
         ${s.warn.length ? `<div class="pits"><p><b>Подводные камни</b></p><ul>${s.warn.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
-        ${(p.risks || []).length ? "" : `<p class="small rs-hint">Военнообязанный, есть дела или вы ЛГБТ+? Отметьте это в «Ещё → Особые риски» — покажем риски по странам и кто поможет.</p>`}
+        ${(p.risks || []).length ? "" : `<p class="small rs-hint">Военнообязанный, есть дела или вы ЛГБТ+? <button type="button" class="linklike" data-more-open>Отметьте это</button> — покажем риски по странам и кто поможет.</p>`}
         <div class="rs-act">
           <button type="button" class="btn2 hot" id="rs-copy">Поделиться планом</button>
           <p class="rs-links"><a id="rs-tg" target="_blank" rel="noopener noreferrer">Telegram</a> · <button type="button" class="linklike" onclick="print()">PDF</button> · <a id="rs-cmp" href="#">сравнить с другим планом</a></p>

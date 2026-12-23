@@ -82,6 +82,7 @@
   let tab = "now";
   function render(d) {
     const p = readProfile();
+    moreState();
     $("en-hint").textContent = EN_HINT[$("en").value] || "";
     $("goal-hint").textContent = GOAL_HINT[$("goal").value] || "";
     $("zagran-hint").textContent = ZAGRAN_HINT[$("zagran").value] || "";
@@ -95,7 +96,7 @@
     $("tabs").style.display = p.urgent ? "none" : "";
     $("results").classList.toggle("urgent-on", p.urgent);
     const save = d.countries.filter((c) => c.groundEUR && c.flightEUR).map((c) => c.flightEUR - c.groundEUR);
-    if (save.length) $("ground-txt").textContent = `Еду по земле (дешевле на ${Math.min(...save) === Math.max(...save) ? "" : Math.min(...save) + "–"}${Math.max(...save)} €)`;
+    if (save.length) $("ground-txt").textContent = `Еду по земле (дешевле на ${Math.min(...save) === Math.max(...save) ? "" : Math.min(...save) + "–"}${Math.max(...save)}\u00a0€)`.replace("–", "\u2060–\u2060");
     const groups = {
       now: ["Можно сейчас", all.filter((e) => e.ready).sort((a, b) => (p.urgent ? (a.r.doc === "internal" ? 0 : 1) - (b.r.doc === "internal" ? 0 : 1) : 0) || a.r.startEUR - b.r.startEUR)],
       soon: ["Через год", all.filter((e) => !e.ready && !e.fatal && e.months <= 12).sort((a, b) => a.months - b.months)],
@@ -144,16 +145,41 @@
       ${T.board(d, near)}
       <p>${go ? `<button type="button" class="btn2" data-go="${go}">Все пути на потом</button>` : ""} <button type="button" class="btn2 quiet" id="reset">Сбросить ответы</button></p>`;
   }
+  // Сбрасываем всё: ответы, особые риски, вкладку и выбранный маршрут (его слушает route.js)
+  function resetAll() {
+    history.replaceState(null, "", location.pathname);
+    $("form").reset();
+    document.querySelectorAll("#risks input").forEach((i) => { i.checked = false; });
+    tab = "now";
+    $("form").dispatchEvent(new Event("change"));
+  }
+  // «Уточнить ответы»: в закрытом виде показываем, что уже изменено
+  function moreState() {
+    const out = [], text = (id) => $(id).selectedOptions[0].textContent;
+    if ($("goal").value !== "all") out.push(text("goal"));
+    if ($("ground").checked) out.push("по земле");
+    if ($("urgent").checked) out.push("срочно");
+    if ($("save").value !== $("save").defaultValue) out.push(`откладываю ${$("save").value || 0} €`);
+    if ($("income").value !== $("income").defaultValue) out.push(`доход ${$("income").value || 0} €`);
+    if ($("edu").value !== "college") out.push(text("edu"));
+    for (const i of document.querySelectorAll(".langs input:checked, #risks input:checked")) out.push(i.nextElementSibling.textContent);
+    if ($("onlyEnRu").checked) out.push("только русский и английский");
+    $("more-n").hidden = !out.length;
+    $("more-n").textContent = out.length;
+    $("more-sub").textContent = out.length ? out.join(" · ") : "цель, дорога, доход, языки, особые риски";
+  }
+  $("more-reset").addEventListener("click", resetAll);
+  $("more-done").addEventListener("click", () => { $("more").open = false; $("more").querySelector("summary").focus({ preventScroll: true }); $("route").scrollIntoView({ block: "start" }); });
+  // Ссылка-подсказка из итога открывает панель сразу на рисках
+  document.addEventListener("click", (ev) => {
+    if (!ev.target.closest("[data-more-open]")) return;
+    $("more").open = true;
+    $("risks").closest("fieldset").scrollIntoView({ block: "center" });
+    $("risks").querySelector("input")?.focus({ preventScroll: true });
+  });
+
   $("results").addEventListener("click", (ev) => {
-    if (ev.target.id === "reset") {
-      // Сбрасываем всё: ответы, особые риски, вкладку и выбранный маршрут (его слушает route.js)
-      history.replaceState(null, "", location.pathname);
-      $("form").reset();
-      document.querySelectorAll("#risks input").forEach((i) => { i.checked = false; });
-      tab = "now";
-      $("form").dispatchEvent(new Event("change"));
-      return;
-    }
+    if (ev.target.id === "reset") { resetAll(); return; }
     const go = ev.target.dataset?.go;
     if (go) { tab = go; render(cached); }
   });

@@ -1,5 +1,5 @@
 // Офлайн-режим: сначала сеть, при её отсутствии — сохранённая копия. Ничего не отправляет.
-const CACHE = "tramplin-202612230815";
+const CACHE = "tramplin-202612230829";
 const CORE = ["./", "index.html", "srochno.html", "marshrut.html", "bezopasnost.html", "podgotovka.html", "shablony.html", "kochevaya.html", "raschet.html", "strany.html", "strana.html", "zhilyo.html", "sravnit.html", "o-proekte.html", "istochniki.html", "search.js", "data/routes.json", "data/world.json", "data/freedom.json", "manifest.json"];
 // Стили, скрипты и шрифты: без них сохранённая страница открылась бы голым текстом
 const V = CACHE.split("-")[1];
